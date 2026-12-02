@@ -10,29 +10,31 @@
       --imessage-blue: #007AFF;
       --imessage-blue-hover: #1486FF;
       --imessage-incoming: rgba(255, 255, 255, 0.08);
+      /* 92% transparent (0.08 alpha) with crisp light frosted blur */
       --glass-surface: rgba(18, 22, 30, 0.08);
-      --glass-elevated: rgba(28, 34, 46, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-blur: blur(5%);
+      --glass-elevated: rgba(24, 30, 42, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-blur: blur(10px);
       --text-primary: #f5f7fa;
       --text-secondary: #9ca3af;
       --bg-gradient:
-        radial-gradient(circle at 12% 14%, rgba(0, 122, 255, 0.25), transparent 46%),
-        radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.14), transparent 46%),
-        linear-gradient(160deg, #07090e 0%, #0d121c 55%, #080b12 100%);
+        radial-gradient(circle at 12% 14%, rgba(0, 122, 255, 0.28), transparent 44%),
+        radial-gradient(circle at 86% 82%, rgba(56, 189, 248, 0.16), transparent 46%),
+        radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.08), transparent 60%),
+        linear-gradient(160deg, #06080d 0%, #0d121d 55%, #070a11 100%);
     }
 
     html.light {
-      --imessage-incoming: rgba(0, 0, 0, 0.08);
+      --imessage-incoming: rgba(15, 23, 42, 0.08);
       --glass-surface: rgba(255, 255, 255, 0.08);
       --glass-elevated: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(15, 23, 42, 0.14);
+      --glass-border: rgba(15, 23, 42, 0.15);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --bg-gradient:
-        radial-gradient(circle at 12% 14%, rgba(0, 122, 255, 0.22), transparent 48%),
-        radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.16), transparent 48%),
-        linear-gradient(160deg, #e8eef7 0%, #f5f8fc 55%, #e2ebf6 100%);
+        radial-gradient(circle at 12% 14%, rgba(0, 122, 255, 0.22), transparent 46%),
+        radial-gradient(circle at 86% 82%, rgba(56, 189, 248, 0.18), transparent 46%),
+        linear-gradient(160deg, #e7eef8 0%, #f5f8fd 55%, #e1eaf6 100%);
     }
 
     body {
@@ -47,7 +49,7 @@
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .imessage-panel {
@@ -55,13 +57,13 @@
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     .imessage-bubble-sent {
       background: linear-gradient(180deg, var(--imessage-blue-hover) 0%, var(--imessage-blue) 100%);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.28);
+      box-shadow: 0 4px 16px rgba(0, 122, 255, 0.30);
     }
 
     .imessage-bubble-recv {
@@ -92,6 +94,17 @@
     .text-theme-secondary { color: var(--text-secondary); }
     .border-theme { border-color: var(--glass-border); }
 
+    .msg-row:hover .msg-actions {
+      opacity: 1;
+    }
+    .msg-actions {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    @media (hover: none) {
+      .msg-actions { opacity: 1; }
+    }
+
     select option {
       background: #111827;
       color: #f5f7fa;
@@ -99,21 +112,21 @@
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 9999px; }
   </style>
 </head>
 <body class="h-screen w-screen overflow-hidden flex items-center justify-center relative">
 
-  <!-- BOOT / SESSION RESTORE SCREEN -->
+  <!-- BOOT SCREEN -->
   <div id="boot-screen" class="imessage-panel p-8 rounded-[28px] max-w-xs w-full mx-4 text-center">
-    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl imessage-bubble-sent flex items-center justify-center text-white font-bold text-base animate-pulse">
+    <div class="w-14 h-14 mx-auto mb-3 rounded-[18px] imessage-bubble-sent flex items-center justify-center text-white font-bold text-lg animate-pulse">
       iM
     </div>
-    <p class="text-xs text-theme-secondary">Restoring VALADCHAT session...</p>
+    <p class="text-xs font-medium text-theme-secondary">Starting VALADCHAT...</p>
   </div>
 
   <!-- FLOATING IN-APP NOTIFICATION BUBBLE -->
-  <div id="in-app-bubble" class="hidden fixed top-4 right-4 z-[60] max-w-sm w-[calc(100vw-2rem)] sm:w-80 imessage-panel rounded-2xl p-3.5 cursor-pointer transition-all duration-200 hover:scale-[1.01]">
+  <div id="in-app-bubble" class="hidden fixed top-4 right-4 z-[70] max-w-sm w-[calc(100vw-2rem)] sm:w-80 imessage-panel rounded-2xl p-3.5 cursor-pointer transition-all duration-200 hover:scale-[1.01]">
     <div class="flex items-start gap-3">
       <div class="w-9 h-9 rounded-full imessage-send-btn flex items-center justify-center text-white font-semibold text-xs flex-shrink-0">
         iM
@@ -130,52 +143,102 @@
     </div>
   </div>
 
-  <!-- ONE-TIME DISPLAY NAME SETUP SCREEN -->
-  <div id="login-screen" class="hidden imessage-panel p-10 rounded-[28px] max-w-md w-full mx-4 text-center">
-    <div class="w-16 h-16 mx-auto mb-5 rounded-[20px] imessage-bubble-sent flex items-center justify-center">
-      <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 3C6.48 3 2 6.58 2 11c0 2.03.87 3.87 2.3 5.27-.16 1.54-.84 2.94-1.88 3.94a.5.5 0 0 0 .35.86c2.18-.04 4.17-.77 5.66-1.82.82.24 1.68.37 2.57.37 5.52 0 10-3.58 10-8s-4.48-8-10-8Z"/>
-      </svg>
+  <!-- STARTUP AUTH SCREEN (CREATE ID & PASSWORD OR SIGN IN) -->
+  <div id="auth-screen" class="hidden imessage-panel p-7 sm:p-9 rounded-[30px] max-w-md w-full mx-4">
+    <div class="text-center mb-6">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-[20px] imessage-bubble-sent flex items-center justify-center">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 3C6.48 3 2 6.58 2 11c0 2.03.87 3.87 2.3 5.27-.16 1.54-.84 2.94-1.88 3.94a.5.5 0 0 0 .35.86c2.18-.04 4.17-.77 5.66-1.82.82.24 1.68.37 2.57.37 5.52 0 10-3.58 10-8s-4.48-8-10-8Z"/>
+        </svg>
+      </div>
+      <h1 class="text-2xl font-semibold tracking-tight text-theme-primary">VALADCHAT</h1>
+      <p class="text-xs text-theme-secondary mt-1">Liquid Glass Messaging • Private ID & Password Access</p>
     </div>
-    <h1 class="text-2xl font-semibold tracking-tight text-theme-primary mb-1.5">VALADCHAT</h1>
-    <p class="text-xs text-theme-secondary mb-6">Create your display name once—it stays saved forever unless you change it.</p>
-    <form id="guest-entry-form" class="space-y-3 text-left">
-      <input
-        id="guest-name-input"
-        type="text"
-        required
-        maxlength="32"
-        placeholder="Choose your display name..."
-        class="w-full imessage-glass rounded-2xl px-4 py-3.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/60"
-      />
-      <button id="btn-login" type="submit" class="w-full py-3.5 px-5 rounded-2xl imessage-send-btn text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-lg">
-        <span>Save Name & Enter</span>
+
+    <!-- Mode Switcher -->
+    <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl imessage-glass mb-5">
+      <button id="auth-tab-signup" type="button" class="py-2 rounded-xl text-xs font-semibold transition imessage-bubble-sent text-white">
+        Create ID & Pass
+      </button>
+      <button id="auth-tab-signin" type="button" class="py-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary">
+        Sign In
+      </button>
+    </div>
+
+    <!-- SIGN UP FORM -->
+    <form id="signup-form" class="space-y-3">
+      <div>
+        <label class="block text-[11px] text-theme-secondary mb-1 pl-1">User ID (unique, letters/numbers/_)</label>
+        <input id="su-userid" type="text" required minlength="3" maxlength="24" autocomplete="username" placeholder="e.g. karan_13" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+      </div>
+      <div>
+        <label class="block text-[11px] text-theme-secondary mb-1 pl-1">Display Name</label>
+        <input id="su-name" type="text" required maxlength="32" placeholder="e.g. Karan" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] text-theme-secondary mb-1 pl-1">Password</label>
+          <input id="su-pass" type="password" required minlength="4" autocomplete="new-password" placeholder="Min 4 chars" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-theme-secondary mb-1 pl-1">Confirm Password</label>
+          <input id="su-pass-confirm" type="password" required minlength="4" autocomplete="new-password" placeholder="Re-enter pass" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+        </div>
+      </div>
+      <label class="flex items-center gap-2 text-xs text-theme-secondary pt-1 cursor-pointer select-none">
+        <input id="su-remember" type="checkbox" checked class="rounded accent-sky-500" />
+        <span>Stay signed in on this device</span>
+      </label>
+      <button id="btn-signup" type="submit" class="w-full py-3.5 px-5 rounded-2xl imessage-send-btn text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-lg">
+        <span>Create Account & Start</span>
         <span>→</span>
       </button>
     </form>
-    <p id="login-status" class="text-xs text-sky-400 mt-4 hidden"></p>
-    <p id="login-error" class="text-xs text-rose-400 mt-4 hidden break-words"></p>
+
+    <!-- SIGN IN FORM -->
+    <form id="signin-form" class="hidden space-y-3">
+      <div>
+        <label class="block text-[11px] text-theme-secondary mb-1 pl-1">User ID</label>
+        <input id="si-userid" type="text" required autocomplete="username" placeholder="Enter your User ID" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+      </div>
+      <div>
+        <label class="block text-[11px] text-theme-secondary mb-1 pl-1">Password</label>
+        <input id="si-pass" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+      </div>
+      <label class="flex items-center gap-2 text-xs text-theme-secondary pt-1 cursor-pointer select-none">
+        <input id="si-remember" type="checkbox" checked class="rounded accent-sky-500" />
+        <span>Stay signed in on this device</span>
+      </label>
+      <button id="btn-signin" type="submit" class="w-full py-3.5 px-5 rounded-2xl imessage-send-btn text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-lg">
+        <span>Sign In</span>
+        <span>→</span>
+      </button>
+    </form>
+
+    <p id="auth-status" class="text-xs text-sky-400 mt-4 text-center hidden"></p>
+    <p id="auth-error" class="text-xs text-rose-400 mt-4 text-center hidden break-words"></p>
   </div>
 
-  <!-- MAIN APP -->
+  <!-- MAIN CHAT APPLICATION -->
   <div id="app-screen" class="hidden w-full h-full max-w-7xl mx-auto p-2 sm:p-4 flex gap-3">
 
     <!-- SIDEBAR -->
-    <aside id="sidebar" class="imessage-panel rounded-[26px] w-full md:w-80 flex-shrink-0 flex flex-col overflow-hidden">
+    <aside id="sidebar" class="imessage-panel rounded-[26px] w-full md:w-80 lg:w-[340px] flex-shrink-0 flex flex-col overflow-hidden">
+      <!-- Profile Header -->
       <div class="px-4 py-3.5 border-b border-theme flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div id="user-avatar" class="w-9 h-9 rounded-full imessage-bubble-sent flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">U</div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <p id="user-name" class="text-sm font-semibold text-theme-primary truncate"></p>
-              <button id="btn-edit-name" type="button" title="Change Display Name (keeps all history & chats)" class="text-[11px] text-sky-400 hover:underline flex-shrink-0">Edit</button>
-            </div>
-            <p id="user-handle" class="text-[11px] text-theme-secondary truncate">Saved Forever</p>
+        <button id="btn-profile" type="button" title="Edit Profile & Password" class="flex items-center gap-2.5 min-w-0 text-left group">
+          <div class="relative flex-shrink-0">
+            <div id="user-avatar" class="w-10 h-10 rounded-full imessage-bubble-sent flex items-center justify-center text-white font-semibold text-sm">U</div>
+            <span id="user-online-dot" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0d121d]"></span>
           </div>
-        </div>
-        <div class="flex items-center gap-1">
-          <button id="btn-copy-app-link" type="button" title="Copy Website Link" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-sky-400 transition text-xs">
-            🔗
+          <div class="min-w-0">
+            <p id="user-name" class="text-sm font-semibold text-theme-primary truncate group-hover:text-sky-400 transition"></p>
+            <p id="user-id-label" class="text-[11px] text-theme-secondary truncate"></p>
+          </div>
+        </button>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button id="btn-account-logs" type="button" title="Account & Login Logs" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-sky-400 transition text-xs">
+            📜
           </button>
           <button id="btn-theme-toggle" type="button" title="Toggle Dark / Light Mode" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-theme-primary transition text-xs">
             <span id="theme-icon">☀️</span>
@@ -183,21 +246,36 @@
           <button id="btn-sound-toggle" type="button" title="Toggle Notification Sound" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-sky-400 transition text-xs">
             <span id="sound-icon">🔔</span>
           </button>
+          <button id="btn-logout" type="button" title="Sign Out / Switch Account" class="p-2 rounded-xl imessage-glass hover:bg-rose-500/20 text-theme-secondary hover:text-rose-400 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div class="p-2.5 grid grid-cols-2 gap-2 border-b border-theme">
-        <button id="btn-new-dm" type="button" class="imessage-glass hover:bg-white/10 text-xs font-medium py-2 px-3 rounded-xl text-sky-400 transition">+ Direct Chat</button>
-        <button id="btn-new-group" type="button" class="imessage-glass hover:bg-white/10 text-xs font-medium py-2 px-3 rounded-xl text-theme-primary transition">+ New Group</button>
+      <!-- Search + Actions -->
+      <div class="p-2.5 space-y-2 border-b border-theme">
+        <div class="relative">
+          <input id="sidebar-search" type="text" placeholder="Search chats or @userid..." class="w-full imessage-glass rounded-xl pl-8 pr-3 py-2 text-xs text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/60" />
+          <span class="absolute left-2.5 top-2 text-xs text-theme-secondary">🔍</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-new-dm" type="button" class="imessage-glass hover:bg-white/10 text-xs font-semibold py-2 px-3 rounded-xl text-sky-400 transition">+ Direct Chat</button>
+          <button id="btn-new-group" type="button" class="imessage-glass hover:bg-white/10 text-xs font-semibold py-2 px-3 rounded-xl text-theme-primary transition">+ New Group</button>
+        </div>
       </div>
 
+      <!-- Category Tabs -->
       <div class="px-2.5 pt-2.5 pb-1.5 border-b border-theme">
         <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl imessage-glass">
-          <button id="tab-dm" type="button" class="py-1.5 px-2 rounded-xl text-xs font-semibold transition imessage-bubble-sent text-white">
-            Individual
+          <button id="tab-dm" type="button" class="py-1.5 px-2 rounded-xl text-xs font-semibold transition imessage-bubble-sent text-white flex items-center justify-center gap-1">
+            <span>Individual</span>
+            <span id="badge-dm" class="hidden px-1.5 py-0.2 rounded-full bg-white/25 text-[10px]"></span>
           </button>
-          <button id="tab-group" type="button" class="py-1.5 px-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary">
-            Groups
+          <button id="tab-group" type="button" class="py-1.5 px-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary flex items-center justify-center gap-1">
+            <span>Groups</span>
+            <span id="badge-group" class="hidden px-1.5 py-0.2 rounded-full bg-sky-500 text-white text-[10px]"></span>
           </button>
           <button id="tab-fav" type="button" class="py-1.5 px-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary">
             Favorites
@@ -205,19 +283,24 @@
         </div>
       </div>
 
+      <!-- Conversations List -->
       <div id="chat-list" class="flex-1 overflow-y-auto p-2 space-y-1">
         <p class="text-xs text-theme-secondary text-center mt-10">No conversations yet.</p>
       </div>
     </aside>
 
-    <!-- CHAT / FAVORITES PANE -->
+    <!-- MAIN CHAT / FAVORITES PANE -->
     <main id="chat-pane" class="imessage-panel rounded-[26px] flex-1 hidden md:flex flex-col overflow-hidden relative">
+      <!-- Empty Welcome State -->
       <div id="empty-chat" class="flex-1 flex flex-col items-center justify-center text-center p-6">
-        <div class="w-12 h-12 rounded-2xl imessage-glass flex items-center justify-center mb-3 text-sky-400 text-lg font-semibold">iM</div>
-        <h2 class="text-base font-semibold text-theme-primary">Messages</h2>
-        <p class="text-xs text-theme-secondary mt-1 max-w-xs">Select any chat or group to join, or create a password-protected room. Paste screenshots with Ctrl+V.</p>
+        <div class="w-14 h-14 rounded-2xl imessage-glass flex items-center justify-center mb-3 text-sky-400 text-xl font-bold">iM</div>
+        <h2 class="text-base font-semibold text-theme-primary">Welcome to VALADCHAT</h2>
+        <p class="text-xs text-theme-secondary mt-1.5 max-w-sm leading-relaxed">
+          Start a 1-on-1 Direct Chat by picking a registered <span class="text-sky-400 font-medium">@userid</span>, create a password-protected group, or paste screenshots directly with <kbd class="px-1.5 py-0.5 rounded imessage-glass text-[10px]">Ctrl+V</kbd>.
+        </p>
       </div>
 
+      <!-- Saved Favorites Vault -->
       <div id="favorites-vault" class="hidden flex-1 flex flex-col h-full">
         <div class="px-4 py-3 border-b border-theme flex items-center justify-between gap-3 imessage-glass">
           <div class="flex items-center gap-2.5">
@@ -232,42 +315,46 @@
         <div id="favorites-items-box" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
       </div>
 
+      <!-- Active Chat View -->
       <div id="active-chat" class="hidden flex-1 flex flex-col h-full">
-        <div class="px-4 py-3 border-b border-theme flex flex-wrap items-center justify-between gap-2 imessage-glass">
+        <!-- Chat Header -->
+        <div class="px-4 py-3 border-b border-theme flex items-center justify-between gap-2 imessage-glass">
           <div class="flex items-center gap-2.5 min-w-0">
             <button id="btn-back" type="button" class="md:hidden px-2.5 py-1.5 rounded-xl imessage-glass text-sky-400 text-xs font-medium">‹ Back</button>
+            <div id="chat-header-avatar" class="w-9 h-9 rounded-full imessage-glass text-sky-400 flex items-center justify-center font-semibold text-sm flex-shrink-0">C</div>
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5">
                 <h3 id="chat-title" class="text-sm font-semibold text-theme-primary truncate"></h3>
-                <span id="chat-lock-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-semibold imessage-glass text-emerald-400">🔒 Locked</span>
+                <span id="chat-lock-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-semibold imessage-glass text-emerald-400">🔒</span>
               </div>
               <p id="chat-subtitle" class="text-[11px] text-theme-secondary truncate"></p>
+              <p id="typing-indicator" class="hidden text-[11px] text-sky-400 font-medium animate-pulse truncate"></p>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 flex-wrap flex-shrink-0 relative">
-            <select id="select-delete-chat" title="Select which chat to delete" class="px-2.5 py-1.5 rounded-xl imessage-glass text-xs font-medium text-theme-primary focus:outline-none cursor-pointer max-w-[140px]">
-              <option value="">Select Chat...</option>
-            </select>
-            <button id="btn-view-logs" type="button" title="View Chat Access & Activity Logs" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-medium text-sky-400 transition">
-              Logs
-            </button>
+
+          <div class="flex items-center gap-1.5 flex-shrink-0 relative">
+            <button id="btn-search-msgs" type="button" title="Search Messages" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-xs text-theme-secondary hover:text-theme-primary transition">🔍</button>
+            <button id="btn-chat-info" type="button" title="Chat Info & Members" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-xs text-theme-secondary hover:text-theme-primary transition">ℹ️</button>
+            <button id="btn-chat-logs" type="button" title="View Chat Logs" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-medium text-sky-400 transition">Logs</button>
             <button id="btn-fav-chat" type="button" title="Save / Unsave Chat to Favorites" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-medium text-amber-400 transition">
               ☆ Fav
             </button>
+            <!-- FLOATING AI BUTTON BESIDE FAV -->
             <button id="btn-floating-ai" type="button" title="AI Assistant" class="px-3 py-1.5 rounded-xl imessage-bubble-sent text-white text-xs font-semibold shadow-md hover:opacity-95 transition flex items-center gap-1">
               <span>✨</span>
               <span>AI</span>
             </button>
-            <button id="btn-leave-group" type="button" title="Leave this group" class="hidden px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-amber-500/20 text-xs font-medium text-amber-300 transition">
-              Leave Group
-            </button>
-            <button id="btn-delete-me" type="button" title="Delete selected chat only for you" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-medium text-theme-secondary hover:text-theme-primary transition">
-              Delete for Me
-            </button>
-            <button id="btn-delete-everyone" type="button" title="Delete selected chat for everyone and leave a deleted trail" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-rose-500/20 text-xs font-medium text-rose-400 transition">
-              Delete for Everyone
-            </button>
+            <button id="btn-chat-menu" type="button" title="More Actions (Delete / Leave)" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-bold text-theme-primary transition">⋮</button>
 
+            <!-- Dropdown Menu for Chat Actions -->
+            <div id="chat-menu-dropdown" class="hidden absolute right-0 top-11 z-50 w-52 imessage-panel rounded-2xl p-1.5 space-y-1">
+              <button id="menu-copy-chat-id" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs text-theme-primary hover:bg-white/10 transition">Copy Chat ID</button>
+              <button id="menu-leave-group" type="button" class="hidden w-full text-left px-3 py-2 rounded-xl text-xs text-amber-400 hover:bg-amber-500/15 transition">Leave Group</button>
+              <button id="menu-delete-me" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs text-theme-secondary hover:text-theme-primary hover:bg-white/10 transition">Delete Chat for Me</button>
+              <button id="menu-delete-everyone" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs text-rose-400 hover:bg-rose-500/15 transition">Delete Chat for Everyone</button>
+            </div>
+
+            <!-- FLOATING AI DRAWER -->
             <div id="ai-drawer" class="hidden fixed top-20 right-4 sm:right-8 z-50 w-80 sm:w-96 imessage-panel rounded-3xl p-4 space-y-3">
               <div class="flex items-center justify-between border-b border-theme pb-2">
                 <div class="flex items-center gap-2">
@@ -276,12 +363,13 @@
                 </div>
                 <button id="btn-close-ai" type="button" class="text-xs text-theme-secondary hover:text-theme-primary px-1.5 py-0.5 rounded-lg imessage-glass">×</button>
               </div>
-              <div class="flex gap-1.5">
-                <button id="btn-ai-summarize" type="button" class="flex-1 py-1.5 px-2.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-medium text-sky-400 transition">Summarize Thread</button>
-                <button id="btn-ai-draft" type="button" class="flex-1 py-1.5 px-2.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-medium text-theme-primary transition">Draft Reply</button>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="btn-ai-summarize" type="button" class="py-1.5 px-2 rounded-xl imessage-glass hover:bg-white/10 text-[11px] font-medium text-sky-400 transition">Summarize</button>
+                <button id="btn-ai-draft" type="button" class="py-1.5 px-2 rounded-xl imessage-glass hover:bg-white/10 text-[11px] font-medium text-theme-primary transition">Draft Reply</button>
+                <button id="btn-ai-polish" type="button" class="py-1.5 px-2 rounded-xl imessage-glass hover:bg-white/10 text-[11px] font-medium text-emerald-400 transition">Polish Note</button>
               </div>
-              <textarea id="ai-prompt-input" rows="2" placeholder="Ask AI to draft a reply or note..." class="w-full imessage-glass rounded-xl p-2.5 text-xs text-theme-primary placeholder-gray-400 focus:outline-none"></textarea>
-              <div id="ai-output-box" class="imessage-glass rounded-2xl p-3 text-xs text-theme-primary max-h-40 overflow-y-auto whitespace-pre-wrap">Tap "Summarize Thread" or "Draft Reply" to generate a quick response from this conversation.</div>
+              <textarea id="ai-prompt-input" rows="2" placeholder="Optional instruction or rough draft..." class="w-full imessage-glass rounded-xl p-2.5 text-xs text-theme-primary placeholder-gray-400 focus:outline-none"></textarea>
+              <div id="ai-output-box" class="imessage-glass rounded-2xl p-3 text-xs text-theme-primary max-h-40 overflow-y-auto whitespace-pre-wrap">Tap Summarize, Draft Reply, or Polish Note to assist with this chat.</div>
               <div class="flex justify-end gap-2">
                 <button id="btn-ai-insert" type="button" class="px-3 py-1.5 rounded-xl imessage-send-btn text-white text-xs font-semibold">Insert into Input</button>
               </div>
@@ -289,8 +377,34 @@
           </div>
         </div>
 
+        <!-- In-Chat Search Bar -->
+        <div id="in-chat-search-bar" class="hidden px-4 py-2 border-b border-theme imessage-glass flex items-center gap-2">
+          <input id="in-chat-search-input" type="text" placeholder="Filter messages in this chat..." class="flex-1 bg-transparent text-xs text-theme-primary placeholder-gray-400 focus:outline-none" />
+          <button id="btn-close-msg-search" type="button" class="text-xs text-theme-secondary hover:text-theme-primary px-2">Done</button>
+        </div>
+
+        <!-- Messages Stream -->
         <div id="messages-box" class="flex-1 overflow-y-auto px-4 py-3 space-y-2.5"></div>
 
+        <!-- Reply Quote Bar -->
+        <div id="reply-preview-bar" class="hidden px-4 py-2 imessage-glass border-t border-theme flex items-center justify-between gap-2">
+          <div class="border-l-2 border-sky-400 pl-2.5 min-w-0">
+            <p id="reply-preview-sender" class="text-[11px] font-semibold text-sky-400 truncate"></p>
+            <p id="reply-preview-text" class="text-xs text-theme-secondary truncate"></p>
+          </div>
+          <button id="btn-cancel-reply" type="button" class="text-xs text-theme-secondary hover:text-theme-primary px-2">×</button>
+        </div>
+
+        <!-- Edit Message Bar -->
+        <div id="edit-preview-bar" class="hidden px-4 py-2 imessage-glass border-t border-theme flex items-center justify-between gap-2">
+          <div class="border-l-2 border-amber-400 pl-2.5 min-w-0">
+            <p class="text-[11px] font-semibold text-amber-400">Editing Message</p>
+            <p id="edit-preview-text" class="text-xs text-theme-secondary truncate"></p>
+          </div>
+          <button id="btn-cancel-edit" type="button" class="text-xs text-rose-400 hover:text-rose-300 px-2">Cancel</button>
+        </div>
+
+        <!-- Screenshot Preview Bar -->
         <div id="image-preview-bar" class="hidden px-4 py-2 imessage-glass border-t border-theme flex items-center justify-between">
           <div class="flex items-center gap-3">
             <img id="preview-thumb" src="" class="h-12 w-auto rounded-xl border border-theme object-cover" />
@@ -299,12 +413,32 @@
           <button id="btn-clear-image" type="button" class="text-xs text-rose-400 hover:text-rose-300 px-2.5 py-1 rounded-lg imessage-glass">Remove</button>
         </div>
 
+        <!-- Quick Emoji Picker -->
+        <div id="emoji-picker-bar" class="hidden px-4 py-2 imessage-glass border-t border-theme flex items-center gap-2 overflow-x-auto text-lg">
+          <button type="button" class="emoji-pick hover:scale-125 transition">😊</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">😂</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">❤️</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">👍</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">🔥</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">🎉</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">🙏</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">👀</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">✅</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">🚀</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">😎</button>
+          <button type="button" class="emoji-pick hover:scale-125 transition">🤝</button>
+        </div>
+
+        <!-- Composer Bar -->
         <form id="message-form" class="p-3 border-t border-theme flex items-center gap-2">
           <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp" class="hidden" />
           <button id="btn-attach" type="button" title="Attach Screenshot / Image Only" class="w-9 h-9 rounded-full imessage-glass hover:bg-white/10 text-theme-secondary hover:text-theme-primary flex items-center justify-center flex-shrink-0 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
+          </button>
+          <button id="btn-emoji-toggle" type="button" title="Quick Emojis" class="w-9 h-9 rounded-full imessage-glass hover:bg-white/10 text-sm flex items-center justify-center flex-shrink-0 transition">
+            😊
           </button>
           <input
             id="message-input"
@@ -321,65 +455,19 @@
     </main>
   </div>
 
-  <!-- MODAL: CHAT PASSWORD UNLOCK -->
-  <div id="modal-chat-password" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
-    <form id="password-unlock-form" class="imessage-panel rounded-[24px] p-6 max-w-sm w-full space-y-4">
+  <!-- MODAL: NEW DIRECT CHAT (USER DIRECTORY + OPTIONAL PASSWORD) -->
+  <div id="modal-new-dm" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+    <div class="imessage-panel rounded-[26px] p-6 max-w-md w-full space-y-4">
       <div>
-        <h3 class="text-base font-semibold text-theme-primary">Password-Protected Chat</h3>
-        <p id="unlock-chat-desc" class="text-xs text-theme-secondary mt-1">Enter the chat ID and password to unlock this room.</p>
+        <h3 class="text-base font-semibold text-theme-primary">New Direct Chat</h3>
+        <p class="text-xs text-theme-secondary mt-0.5">Select a registered user or type their User ID.</p>
       </div>
-      <input id="unlock-chat-id-input" type="text" required placeholder="Chat ID" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
-      <input id="unlock-chat-pass-input" type="password" required placeholder="Enter chat password..." class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
-      <p id="unlock-error" class="text-xs text-rose-400 hidden"></p>
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" id="btn-cancel-unlock" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
-        <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold imessage-send-btn text-white">Unlock Chat</button>
-      </div>
-    </form>
-  </div>
-
-  <!-- MODAL: CHAT LOGS VIEWER -->
-  <div id="modal-chat-logs" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
-    <div class="imessage-panel rounded-[24px] p-6 max-w-lg w-full space-y-3 max-h-[82vh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-theme pb-2.5">
-        <div>
-          <h3 class="text-base font-semibold text-theme-primary">Saved Chat Logs</h3>
-          <p id="logs-chat-meta" class="text-[11px] text-theme-secondary"></p>
-        </div>
-        <button type="button" id="btn-close-logs" class="px-3 py-1 rounded-xl text-xs text-theme-secondary imessage-glass hover:text-theme-primary">Close</button>
-      </div>
-      <div id="logs-list-box" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
-    </div>
-  </div>
-
-  <!-- MODAL: SELECT CHAT DELETE OPTIONS -->
-  <div id="modal-chat-delete" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
-    <div class="imessage-panel rounded-[24px] p-6 max-w-sm w-full space-y-4">
+      <input id="dm-userid-input" type="text" placeholder="Recipient User ID (e.g. darpan_it)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
+      <input id="dm-password-input" type="password" placeholder="Optional chat lock password (leave blank for open)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
       <div>
-        <h3 class="text-base font-semibold text-theme-primary">Delete Chat</h3>
-        <p id="delete-modal-chat-label" class="text-xs text-theme-secondary mt-1 truncate"></p>
+        <p class="text-[11px] font-medium text-theme-secondary mb-1.5">Registered Users</p>
+        <div id="dm-users-directory" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
       </div>
-      <div class="flex flex-col gap-2">
-        <button type="button" id="btn-modal-delete-me" class="w-full py-2.5 px-4 rounded-xl imessage-glass hover:bg-white/10 text-xs font-semibold text-theme-primary text-left">
-          Delete for Me (removes only for your account)
-        </button>
-        <button type="button" id="btn-modal-delete-everyone" class="w-full py-2.5 px-4 rounded-xl imessage-glass hover:bg-rose-500/20 text-xs font-semibold text-rose-400 text-left">
-          Delete for Everyone (leaves a deleted trail for all)
-        </button>
-      </div>
-      <div class="flex justify-end pt-1">
-        <button type="button" id="btn-cancel-delete-modal" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: NEW DIRECT CHAT -->
-  <div id="modal-dm" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
-    <div class="imessage-panel rounded-[24px] p-6 max-w-sm w-full space-y-3.5">
-      <h3 class="text-base font-semibold text-theme-primary">New Direct Chat</h3>
-      <p class="text-xs text-theme-secondary">Set a chat title and optional password so only approved users can enter.</p>
-      <input id="dm-name-input" type="text" placeholder="Chat title..." class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
-      <input id="dm-password-input" type="password" placeholder="Optional password (leave blank for open)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" id="btn-cancel-dm" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
         <button type="button" id="btn-create-dm" class="px-4 py-2 rounded-xl text-xs font-semibold imessage-send-btn text-white">Start Chat</button>
@@ -388,12 +476,18 @@
   </div>
 
   <!-- MODAL: NEW GROUP -->
-  <div id="modal-group" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
-    <div class="imessage-panel rounded-[24px] p-6 max-w-md w-full space-y-3.5">
-      <h3 class="text-base font-semibold text-theme-primary">New Group</h3>
-      <p class="text-xs text-theme-secondary">Create a group with an optional password and automatic activity logging.</p>
+  <div id="modal-new-group" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+    <div class="imessage-panel rounded-[26px] p-6 max-w-md w-full space-y-3.5">
+      <div>
+        <h3 class="text-base font-semibold text-theme-primary">Create Group</h3>
+        <p class="text-xs text-theme-secondary mt-0.5">Name your group, optionally lock it with a password, and pick members.</p>
+      </div>
       <input id="group-name-input" type="text" placeholder="Group Name" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
-      <input id="group-password-input" type="password" placeholder="Optional password (leave blank for open)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
+      <input id="group-password-input" type="password" placeholder="Optional group password (leave blank for open)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
+      <div>
+        <p class="text-[11px] font-medium text-theme-secondary mb-1.5">Add Members (optional)</p>
+        <div id="group-members-checklist" class="max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
+      </div>
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" id="btn-cancel-group" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
         <button type="button" id="btn-create-group" class="px-4 py-2 rounded-xl text-xs font-semibold imessage-send-btn text-white">Create Group</button>
@@ -401,25 +495,125 @@
     </div>
   </div>
 
+  <!-- MODAL: CHAT PASSWORD UNLOCK -->
+  <div id="modal-chat-password" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+    <form id="password-unlock-form" class="imessage-panel rounded-[26px] p-6 max-w-sm w-full space-y-4">
+      <div>
+        <h3 class="text-base font-semibold text-theme-primary">🔒 Password-Protected Chat</h3>
+        <p id="unlock-chat-desc" class="text-xs text-theme-secondary mt-1">Enter the Chat ID and Password to unlock this conversation.</p>
+      </div>
+      <input id="unlock-chat-id-input" type="text" required placeholder="Chat ID" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
+      <input id="unlock-chat-pass-input" type="password" required placeholder="Enter chat password..." class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
+      <p id="unlock-error" class="text-xs text-rose-400 hidden"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="btn-cancel-unlock" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold imessage-send-btn text-white">Unlock</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: CHAT INFO & MEMBERS -->
+  <div id="modal-chat-info" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+    <div class="imessage-panel rounded-[26px] p-6 max-w-md w-full space-y-4 max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-theme pb-2.5">
+        <div class="min-w-0">
+          <h3 id="info-chat-title" class="text-base font-semibold text-theme-primary truncate">Chat Info</h3>
+          <p id="info-chat-id" class="text-[11px] text-theme-secondary truncate"></p>
+        </div>
+        <button type="button" id="btn-close-chat-info" class="px-3 py-1 rounded-xl text-xs text-theme-secondary imessage-glass">Close</button>
+      </div>
+      <div id="info-add-member-row" class="hidden flex gap-2">
+        <input id="info-add-userid" type="text" placeholder="Add member by @userid..." class="flex-1 imessage-glass rounded-xl px-3 py-2 text-xs text-theme-primary placeholder-gray-400 focus:outline-none" />
+        <button id="btn-info-add-member" type="button" class="px-3 py-2 rounded-xl imessage-send-btn text-white text-xs font-semibold">Add</button>
+      </div>
+      <div class="flex-1 overflow-y-auto space-y-2 pr-1">
+        <p class="text-[11px] font-medium text-theme-secondary">Participants</p>
+        <div id="info-members-list" class="space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGS VIEWER (ACCOUNT & CHAT LOGS) -->
+  <div id="modal-logs" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+    <div class="imessage-panel rounded-[26px] p-6 max-w-lg w-full space-y-3 max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-theme pb-2.5 gap-2">
+        <div class="min-w-0">
+          <h3 id="logs-modal-title" class="text-base font-semibold text-theme-primary truncate">Activity Logs</h3>
+          <p id="logs-modal-subtitle" class="text-[11px] text-theme-secondary truncate"></p>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" id="btn-copy-logs" class="px-3 py-1 rounded-xl text-xs text-sky-400 imessage-glass hover:bg-white/10">Copy</button>
+          <button type="button" id="btn-close-logs" class="px-3 py-1 rounded-xl text-xs text-theme-secondary imessage-glass hover:text-theme-primary">Close</button>
+        </div>
+      </div>
+      <div id="logs-list-box" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROFILE & PASSWORD SETTINGS -->
+  <div id="modal-profile" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+    <form id="profile-form" class="imessage-panel rounded-[26px] p-6 max-w-sm w-full space-y-3.5">
+      <h3 class="text-base font-semibold text-theme-primary">Your Profile</h3>
+      <div>
+        <label class="block text-[11px] text-theme-secondary mb-1">Permanent User ID</label>
+        <input id="prof-userid" type="text" disabled class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-secondary opacity-75" />
+      </div>
+      <div>
+        <label class="block text-[11px] text-theme-secondary mb-1">Display Name</label>
+        <input id="prof-name" type="text" required maxlength="32" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary focus:outline-none" />
+      </div>
+      <div>
+        <label class="block text-[11px] text-theme-secondary mb-1">Status / Bio</label>
+        <input id="prof-bio" type="text" maxlength="60" placeholder="Available on VALADCHAT" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary focus:outline-none" />
+      </div>
+      <div>
+        <label class="block text-[11px] text-theme-secondary mb-1">Change Password (optional)</label>
+        <input id="prof-new-pass" type="password" minlength="4" placeholder="Leave blank to keep current" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="btn-cancel-profile" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold imessage-send-btn text-white">Save Changes</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: CHAT DELETE OPTIONS -->
+  <div id="modal-chat-delete" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+    <div class="imessage-panel rounded-[26px] p-6 max-w-sm w-full space-y-4">
+      <div>
+        <h3 class="text-base font-semibold text-theme-primary">Delete Chat</h3>
+        <p id="delete-modal-chat-label" class="text-xs text-theme-secondary mt-1 truncate"></p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <button type="button" id="btn-modal-delete-me" class="w-full py-2.5 px-4 rounded-xl imessage-glass hover:bg-white/10 text-xs font-semibold text-theme-primary text-left">
+          Delete for Me (hides chat only for your account)
+        </button>
+        <button type="button" id="btn-modal-delete-everyone" class="w-full py-2.5 px-4 rounded-xl imessage-glass hover:bg-rose-500/20 text-xs font-semibold text-rose-400 text-left">
+          Delete for Everyone (clears messages & leaves a deleted trail)
+        </button>
+      </div>
+      <div class="flex justify-end pt-1">
+        <button type="button" id="btn-cancel-delete-modal" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- IMAGE LIGHTBOX -->
-  <div id="lightbox" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 cursor-zoom-out" style="backdrop-filter: blur(5%);">
+  <div id="lightbox" class="hidden fixed inset-0 bg-black/85 z-[80] flex items-center justify-center p-4 cursor-zoom-out" style="backdrop-filter: blur(8px);">
     <img id="lightbox-img" src="" class="max-h-[90vh] max-w-[95vw] rounded-2xl shadow-2xl border border-white/15" />
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, signInAnonymously, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getDatabase, ref, set, push, remove, update, onValue, off, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getDatabase, ref, set, push, remove, update, onValue, get, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const MAIN_APP_LINK = "https://karanlavate13.github.io/VALADCHAT/";
-    const errEl = document.getElementById("login-error");
-    const statusEl = document.getElementById("login-status");
+    const SESSION_KEY = "valadchat_v2_session";
+    const QUICK_REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🔥"];
 
-    function showError(msg) {
-      statusEl.classList.add("hidden");
-      errEl.textContent = msg;
-      errEl.classList.remove("hidden");
-    }
+    // Clear legacy v1 auto-login key so users see the new startup screen cleanly
+    localStorage.removeItem("valadchat_permanent_name");
+    localStorage.removeItem("valadchat_guest_name");
 
     const firebaseConfig = {
       apiKey: "AIzaSyAZ-gfYvJk9VO8ahIDUMJffEkSI3tvTxmg",
@@ -436,146 +630,127 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
-    let currentUser = null;
-    let currentDisplayName = localStorage.getItem("valadchat_permanent_name") || "";
+    // App State
+    let currentAccount = null; // { userId, displayName, bio, passwordHash }
     let activeChatId = null;
-    let targetDeleteChatId = null;
-    let pendingUnlockChatId = null;
     let activeTab = "dm";
-    let activeMessagesRef = null;
-    let latestActiveMsgsObj = {};
-    let latestMessagesList = [];
+    let searchFilterText = "";
+    let inChatSearchQuery = "";
     let pendingImageBase64 = null;
+    let replyToMsg = null; // { msgId, senderName, text, hasImage }
+    let editingMsg = null; // { msgId, originalText }
+    let targetDeleteChatId = null;
     let soundEnabled = true;
     let bubbleTimer = null;
-    let latestChatsSnapshotData = {};
-    let allUsersByUid = {};
+    let typingTimeout = null;
+    let lastRenderedLogsText = "";
+
+    let allAccounts = {};
+    let allPresence = {};
+    let allChats = {};
     let userHiddenChats = {};
-    let userLeftGroups = {};
-    let unlockedChatsByUid = {};
+    let userUnlockedChats = {};
     let userFavorites = { chats: {}, messages: {} };
-    const chatMetaById = new Map();
-    const watchedChatListeners = new Set();
+    let chatMessagesCache = {}; // { chatId: { msgId: msg } }
+    let chatUnreadCounts = {};  // { chatId: number }
+    let activeTypingUsers = {}; // { userId: timestamp }
+
+    let globalUnsubs = [];
+    let chatWatcherUnsubs = new Map();
+    let activeChatUnsubs = [];
+
+    // Helpers
+    const normalizeUserId = (raw) => raw.trim().toLowerCase().replace(/^@/, "");
+    const isValidUserId = (id) => /^[a-z0-9_]{3,24}$/.test(id);
 
     async function hashPassword(rawPassword) {
-      const enc = new TextEncoder().encode(String(rawPassword));
+      const enc = new TextEncoder().encode("valadchat_v2::" + String(rawPassword));
       const buf = await crypto.subtle.digest("SHA-256", enc);
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    async function writeChatLog(chatId, action, detail = "") {
-      if (!currentUser || !chatId) return;
+    async function ensureTransportAuth() {
+      if (auth.currentUser) return auth.currentUser;
+      const cred = await signInAnonymously(auth);
+      return cred.user;
+    }
+
+    function showAuthStatus(msg) {
+      document.getElementById("auth-error").classList.add("hidden");
+      const el = document.getElementById("auth-status");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function showAuthError(msg) {
+      document.getElementById("auth-status").classList.add("hidden");
+      const el = document.getElementById("auth-error");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function clearAuthMessages() {
+      document.getElementById("auth-status").classList.add("hidden");
+      document.getElementById("auth-error").classList.add("hidden");
+    }
+
+    function resolveDisplayName(userId, fallback) {
+      if (userId && allAccounts[userId] && allAccounts[userId].displayName) {
+        return allAccounts[userId].displayName;
+      }
+      if (currentAccount && userId === currentAccount.userId) return currentAccount.displayName;
+      return fallback || userId || "User";
+    }
+
+    function isUserOnline(userId) {
+      return Boolean(allPresence[userId] && allPresence[userId].online);
+    }
+
+    function formatLastSeen(userId) {
+      if (isUserOnline(userId)) return "Online";
+      const ts = allPresence[userId] && allPresence[userId].lastSeen;
+      if (!ts) return "Offline";
+      return "Last seen " + new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatShortTime(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      const now = new Date();
+      if (d.toDateString() === now.toDateString()) {
+        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+      return d.toLocaleDateString([], { month: "short", day: "numeric" });
+    }
+
+    // Logging System
+    async function writeAccountLog(userId, action, detail = "") {
+      if (!userId) return;
       try {
-        await push(ref(db, `logs/${chatId}`), {
-          uid: currentUser.uid,
-          userName: currentDisplayName || "Member",
+        await push(ref(db, `v2_logs/account/${userId}`), {
+          userId,
+          userName: resolveDisplayName(userId),
           action,
           detail,
           timestamp: Date.now()
         });
-      } catch (e) {
-        console.error("Log error:", e);
-      }
+      } catch (e) {}
     }
 
-    function resolveUserName(uid, fallbackName) {
-      if (uid && currentUser && uid === currentUser.uid && currentDisplayName) {
-        return currentDisplayName;
-      }
-      if (uid && allUsersByUid[uid] && allUsersByUid[uid].name) {
-        return allUsersByUid[uid].name;
-      }
-      return fallbackName || "Member";
-    }
-
-    async function copyMainAppLink() {
+    async function writeChatLog(chatId, action, detail = "") {
+      if (!currentAccount || !chatId) return;
       try {
-        await navigator.clipboard.writeText(MAIN_APP_LINK);
-        alert("Main link copied:\n" + MAIN_APP_LINK);
-      } catch (e) {
-        prompt("Copy this link:", MAIN_APP_LINK);
-      }
+        await push(ref(db, `v2_logs/chat/${chatId}`), {
+          userId: currentAccount.userId,
+          userName: currentAccount.displayName,
+          action,
+          detail,
+          timestamp: Date.now()
+        });
+      } catch (e) {}
     }
 
-    document.getElementById("btn-copy-app-link").onclick = copyMainAppLink;
-
-    document.getElementById("btn-edit-name").onclick = async () => {
-      if (!currentUser) return;
-      const updated = prompt("Update your display name (all your chats & history stay intact):", currentDisplayName);
-      if (!updated || !updated.trim()) return;
-      const cleanName = updated.trim().slice(0, 32);
-      currentDisplayName = cleanName;
-      localStorage.setItem("valadchat_permanent_name", cleanName);
-      document.getElementById("user-name").textContent = cleanName;
-      document.getElementById("user-avatar").textContent = cleanName.charAt(0).toUpperCase();
-
-      try {
-        await updateProfile(currentUser, { displayName: cleanName });
-        await update(ref(db, "users/" + currentUser.uid), {
-          uid: currentUser.uid,
-          name: cleanName,
-          savedForever: true,
-          updatedAt: Date.now()
-        });
-
-        const updates = {};
-        Object.entries(latestChatsSnapshotData || {}).forEach(([chatId, chat]) => {
-          if (chat && chat.members && chat.members[currentUser.uid]) {
-            updates[`chats/${chatId}/members/${currentUser.uid}`] = cleanName;
-          }
-        });
-        if (Object.keys(updates).length > 0) {
-          await update(ref(db), updates);
-        }
-        if (activeChatId) {
-          await writeChatLog(activeChatId, "renamed", `Changed display name to ${cleanName}`);
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    };
-
-    const aiDrawer = document.getElementById("ai-drawer");
-    document.getElementById("btn-floating-ai").onclick = () => {
-      aiDrawer.classList.toggle("hidden");
-    };
-    document.getElementById("btn-close-ai").onclick = () => {
-      aiDrawer.classList.add("hidden");
-    };
-
-    document.getElementById("btn-ai-summarize").onclick = () => {
-      const textMsgs = latestMessagesList.filter(m => m.text && !m.deletedForEveryone).slice(-12);
-      const imgCount = latestMessagesList.filter(m => m.image && !m.deletedForEveryone).length;
-      if (textMsgs.length === 0 && imgCount === 0) {
-        document.getElementById("ai-output-box").textContent = "No active messages in this thread to summarize.";
-        return;
-      }
-      const bullets = textMsgs.map(m => `• ${resolveUserName(m.senderUid, m.senderName)}: ${m.text}`).join("\n");
-      document.getElementById("ai-output-box").textContent = `Recent activity (${textMsgs.length} text msg(s), ${imgCount} screenshot(s)):\n${bullets}`;
-    };
-
-    document.getElementById("btn-ai-draft").onclick = () => {
-      const customNote = document.getElementById("ai-prompt-input").value.trim();
-      const lastMsg = [...latestMessagesList].reverse().find(m => m.text && !m.deletedForEveryone);
-      let draft = "";
-      if (customNote) {
-        draft = `Got it — ${customNote}. Let me know if you need a screenshot or more details.`;
-      } else if (lastMsg && lastMsg.senderUid !== currentUser?.uid) {
-        draft = `Thanks ${resolveUserName(lastMsg.senderUid, lastMsg.senderName)}! Looking into that right now.`;
-      } else {
-        draft = "Sounds good! Sharing an update shortly.";
-      }
-      document.getElementById("ai-output-box").textContent = draft;
-    };
-
-    document.getElementById("btn-ai-insert").onclick = () => {
-      const outText = document.getElementById("ai-output-box").textContent.trim();
-      if (!outText || outText.startsWith("No active") || outText.startsWith("Tap ")) return;
-      document.getElementById("message-input").value = outText;
-      aiDrawer.classList.add("hidden");
-      document.getElementById("message-input").focus();
-    };
-
+    // Theme Handling
     function applyTheme(mode) {
       const html = document.documentElement;
       if (mode === "light") {
@@ -589,14 +764,12 @@
       }
       localStorage.setItem("valadchat_theme", mode);
     }
-
     applyTheme(localStorage.getItem("valadchat_theme") || "dark");
-
     document.getElementById("btn-theme-toggle").onclick = () => {
-      const next = document.documentElement.classList.contains("light") ? "dark" : "light";
-      applyTheme(next);
+      applyTheme(document.documentElement.classList.contains("light") ? "dark" : "light");
     };
 
+    // Sound & Notifications
     function playNotificationSound() {
       if (!soundEnabled) return;
       try {
@@ -604,24 +777,19 @@
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
-
         const osc1 = ctx.createOscillator();
         const osc2 = ctx.createOscillator();
         const gain = ctx.createGain();
-
         osc1.type = "sine";
         osc2.type = "sine";
         osc1.frequency.setValueAtTime(880, now);
         osc2.frequency.setValueAtTime(1174.66, now + 0.09);
-
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
-
         osc1.connect(gain);
         osc2.connect(gain);
         gain.connect(ctx.destination);
-
         osc1.start(now);
         osc2.start(now + 0.09);
         osc1.stop(now + 0.14);
@@ -629,54 +797,43 @@
       } catch (e) {}
     }
 
-    async function requestDesktopNotificationPermission() {
+    async function requestNotificationPermission() {
       if ("Notification" in window && Notification.permission === "default") {
-        try {
-          await Notification.requestPermission();
-        } catch (e) {}
+        try { await Notification.requestPermission(); } catch (e) {}
       }
     }
 
-    function triggerMessageNotification(chatId, chatTitle, senderName, msg) {
-      if ((userHiddenChats && userHiddenChats[chatId]) || (userLeftGroups && userLeftGroups[chatId])) return;
-      const chatData = latestChatsSnapshotData[chatId];
-      if (chatData && chatData.passwordHash && !(unlockedChatsByUid && unlockedChatsByUid[chatId])) return;
+    function triggerNotification(chatId, chatTitle, senderName, msg) {
+      if (userHiddenChats[chatId]) return;
+      const chat = allChats[chatId];
+      if (chat && chat.passwordHash && !userUnlockedChats[chatId]) return;
       playNotificationSound();
 
-      const previewText = msg.deletedForEveryone
+      const preview = msg.deletedForEveryone
         ? "This message was deleted"
-        : (msg.image && !msg.text
-            ? "Sent a screenshot"
-            : (msg.image && msg.text ? "[Screenshot] " + msg.text : msg.text));
+        : (msg.image && !msg.text ? "📷 Sent a screenshot" : (msg.image ? "📷 " + msg.text : msg.text));
 
-      if (String(activeChatId) !== String(chatId) || document.hidden) {
+      if (activeChatId !== chatId || document.hidden) {
         const bubble = document.getElementById("in-app-bubble");
         document.getElementById("bubble-sender").textContent = senderName;
         document.getElementById("bubble-chat").textContent = chatTitle;
-        document.getElementById("bubble-preview").textContent = previewText;
+        document.getElementById("bubble-preview").textContent = preview;
         bubble.dataset.chatId = chatId;
         bubble.classList.remove("hidden");
-
         if (bubbleTimer) clearTimeout(bubbleTimer);
-        bubbleTimer = setTimeout(() => {
-          bubble.classList.add("hidden");
-        }, 4500);
+        bubbleTimer = setTimeout(() => bubble.classList.add("hidden"), 4500);
       }
 
       if ("Notification" in window && Notification.permission === "granted" && (document.hidden || !document.hasFocus())) {
         try {
           const popup = new Notification(`${senderName} • ${chatTitle}`, {
-            body: previewText,
+            body: preview,
             tag: "valadchat-" + chatId,
             renotify: true
           });
           popup.onclick = () => {
             window.focus();
-            const meta = chatMetaById.get(chatId);
-            if (meta) {
-              setActiveTab(meta.type === "group" ? "group" : "dm");
-              openChat(chatId, meta.title, meta.subtitle);
-            }
+            openChat(chatId);
             popup.close();
           };
         } catch (e) {}
@@ -690,11 +847,7 @@
       }
       const chatId = document.getElementById("in-app-bubble").dataset.chatId;
       document.getElementById("in-app-bubble").classList.add("hidden");
-      const meta = chatMetaById.get(chatId);
-      if (chatId && meta) {
-        setActiveTab(meta.type === "group" ? "group" : "dm");
-        openChat(chatId, meta.title, meta.subtitle);
-      }
+      if (chatId) openChat(chatId);
     };
 
     document.getElementById("btn-sound-toggle").onclick = () => {
@@ -702,510 +855,525 @@
       document.getElementById("sound-icon").innerHTML = soundEnabled ? "🔔" : "🔇";
     };
 
-    document.getElementById("guest-entry-form").onsubmit = async (e) => {
+    // Auth Tabs UI
+    function setAuthTab(mode) {
+      clearAuthMessages();
+      const suTab = document.getElementById("auth-tab-signup");
+      const siTab = document.getElementById("auth-tab-signin");
+      const suForm = document.getElementById("signup-form");
+      const siForm = document.getElementById("signin-form");
+      if (mode === "signup") {
+        suTab.className = "py-2 rounded-xl text-xs font-semibold transition imessage-bubble-sent text-white";
+        siTab.className = "py-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary";
+        suForm.classList.remove("hidden");
+        siForm.classList.add("hidden");
+      } else {
+        siTab.className = "py-2 rounded-xl text-xs font-semibold transition imessage-bubble-sent text-white";
+        suTab.className = "py-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary";
+        siForm.classList.remove("hidden");
+        suForm.classList.add("hidden");
+      }
+    }
+    document.getElementById("auth-tab-signup").onclick = () => setAuthTab("signup");
+    document.getElementById("auth-tab-signin").onclick = () => setAuthTab("signin");
+
+    // Sign Up Handler
+    document.getElementById("signup-form").onsubmit = async (e) => {
       e.preventDefault();
-      const chosenName = document.getElementById("guest-name-input").value.trim().slice(0, 32);
-      if (!chosenName) return;
+      clearAuthMessages();
+      const userId = normalizeUserId(document.getElementById("su-userid").value);
+      const displayName = document.getElementById("su-name").value.trim().slice(0, 32);
+      const pass = document.getElementById("su-pass").value;
+      const pass2 = document.getElementById("su-pass-confirm").value;
+      const remember = document.getElementById("su-remember").checked;
 
-      errEl.classList.add("hidden");
-      statusEl.textContent = "Saving your permanent display name...";
-      statusEl.classList.remove("hidden");
+      if (!isValidUserId(userId)) {
+        return showAuthError("User ID must be 3–24 characters using only letters, numbers, or underscores.");
+      }
+      if (!displayName) return showAuthError("Enter a display name.");
+      if (pass.length < 4) return showAuthError("Password must be at least 4 characters.");
+      if (pass !== pass2) return showAuthError("Passwords do not match.");
 
-      currentDisplayName = chosenName;
-      localStorage.setItem("valadchat_permanent_name", chosenName);
-
+      showAuthStatus("Creating your account...");
       try {
-        if (auth.currentUser) {
-          await updateProfile(auth.currentUser, { displayName: chosenName });
-          await enterAppWithUser(auth.currentUser, chosenName);
-        } else {
-          const cred = await signInAnonymously(auth);
-          await updateProfile(cred.user, { displayName: chosenName });
-          await enterAppWithUser(cred.user, chosenName);
+        await ensureTransportAuth();
+        const existingSnap = await get(ref(db, `v2_accounts/${userId}`));
+        if (existingSnap.exists()) {
+          return showAuthError(`User ID "@${userId}" is already taken. Sign in or pick another ID.`);
         }
+
+        const passwordHash = await hashPassword(pass);
+        const accountData = {
+          userId,
+          displayName,
+          bio: "Available on VALADCHAT",
+          passwordHash,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        await set(ref(db, `v2_accounts/${userId}`), accountData);
+        await writeAccountLog(userId, "account_created", `Created ID @${userId} (${displayName})`);
+
+        if (remember) {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ userId, passwordHash }));
+        } else {
+          localStorage.removeItem(SESSION_KEY);
+        }
+
+        document.getElementById("signup-form").reset();
+        document.getElementById("su-remember").checked = true;
+        await launchApp(accountData);
       } catch (err) {
         if (err.code === "auth/operation-not-allowed") {
-          showError("Enable 'Anonymous' sign-in in Firebase Console > Authentication > Sign-in method.");
+          showAuthError("Enable 'Anonymous' sign-in in Firebase Console > Authentication > Sign-in method.");
         } else {
-          showError("Setup failed (" + (err.code || "error") + "): " + err.message);
+          showAuthError("Sign up failed: " + (err.message || err));
         }
       }
     };
 
-    async function enterAppWithUser(user, displayName) {
-      currentUser = user;
-      let permanentName = displayName || localStorage.getItem("valadchat_permanent_name") || user.displayName;
+    // Sign In Handler
+    document.getElementById("signin-form").onsubmit = async (e) => {
+      e.preventDefault();
+      clearAuthMessages();
+      const userId = normalizeUserId(document.getElementById("si-userid").value);
+      const pass = document.getElementById("si-pass").value;
+      const remember = document.getElementById("si-remember").checked;
 
+      if (!userId || !pass) return showAuthError("Enter both User ID and Password.");
+
+      showAuthStatus("Verifying credentials...");
       try {
-        const userSnap = await get(ref(db, "users/" + user.uid));
-        if (userSnap.exists() && userSnap.val().name) {
-          permanentName = userSnap.val().name;
-          localStorage.setItem("valadchat_permanent_name", permanentName);
+        await ensureTransportAuth();
+        const snap = await get(ref(db, `v2_accounts/${userId}`));
+        if (!snap.exists()) {
+          return showAuthError(`Account "@${userId}" not found.`);
         }
-      } catch (e) {}
+        const acc = snap.val();
+        const hash = await hashPassword(pass);
+        if (hash !== acc.passwordHash) {
+          await writeAccountLog(userId, "login_failed", "Invalid password attempt");
+          return showAuthError("Incorrect password.");
+        }
 
-      if (!permanentName) {
-        document.getElementById("boot-screen").classList.add("hidden");
-        document.getElementById("login-screen").classList.remove("hidden");
-        return;
+        await writeAccountLog(userId, "signed_in", "Signed in to VALADCHAT");
+        if (remember) {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ userId, passwordHash: hash }));
+        } else {
+          localStorage.removeItem(SESSION_KEY);
+        }
+
+        document.getElementById("signin-form").reset();
+        document.getElementById("si-remember").checked = true;
+        await launchApp(acc);
+      } catch (err) {
+        showAuthError("Sign in failed: " + (err.message || err));
       }
+    };
 
-      currentDisplayName = permanentName;
-      statusEl.classList.add("hidden");
-      document.getElementById("boot-screen").classList.add("hidden");
-      document.getElementById("login-screen").classList.add("hidden");
-      document.getElementById("app-screen").classList.remove("hidden");
-      document.getElementById("user-name").textContent = permanentName;
-      document.getElementById("user-handle").textContent = "Saved Forever";
-      document.getElementById("user-avatar").textContent = permanentName.charAt(0).toUpperCase();
-
-      requestDesktopNotificationPermission();
-
-      try {
-        await update(ref(db, "users/" + user.uid), {
-          uid: user.uid,
-          name: permanentName,
-          savedForever: true,
-          updatedAt: Date.now()
-        });
-      } catch (e) {
-        console.error(e);
-      }
-
-      listenToAllUsers();
-      listenToUnlockedChats(user.uid);
-      listenToUserHiddenChats(user.uid);
-      listenToUserLeftGroups(user.uid);
-      listenToFavorites(user.uid);
-      listenToAllChats();
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        let savedName = localStorage.getItem("valadchat_permanent_name") || user.displayName;
-        if (!savedName) {
-          try {
-            const userSnap = await get(ref(db, "users/" + user.uid));
-            if (userSnap.exists() && userSnap.val().name) {
-              savedName = userSnap.val().name;
-              localStorage.setItem("valadchat_permanent_name", savedName);
+    // Boot Sequence
+    async function boot() {
+      const savedRaw = localStorage.getItem(SESSION_KEY);
+      if (savedRaw) {
+        try {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && parsed.userId && parsed.passwordHash) {
+            await ensureTransportAuth();
+            const snap = await get(ref(db, `v2_accounts/${parsed.userId}`));
+            if (snap.exists() && snap.val().passwordHash === parsed.passwordHash) {
+              await launchApp(snap.val());
+              return;
             }
-          } catch (e) {}
-        }
-
-        if (!savedName) {
-          document.getElementById("boot-screen").classList.add("hidden");
-          document.getElementById("login-screen").classList.remove("hidden");
-          return;
-        }
-        await enterAppWithUser(user, savedName);
-      } else {
-        const cachedName = localStorage.getItem("valadchat_permanent_name");
-        if (cachedName) {
-          try {
-            const cred = await signInAnonymously(auth);
-            await updateProfile(cred.user, { displayName: cachedName });
-            await enterAppWithUser(cred.user, cachedName);
-            return;
-          } catch (e) {}
-        }
-        currentUser = null;
-        activeChatId = null;
-        latestChatsSnapshotData = {};
-        userHiddenChats = {};
-        userLeftGroups = {};
-        unlockedChatsByUid = {};
-        userFavorites = { chats: {}, messages: {} };
-        document.getElementById("boot-screen").classList.add("hidden");
-        document.getElementById("app-screen").classList.add("hidden");
-        document.getElementById("login-screen").classList.remove("hidden");
-      }
-    });
-
-    function listenToAllUsers() {
-      onValue(ref(db, "users"), (snap) => {
-        allUsersByUid = snap.val() || {};
-        renderChatList();
-        if (activeChatId) {
-          if (chatMetaById.has(activeChatId)) {
-            const meta = chatMetaById.get(activeChatId);
-            document.getElementById("chat-title").textContent = meta.title;
-            document.getElementById("chat-subtitle").textContent = meta.subtitle;
           }
-          renderMessages(latestActiveMsgsObj);
+        } catch (e) {
+          console.error("Session restore failed:", e);
         }
-        if (activeTab === "fav") renderFavoritesVault();
-      });
+        localStorage.removeItem(SESSION_KEY);
+      }
+      document.getElementById("boot-screen").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
     }
 
-    function listenToUnlockedChats(uid) {
-      onValue(ref(db, `unlockedChats/${uid}`), (snap) => {
-        unlockedChatsByUid = snap.val() || {};
+    // Listener Lifecycle Cleanup
+    function detachAllListeners() {
+      globalUnsubs.forEach(fn => { try { fn(); } catch (e) {} });
+      globalUnsubs = [];
+      chatWatcherUnsubs.forEach(fn => { try { fn(); } catch (e) {} });
+      chatWatcherUnsubs.clear();
+      activeChatUnsubs.forEach(fn => { try { fn(); } catch (e) {} });
+      activeChatUnsubs = [];
+    }
+
+    // Launch Main App
+    async function launchApp(account) {
+      detachAllListeners();
+      currentAccount = account;
+      activeChatId = null;
+      activeTab = "dm";
+      chatMessagesCache = {};
+      chatUnreadCounts = {};
+
+      document.getElementById("boot-screen").classList.add("hidden");
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-screen").classList.remove("hidden");
+      document.getElementById("active-chat").classList.add("hidden");
+      document.getElementById("favorites-vault").classList.add("hidden");
+      document.getElementById("empty-chat").classList.remove("hidden");
+      updateSidebarUserUI();
+      requestNotificationPermission();
+
+      // Presence
+      const presRef = ref(db, `v2_presence/${account.userId}`);
+      const connRef = ref(db, ".info/connected");
+      globalUnsubs.push(onValue(connRef, (snap) => {
+        if (snap.val() === true) {
+          onDisconnect(presRef).set({ online: false, lastSeen: serverTimestamp() });
+          set(presRef, { online: true, lastSeen: serverTimestamp() });
+        }
+      }));
+
+      // Global Data Listeners
+      globalUnsubs.push(onValue(ref(db, "v2_accounts"), (snap) => {
+        allAccounts = snap.val() || {};
+        if (allAccounts[account.userId]) {
+          currentAccount = allAccounts[account.userId];
+          updateSidebarUserUI();
+        }
         renderChatList();
-      });
-    }
+        if (activeChatId) updateActiveChatHeader();
+      }));
 
-    function listenToUserHiddenChats(uid) {
-      onValue(ref(db, "deletedChats/" + uid), (snap) => {
+      globalUnsubs.push(onValue(ref(db, "v2_presence"), (snap) => {
+        allPresence = snap.val() || {};
+        renderChatList();
+        if (activeChatId) updateActiveChatHeader();
+      }));
+
+      globalUnsubs.push(onValue(ref(db, `v2_hiddenChats/${account.userId}`), (snap) => {
         userHiddenChats = snap.val() || {};
         renderChatList();
-      });
-    }
+      }));
 
-    function listenToUserLeftGroups(uid) {
-      onValue(ref(db, "leftGroups/" + uid), (snap) => {
-        userLeftGroups = snap.val() || {};
+      globalUnsubs.push(onValue(ref(db, `v2_unlocked/${account.userId}`), (snap) => {
+        userUnlockedChats = snap.val() || {};
         renderChatList();
-      });
-    }
+      }));
 
-    function listenToFavorites(uid) {
-      onValue(ref(db, "favorites/" + uid), (snap) => {
-        const val = snap.val() || {};
-        userFavorites = {
-          chats: val.chats || {},
-          messages: val.messages || {}
-        };
-        updateActiveChatHeaderButtons();
+      globalUnsubs.push(onValue(ref(db, `v2_favorites/${account.userId}`), (snap) => {
+        const v = snap.val() || {};
+        userFavorites = { chats: v.chats || {}, messages: v.messages || {} };
         renderChatList();
+        if (activeChatId) {
+          updateActiveChatHeader();
+          renderMessages();
+        }
         if (activeTab === "fav") renderFavoritesVault();
-      });
+      }));
+
+      globalUnsubs.push(onValue(ref(db, "v2_chats"), (snap) => {
+        allChats = snap.val() || {};
+        syncChatMessageWatchers();
+        renderChatList();
+        if (activeChatId) {
+          if (!allChats[activeChatId] || userHiddenChats[activeChatId]) {
+            closeActiveChatPane();
+          } else {
+            updateActiveChatHeader();
+          }
+        }
+      }));
     }
 
-    async function toggleFavoriteChat(chatId) {
-      if (!currentUser || !chatId) return;
-      const favChatRef = ref(db, `favorites/${currentUser.uid}/chats/${chatId}`);
-      if (userFavorites.chats && userFavorites.chats[chatId]) {
-        await remove(favChatRef);
-      } else {
-        await set(favChatRef, { savedAt: Date.now() });
-      }
+    function updateSidebarUserUI() {
+      if (!currentAccount) return;
+      document.getElementById("user-name").textContent = currentAccount.displayName;
+      document.getElementById("user-id-label").textContent = "@" + currentAccount.userId;
+      document.getElementById("user-avatar").textContent = currentAccount.displayName.charAt(0).toUpperCase();
     }
 
-    async function toggleFavoriteMessage(chatId, msgId, msgObj) {
-      if (!currentUser || !chatId || !msgId || msgObj.deletedForEveryone) return;
-      const favKey = `${chatId}__${msgId}`;
-      const favMsgRef = ref(db, `favorites/${currentUser.uid}/messages/${favKey}`);
-      if (userFavorites.messages && userFavorites.messages[favKey]) {
-        await remove(favMsgRef);
-      } else {
-        const meta = chatMetaById.get(chatId);
-        await set(favMsgRef, {
-          chatId,
-          chatTitle: (meta && meta.title) || "Chat",
-          msgId,
-          senderName: resolveUserName(msgObj.senderUid, msgObj.senderName),
-          senderUid: msgObj.senderUid || "",
-          text: msgObj.text || "",
-          image: msgObj.image || null,
-          timestamp: msgObj.timestamp || Date.now(),
-          savedAt: Date.now()
-        });
+    // Log Out
+    document.getElementById("btn-logout").onclick = async () => {
+      if (!currentAccount) return;
+      const uid = currentAccount.userId;
+      await writeAccountLog(uid, "signed_out", "Signed out from device");
+      try {
+        await set(ref(db, `v2_presence/${uid}`), { online: false, lastSeen: Date.now() });
+        if (activeChatId) await remove(ref(db, `v2_typing/${activeChatId}/${uid}`));
+      } catch (e) {}
+
+      detachAllListeners();
+      localStorage.removeItem(SESSION_KEY);
+      currentAccount = null;
+      activeChatId = null;
+      allChats = {};
+      chatMessagesCache = {};
+      chatUnreadCounts = {};
+
+      document.getElementById("app-screen").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+      setAuthTab("signin");
+    };
+
+    // Profile Modal
+    document.getElementById("btn-profile").onclick = () => {
+      if (!currentAccount) return;
+      document.getElementById("prof-userid").value = "@" + currentAccount.userId;
+      document.getElementById("prof-name").value = currentAccount.displayName || "";
+      document.getElementById("prof-bio").value = currentAccount.bio || "";
+      document.getElementById("prof-new-pass").value = "";
+      document.getElementById("modal-profile").classList.remove("hidden");
+    };
+    document.getElementById("btn-cancel-profile").onclick = () => {
+      document.getElementById("modal-profile").classList.add("hidden");
+    };
+    document.getElementById("profile-form").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!currentAccount) return;
+      const newName = document.getElementById("prof-name").value.trim().slice(0, 32);
+      const newBio = document.getElementById("prof-bio").value.trim().slice(0, 60);
+      const newPass = document.getElementById("prof-new-pass").value;
+      if (!newName) return;
+
+      const patch = {
+        displayName: newName,
+        bio: newBio || "Available on VALADCHAT",
+        updatedAt: Date.now()
+      };
+      if (newPass) {
+        if (newPass.length < 4) return alert("New password must be at least 4 characters.");
+        patch.passwordHash = await hashPassword(newPass);
       }
-    }
 
-    function updateActiveChatHeaderButtons() {
-      if (!activeChatId) return;
-      const isFav = Boolean(userFavorites.chats && userFavorites.chats[activeChatId]);
-      const favBtn = document.getElementById("btn-fav-chat");
-      favBtn.innerHTML = isFav ? "★ Saved" : "☆ Fav";
+      await update(ref(db, `v2_accounts/${currentAccount.userId}`), patch);
+      await writeAccountLog(currentAccount.userId, "profile_updated", newPass ? "Updated profile & password" : `Updated name to ${newName}`);
 
-      const chat = latestChatsSnapshotData[activeChatId];
-      const lockBadge = document.getElementById("chat-lock-badge");
-      if (chat && chat.passwordHash) {
-        lockBadge.classList.remove("hidden");
-      } else {
-        lockBadge.classList.add("hidden");
+      if (patch.passwordHash && localStorage.getItem(SESSION_KEY)) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: currentAccount.userId, passwordHash: patch.passwordHash }));
       }
+      document.getElementById("modal-profile").classList.add("hidden");
+    };
 
-      const meta = chatMetaById.get(activeChatId);
-      const leaveBtn = document.getElementById("btn-leave-group");
-      if (meta && meta.type === "group") {
-        leaveBtn.classList.remove("hidden");
-      } else {
-        leaveBtn.classList.add("hidden");
-      }
-    }
-
-    document.getElementById("btn-fav-chat").onclick = () => toggleFavoriteChat(activeChatId);
-
-    // Chat Logs Viewer
-    document.getElementById("btn-view-logs").onclick = async () => {
-      if (!activeChatId) return;
-      const meta = chatMetaById.get(activeChatId);
-      document.getElementById("logs-chat-meta").textContent =
-        `${(meta && meta.title) || activeChatId} • ID: ${activeChatId}`;
+    // Logs Modal (Account or Active Chat)
+    async function openLogsModal(path, title, subtitle) {
+      document.getElementById("logs-modal-title").textContent = title;
+      document.getElementById("logs-modal-subtitle").textContent = subtitle;
       const box = document.getElementById("logs-list-box");
-      box.innerHTML = `<p class="text-xs text-theme-secondary">Loading logs...</p>`;
-      document.getElementById("modal-chat-logs").classList.remove("hidden");
+      box.innerHTML = `<p class="text-xs text-theme-secondary text-center py-6">Loading logs...</p>`;
+      document.getElementById("modal-logs").classList.remove("hidden");
 
-      const snap = await get(ref(db, `logs/${activeChatId}`));
-      const logsObj = snap.val() || {};
-      const entries = Object.values(logsObj).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
+      const snap = await get(ref(db, path));
+      const entries = Object.values(snap.val() || {}).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
       box.innerHTML = "";
+
       if (entries.length === 0) {
-        box.innerHTML = `<p class="text-xs text-theme-secondary text-center py-6">No log entries recorded yet.</p>`;
+        lastRenderedLogsText = "";
+        box.innerHTML = `<p class="text-xs text-theme-secondary text-center py-6">No logs recorded yet.</p>`;
         return;
       }
 
-      entries.forEach((entry) => {
+      lastRenderedLogsText = entries.map(en =>
+        `[${new Date(en.timestamp).toLocaleString()}] @${en.userId} (${resolveDisplayName(en.userId, en.userName)}) — ${en.action}${en.detail ? ": " + en.detail : ""}`
+      ).join("\n");
+
+      entries.forEach(en => {
         const row = document.createElement("div");
-        row.className = "imessage-glass rounded-xl p-2.5 text-xs flex items-center justify-between gap-2";
+        row.className = "imessage-glass rounded-xl p-2.5 text-xs flex items-start justify-between gap-2";
         const left = document.createElement("div");
         left.className = "min-w-0";
-        const who = document.createElement("p");
-        who.className = "font-semibold text-theme-primary truncate";
-        who.textContent = `${resolveUserName(entry.uid, entry.userName)} • ${entry.action}`;
-        const det = document.createElement("p");
-        det.className = "text-[11px] text-theme-secondary truncate";
-        det.textContent = entry.detail || "";
-        left.appendChild(who);
-        if (entry.detail) left.appendChild(det);
-
+        const head = document.createElement("p");
+        head.className = "font-semibold text-theme-primary truncate";
+        head.textContent = `${resolveDisplayName(en.userId, en.userName)} (@${en.userId}) • ${en.action}`;
+        left.appendChild(head);
+        if (en.detail) {
+          const det = document.createElement("p");
+          det.className = "text-[11px] text-theme-secondary break-words mt-0.5";
+          det.textContent = en.detail;
+          left.appendChild(det);
+        }
         const ts = document.createElement("span");
         ts.className = "text-[10px] text-theme-secondary flex-shrink-0";
-        ts.textContent = new Date(entry.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
+        ts.textContent = new Date(en.timestamp).toLocaleString([], { dateStyle: "short", timeStyle: "short" });
         row.appendChild(left);
         row.appendChild(ts);
         box.appendChild(row);
       });
-    };
+    }
 
+    document.getElementById("btn-account-logs").onclick = () => {
+      if (!currentAccount) return;
+      openLogsModal(`v2_logs/account/${currentAccount.userId}`, "Account & Security Logs", `@${currentAccount.userId}`);
+    };
+    document.getElementById("btn-chat-logs").onclick = () => {
+      if (!activeChatId) return;
+      openLogsModal(`v2_logs/chat/${activeChatId}`, "Chat Activity Logs", `Chat ID: ${activeChatId}`);
+    };
+    document.getElementById("btn-copy-logs").onclick = async () => {
+      if (!lastRenderedLogsText) return;
+      try {
+        await navigator.clipboard.writeText(lastRenderedLogsText);
+        alert("Logs copied to clipboard.");
+      } catch (e) {
+        prompt("Copy logs:", lastRenderedLogsText);
+      }
+    };
     document.getElementById("btn-close-logs").onclick = () => {
-      document.getElementById("modal-chat-logs").classList.add("hidden");
+      document.getElementById("modal-logs").classList.add("hidden");
     };
 
-    // Password Unlock Flow
-    function promptChatUnlock(chatId) {
-      pendingUnlockChatId = String(chatId);
-      const chat = latestChatsSnapshotData[pendingUnlockChatId];
-      document.getElementById("unlock-chat-id-input").value = pendingUnlockChatId;
-      document.getElementById("unlock-chat-pass-input").value = "";
-      document.getElementById("unlock-error").classList.add("hidden");
-      document.getElementById("unlock-chat-desc").textContent =
-        `Enter credentials for "${(chat && chat.name) || pendingUnlockChatId}".`;
-      document.getElementById("modal-chat-password").classList.remove("hidden");
+    // Chat Access & Metadata Helpers
+    function isChatVisibleToMe(chatId, chat) {
+      if (!chat || !currentAccount) return false;
+      if (userHiddenChats[chatId]) return false;
+      const myId = currentAccount.userId;
+      if (chat.type === "dm") {
+        return Boolean(chat.members && chat.members[myId]);
+      }
+      // Groups: visible if member, OR if not left & open/discoverable
+      if (chat.leftBy && chat.leftBy[myId]) return false;
+      return true;
     }
 
-    document.getElementById("btn-cancel-unlock").onclick = () => {
-      pendingUnlockChatId = null;
-      document.getElementById("modal-chat-password").classList.add("hidden");
-    };
+    function getOtherDmUserId(chat) {
+      if (!chat || chat.type !== "dm" || !currentAccount) return null;
+      const ids = Object.keys(chat.members || {});
+      return ids.find(id => id !== currentAccount.userId) || currentAccount.userId;
+    }
 
-    document.getElementById("password-unlock-form").onsubmit = async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const enteredId = document.getElementById("unlock-chat-id-input").value.trim();
-      const enteredPass = document.getElementById("unlock-chat-pass-input").value;
-      const chat = latestChatsSnapshotData[enteredId];
+    function getChatTitle(chat) {
+      if (!chat) return "Chat";
+      if (chat.type === "group") return chat.name || "Group";
+      const otherId = getOtherDmUserId(chat);
+      return resolveDisplayName(otherId, chat.name);
+    }
 
-      if (!chat || !chat.passwordHash) {
-        const err = document.getElementById("unlock-error");
-        err.textContent = "Chat ID not found or has no password set.";
-        err.classList.remove("hidden");
-        return;
+    function getChatSubtitle(chat) {
+      if (!chat) return "";
+      if (chat.deletedForEveryone) return `Deleted by ${resolveDisplayName(chat.deletedById, chat.deletedBy)}`;
+      if (chat.type === "group") {
+        const names = Object.keys(chat.members || {}).map(uid => resolveDisplayName(uid));
+        return names.join(", ") || "Group Chat";
+      }
+      const otherId = getOtherDmUserId(chat);
+      return `@${otherId} • ${formatLastSeen(otherId)}`;
+    }
+
+    function getLastMessageInfo(chatId) {
+      const msgs = chatMessagesCache[chatId] || {};
+      const myId = currentAccount ? currentAccount.userId : "";
+      const visible = Object.values(msgs)
+        .filter(m => !(m.deletedFor && m.deletedFor[myId]))
+        .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+      if (visible.length === 0) return { text: "", ts: (allChats[chatId] && allChats[chatId].createdAt) || 0 };
+      const last = visible[visible.length - 1];
+      let preview = "";
+      if (last.deletedForEveryone) preview = "🚫 This message was deleted";
+      else if (last.image && !last.text) preview = "📷 Screenshot";
+      else if (last.image) preview = "📷 " + last.text;
+      else preview = last.text || "";
+      return { text: preview, ts: last.timestamp || 0 };
+    }
+
+    // Watch messages across all visible chats for unread counts, previews, and notifications
+    function syncChatMessageWatchers() {
+      if (!currentAccount) return;
+      const myId = currentAccount.userId;
+      const visibleIds = new Set(
+        Object.entries(allChats).filter(([id, c]) => isChatVisibleToMe(id, c)).map(([id]) => id)
+      );
+
+      // Remove stale watchers
+      for (const [chatId, unsub] of chatWatcherUnsubs.entries()) {
+        if (!visibleIds.has(chatId)) {
+          unsub();
+          chatWatcherUnsubs.delete(chatId);
+          delete chatMessagesCache[chatId];
+          delete chatUnreadCounts[chatId];
+        }
       }
 
-      const enteredHash = await hashPassword(enteredPass);
-      if (enteredHash !== chat.passwordHash) {
-        const err = document.getElementById("unlock-error");
-        err.textContent = "Incorrect chat ID or password.";
-        err.classList.remove("hidden");
-        await writeChatLog(enteredId, "unlock_failed", "Wrong password attempt");
-        return;
+      // Add new watchers
+      visibleIds.forEach(chatId => {
+        if (chatWatcherUnsubs.has(chatId)) return;
+        let initialized = false;
+        const seenKeys = new Set();
+
+        const unsub = onValue(ref(db, `v2_messages/${chatId}`), (snap) => {
+          const msgs = snap.val() || {};
+          chatMessagesCache[chatId] = msgs;
+
+          // Compute unread count
+          let unread = 0;
+          Object.entries(msgs).forEach(([k, m]) => {
+            if (!m) return;
+            const hiddenForMe = Boolean(m.deletedFor && m.deletedFor[myId]);
+            if (!hiddenForMe && !m.deletedForEveryone && m.senderId !== myId && !(m.readBy && m.readBy[myId])) {
+              unread++;
+            }
+            if (initialized && !seenKeys.has(k)) {
+              seenKeys.add(k);
+              if (m.senderId !== myId && !hiddenForMe) {
+                const c = allChats[chatId];
+                triggerNotification(chatId, getChatTitle(c), resolveDisplayName(m.senderId, m.senderName), m);
+              }
+            } else if (!initialized) {
+              seenKeys.add(k);
+            }
+          });
+
+          initialized = true;
+          chatUnreadCounts[chatId] = unread;
+          renderChatList();
+
+          if (activeChatId === chatId) {
+            renderMessages();
+            if (!document.hidden) markActiveChatMessagesRead();
+          }
+        });
+        chatWatcherUnsubs.set(chatId, unsub);
+      });
+    }
+
+    async function markActiveChatMessagesRead() {
+      if (!activeChatId || !currentAccount) return;
+      const myId = currentAccount.userId;
+      const msgs = chatMessagesCache[activeChatId] || {};
+      const updates = {};
+      Object.entries(msgs).forEach(([msgId, m]) => {
+        if (m && m.senderId !== myId && !m.deletedForEveryone && !(m.readBy && m.readBy[myId])) {
+          updates[`v2_messages/${activeChatId}/${msgId}/readBy/${myId}`] = Date.now();
+        }
+      });
+      if (Object.keys(updates).length > 0) {
+        try { await update(ref(db), updates); } catch (e) {}
       }
-
-      await set(ref(db, `unlockedChats/${currentUser.uid}/${enteredId}`), {
-        unlockedAt: Date.now()
-      });
-      await writeChatLog(enteredId, "unlocked", "Verified chat password");
-      document.getElementById("modal-chat-password").classList.add("hidden");
-      pendingUnlockChatId = null;
-
-      const title = getChatTitle(chat, currentUser.uid);
-      const subtitle = getChatSubtitle(chat);
-      await openChat(enteredId, title, subtitle, true);
-    };
-
-    function syncDeleteChatSelectOptions(visibleChats) {
-      const sel = document.getElementById("select-delete-chat");
-      if (!sel) return;
-      const previousSelection = sel.value;
-      sel.innerHTML = `<option value="">Select Chat...</option>`;
-
-      visibleChats.forEach(([id, chat]) => {
-        const key = String(id);
-        const opt = document.createElement("option");
-        opt.value = key;
-        const meta = chatMetaById.get(key);
-        opt.textContent = (meta && meta.title) || chat.name || key;
-        sel.appendChild(opt);
-      });
-
-      if (previousSelection && chatMetaById.has(previousSelection) && !(userHiddenChats && userHiddenChats[previousSelection])) {
-        sel.value = previousSelection;
-      } else if (activeChatId) {
-        sel.value = String(activeChatId);
-      }
     }
 
-    function getSelectedDeleteTargetId() {
-      const sel = document.getElementById("select-delete-chat");
-      if (sel && sel.value) return sel.value;
-      return activeChatId;
-    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && activeChatId) markActiveChatMessagesRead();
+    });
 
-    function openDeleteModalForChat(chatId) {
-      targetDeleteChatId = String(chatId);
-      const meta = chatMetaById.get(targetDeleteChatId);
-      document.getElementById("delete-modal-chat-label").textContent =
-        "Selected chat: " + ((meta && meta.title) || targetDeleteChatId);
-      document.getElementById("modal-chat-delete").classList.remove("hidden");
-    }
-
-    document.getElementById("btn-cancel-delete-modal").onclick = () => {
-      targetDeleteChatId = null;
-      document.getElementById("modal-chat-delete").classList.add("hidden");
-    };
-
-    document.getElementById("btn-modal-delete-me").onclick = async () => {
-      const id = targetDeleteChatId;
-      document.getElementById("modal-chat-delete").classList.add("hidden");
-      if (id) await deleteChatForMe(id);
-    };
-
-    document.getElementById("btn-modal-delete-everyone").onclick = async () => {
-      const id = targetDeleteChatId;
-      document.getElementById("modal-chat-delete").classList.add("hidden");
-      if (id) await deleteChatForEveryone(id);
-    };
-
-    async function deleteChatForMe(targetChatId) {
-      if (!currentUser || !targetChatId) return;
-      const meta = chatMetaById.get(targetChatId);
-      const label = (meta && meta.title) || "this chat";
-      if (!confirm(`Delete "${label}" only for you? Other participants will still keep this chat.`)) return;
-
-      const wasActive = String(activeChatId) === String(targetChatId);
-      if (wasActive && activeMessagesRef) {
-        off(activeMessagesRef);
-        activeChatId = null;
-        aiDrawer.classList.add("hidden");
-        document.getElementById("active-chat").classList.add("hidden");
-        document.getElementById("empty-chat").classList.remove("hidden");
-        document.getElementById("chat-pane").classList.add("hidden");
-        document.getElementById("sidebar").classList.remove("hidden");
-      }
-
-      await writeChatLog(targetChatId, "deleted_for_me", "Removed chat from own list");
-      await set(ref(db, `deletedChats/${currentUser.uid}/${targetChatId}`), {
-        deletedAt: Date.now()
-      });
-      await remove(ref(db, `chats/${targetChatId}/members/${currentUser.uid}`));
-      await remove(ref(db, `favorites/${currentUser.uid}/chats/${targetChatId}`));
-      renderChatList();
-    }
-
-    async function deleteChatForEveryone(targetChatId) {
-      if (!currentUser || !targetChatId) return;
-      const meta = chatMetaById.get(targetChatId);
-      const label = (meta && meta.title) || "this chat";
-      if (!confirm(`Delete "${label}" for EVERYONE? All messages will be cleared and a deleted trail will remain.`)) return;
-
-      await writeChatLog(targetChatId, "deleted_for_everyone", "Cleared messages for all members");
-      await remove(ref(db, "messages/" + targetChatId));
-      await update(ref(db, "chats/" + targetChatId), {
-        deletedForEveryone: true,
-        deletedBy: currentDisplayName,
-        deletedAt: Date.now()
-      });
-      await push(ref(db, "messages/" + targetChatId), {
-        senderUid: currentUser.uid,
-        senderName: currentDisplayName,
-        text: `🚫 ${currentDisplayName} deleted this chat for everyone`,
-        image: null,
-        deletedForEveryone: true,
-        isSystemTrail: true,
-        timestamp: Date.now()
-      });
-      await remove(ref(db, `favorites/${currentUser.uid}/chats/${targetChatId}`));
-    }
-
-    async function deleteMessageForEveryone(chatId, msgId) {
-      if (!currentUser || !chatId || !msgId) return;
-      if (!confirm("Delete this message for everyone?")) return;
-
-      const favKey = `${chatId}__${msgId}`;
-      await remove(ref(db, `favorites/${currentUser.uid}/messages/${favKey}`));
-
-      await update(ref(db, `messages/${chatId}/${msgId}`), {
-        text: "🚫 This message was deleted",
-        image: null,
-        deletedForEveryone: true,
-        deletedBy: currentDisplayName,
-        deletedAt: Date.now()
-      });
-      await writeChatLog(chatId, "message_deleted", `Deleted message ${msgId} for everyone`);
-    }
-
-    document.getElementById("btn-delete-me").onclick = () => {
-      const targetId = getSelectedDeleteTargetId();
-      if (!targetId) return alert("Select a chat first.");
-      deleteChatForMe(targetId);
-    };
-
-    document.getElementById("btn-delete-everyone").onclick = () => {
-      const targetId = getSelectedDeleteTargetId();
-      if (!targetId) return alert("Select a chat first.");
-      deleteChatForEveryone(targetId);
-    };
-
-    document.getElementById("btn-leave-group").onclick = async () => {
-      if (!currentUser || !activeChatId) return;
-      const meta = chatMetaById.get(activeChatId);
-      if (!meta || meta.type !== "group") return;
-
-      const confirmed = confirm(`Leave group "${meta.title}"?`);
-      if (!confirmed) return;
-
-      const leavingChatId = activeChatId;
-      await writeChatLog(leavingChatId, "left_group", "Left group");
-      await set(ref(db, `leftGroups/${currentUser.uid}/${leavingChatId}`), { leftAt: Date.now() });
-      await remove(ref(db, `chats/${leavingChatId}/members/${currentUser.uid}`));
-      await remove(ref(db, `favorites/${currentUser.uid}/chats/${leavingChatId}`));
-
-      if (activeMessagesRef) off(activeMessagesRef);
-      activeChatId = null;
-      aiDrawer.classList.add("hidden");
-      document.getElementById("active-chat").classList.add("hidden");
-      document.getElementById("empty-chat").classList.remove("hidden");
-      document.getElementById("chat-pane").classList.add("hidden");
-      document.getElementById("sidebar").classList.remove("hidden");
+    // Sidebar Rendering & Search
+    document.getElementById("sidebar-search").oninput = (e) => {
+      searchFilterText = e.target.value.trim().toLowerCase();
       renderChatList();
     };
 
     function setActiveTab(tab) {
       activeTab = tab;
-      const tabs = {
+      const map = {
         dm: document.getElementById("tab-dm"),
         group: document.getElementById("tab-group"),
         fav: document.getElementById("tab-fav")
       };
-      Object.entries(tabs).forEach(([key, el]) => {
-        if (key === tab) {
-          el.className = "py-1.5 px-2 rounded-xl text-xs font-semibold transition imessage-bubble-sent text-white";
-        } else {
-          el.className = "py-1.5 px-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary";
-        }
+      Object.entries(map).forEach(([k, el]) => {
+        el.className = "py-1.5 px-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1 " + (
+          k === tab ? "imessage-bubble-sent text-white" : "text-theme-secondary hover:text-theme-primary"
+        );
       });
 
       if (tab === "fav") {
-        activeChatId = null;
-        aiDrawer.classList.add("hidden");
+        closeActiveChatPane(false);
         document.getElementById("empty-chat").classList.add("hidden");
-        document.getElementById("active-chat").classList.add("hidden");
         document.getElementById("favorites-vault").classList.remove("hidden");
         document.getElementById("sidebar").classList.add("hidden", "md:flex");
         document.getElementById("chat-pane").classList.remove("hidden");
@@ -1220,330 +1388,152 @@
       }
       renderChatList();
     }
-
     document.getElementById("tab-dm").onclick = () => setActiveTab("dm");
     document.getElementById("tab-group").onclick = () => setActiveTab("group");
     document.getElementById("tab-fav").onclick = () => setActiveTab("fav");
 
-    function renderFavoritesVault() {
-      const box = document.getElementById("favorites-items-box");
-      box.innerHTML = "";
-
-      const favMsgs = Object.entries(userFavorites.messages || {}).sort(
-        (a, b) => (b[1].savedAt || 0) - (a[1].savedAt || 0)
-      );
-
-      if (favMsgs.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "text-xs text-theme-secondary text-center mt-12";
-        empty.textContent = "No saved messages yet. Click the ★ icon next to any message or screenshot to save it here.";
-        box.appendChild(empty);
-        return;
-      }
-
-      favMsgs.forEach(([favKey, item]) => {
-        const card = document.createElement("div");
-        card.className = "imessage-glass rounded-2xl p-3.5 space-y-2";
-
-        const top = document.createElement("div");
-        top.className = "flex items-center justify-between gap-2";
-
-        const info = document.createElement("div");
-        info.className = "min-w-0";
-        const title = document.createElement("p");
-        title.className = "text-xs font-semibold text-theme-primary truncate";
-        const liveSender = resolveUserName(item.senderUid, item.senderName);
-        const liveChatTitle = (chatMetaById.get(item.chatId) && chatMetaById.get(item.chatId).title) || item.chatTitle;
-        title.textContent = `${liveSender} • ${liveChatTitle}`;
-        const date = document.createElement("p");
-        date.className = "text-[10px] text-theme-secondary";
-        date.textContent = new Date(item.timestamp).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-        info.appendChild(title);
-        info.appendChild(date);
-
-        const actions = document.createElement("div");
-        actions.className = "flex items-center gap-1.5 flex-shrink-0";
-
-        if (chatMetaById.has(item.chatId)) {
-          const jumpBtn = document.createElement("button");
-          jumpBtn.type = "button";
-          jumpBtn.className = "px-2.5 py-1 rounded-lg imessage-glass text-[11px] text-sky-400 hover:bg-white/10";
-          jumpBtn.textContent = "Open Chat";
-          jumpBtn.onclick = () => {
-            const meta = chatMetaById.get(item.chatId);
-            setActiveTab(meta.type === "group" ? "group" : "dm");
-            openChat(item.chatId, meta.title, meta.subtitle);
-          };
-          actions.appendChild(jumpBtn);
-        }
-
-        const unfavBtn = document.createElement("button");
-        unfavBtn.type = "button";
-        unfavBtn.className = "px-2 py-1 rounded-lg imessage-glass text-[11px] text-amber-400 hover:bg-white/10";
-        unfavBtn.title = "Remove from Favorites";
-        unfavBtn.innerHTML = "★";
-        unfavBtn.onclick = () => toggleFavoriteMessage(item.chatId, item.msgId, item);
-        actions.appendChild(unfavBtn);
-
-        top.appendChild(info);
-        top.appendChild(actions);
-        card.appendChild(top);
-
-        if (item.image) {
-          const img = document.createElement("img");
-          img.src = item.image;
-          img.className = "rounded-xl max-h-64 w-auto cursor-zoom-in border border-theme";
-          img.onclick = () => {
-            document.getElementById("lightbox-img").src = item.image;
-            document.getElementById("lightbox").classList.remove("hidden");
-          };
-          card.appendChild(img);
-        }
-
-        if (item.text) {
-          const p = document.createElement("p");
-          p.className = "text-sm text-theme-primary whitespace-pre-wrap break-words";
-          p.textContent = item.text;
-          card.appendChild(p);
-        }
-
-        box.appendChild(card);
-      });
-    }
-
-    function closeModals() {
-      document.getElementById("modal-dm").classList.add("hidden");
-      document.getElementById("modal-group").classList.add("hidden");
-    }
-    document.getElementById("btn-new-dm").onclick = () => document.getElementById("modal-dm").classList.remove("hidden");
-    document.getElementById("btn-new-group").onclick = () => document.getElementById("modal-group").classList.remove("hidden");
-    document.getElementById("btn-cancel-dm").onclick = closeModals;
-    document.getElementById("btn-cancel-group").onclick = closeModals;
-    document.getElementById("lightbox").onclick = () => document.getElementById("lightbox").classList.add("hidden");
-
-    document.getElementById("btn-create-dm").onclick = async () => {
-      const label = document.getElementById("dm-name-input").value.trim() || "Direct Chat";
-      const rawPass = document.getElementById("dm-password-input").value;
-      const passwordHash = rawPass ? await hashPassword(rawPass) : null;
-
-      const newDmRef = push(ref(db, "chats"));
-      await set(newDmRef, {
-        type: "dm",
-        name: label,
-        ownerUid: currentUser.uid,
-        passwordHash,
-        members: {
-          [currentUser.uid]: currentDisplayName
-        },
-        createdAt: Date.now()
-      });
-      if (passwordHash) {
-        await set(ref(db, `unlockedChats/${currentUser.uid}/${newDmRef.key}`), { unlockedAt: Date.now() });
-      }
-      await writeChatLog(newDmRef.key, "created_chat", passwordHash ? "Created password-protected DM" : "Created DM");
-
-      document.getElementById("dm-name-input").value = "";
-      document.getElementById("dm-password-input").value = "";
-      closeModals();
-      setActiveTab("dm");
-      await openChat(newDmRef.key, label, currentDisplayName, true);
-    };
-
-    document.getElementById("btn-create-group").onclick = async () => {
-      const name = document.getElementById("group-name-input").value.trim();
-      if (!name) return alert("Enter a group name.");
-      const rawPass = document.getElementById("group-password-input").value;
-      const passwordHash = rawPass ? await hashPassword(rawPass) : null;
-
-      const newGroupRef = push(ref(db, "chats"));
-      await set(newGroupRef, {
-        type: "group",
-        name: name,
-        ownerUid: currentUser.uid,
-        passwordHash,
-        members: {
-          [currentUser.uid]: currentDisplayName
-        },
-        createdAt: Date.now()
-      });
-      if (passwordHash) {
-        await set(ref(db, `unlockedChats/${currentUser.uid}/${newGroupRef.key}`), { unlockedAt: Date.now() });
-      }
-      await writeChatLog(newGroupRef.key, "created_group", passwordHash ? "Created password-protected group" : "Created group");
-
-      document.getElementById("group-name-input").value = "";
-      document.getElementById("group-password-input").value = "";
-      closeModals();
-      setActiveTab("group");
-      await openChat(newGroupRef.key, name, currentDisplayName, true);
-    };
-
-    function getLiveMemberNames(chat) {
-      return Object.entries(chat.members || {}).map(([uid, storedName]) => resolveUserName(uid, storedName));
-    }
-
-    function getChatTitle(chat, myUid) {
-      if (chat.type === "group") return chat.name || "Group";
-      const entries = Object.entries(chat.members || {});
-      const other = entries.find(([uid]) => uid !== myUid);
-      return other ? resolveUserName(other[0], other[1]) : (chat.name || "Direct Chat");
-    }
-
-    function getChatSubtitle(chat) {
-      if (chat.deletedForEveryone) {
-        return `Deleted by ${chat.deletedBy || "a member"}`;
-      }
-      const memberNames = getLiveMemberNames(chat);
-      if (chat.type === "group") return memberNames.join(", ");
-      return memberNames.length > 1 ? memberNames.join(" & ") : "Open " + MAIN_APP_LINK + " to join";
-    }
-
-    function watchChatForNotifications(chatId, chatTitle) {
-      if (watchedChatListeners.has(chatId)) return;
-      watchedChatListeners.add(chatId);
-
-      let initialLoadDone = false;
-      const knownKeys = new Set();
-
-      onValue(ref(db, "messages/" + chatId), (snapshot) => {
-        const msgs = snapshot.val() || {};
-        const entries = Object.entries(msgs);
-
-        if (!initialLoadDone) {
-          entries.forEach(([key]) => knownKeys.add(key));
-          initialLoadDone = true;
-          return;
-        }
-
-        entries.forEach(([key, m]) => {
-          if (!knownKeys.has(key)) {
-            knownKeys.add(key);
-            if (currentUser && m.senderUid !== currentUser.uid) {
-              const meta = chatMetaById.get(chatId);
-              triggerMessageNotification(
-                chatId,
-                (meta && meta.title) || chatTitle,
-                resolveUserName(m.senderUid, m.senderName),
-                m
-              );
-            }
-          }
-        });
-      });
-    }
-
     function renderChatList() {
-      if (!currentUser) return;
-      const myUid = currentUser.uid;
+      if (!currentAccount) return;
+      const myId = currentAccount.userId;
       const listEl = document.getElementById("chat-list");
       listEl.innerHTML = "";
 
-      const allChats = Object.entries(latestChatsSnapshotData || {}).filter(
-        ([id, chat]) => chat && !(userHiddenChats && userHiddenChats[id])
-      );
+      const visibleEntries = Object.entries(allChats).filter(([id, c]) => isChatVisibleToMe(id, c));
 
-      allChats.forEach(([id, chat]) => {
-        const chatKey = String(id);
-        const title = getChatTitle(chat, myUid);
-        const fullSubtitle = getChatSubtitle(chat);
-        chatMetaById.set(chatKey, {
-          title,
-          subtitle: fullSubtitle,
-          type: chat.type,
-          deletedForEveryone: Boolean(chat.deletedForEveryone),
-          passwordProtected: Boolean(chat.passwordHash)
-        });
-        watchChatForNotifications(chatKey, title);
+      // Update Tab Unread Badges
+      let dmUnread = 0;
+      let groupUnread = 0;
+      visibleEntries.forEach(([id, c]) => {
+        const count = chatUnreadCounts[id] || 0;
+        if (c.type === "group") groupUnread += count;
+        else dmUnread += count;
       });
+      const bDm = document.getElementById("badge-dm");
+      const bGrp = document.getElementById("badge-group");
+      bDm.textContent = dmUnread;
+      bDm.classList.toggle("hidden", dmUnread === 0);
+      bGrp.textContent = groupUnread;
+      bGrp.classList.toggle("hidden", groupUnread === 0);
 
-      const accessibleChats = allChats.filter(([id, chat]) => {
-        if (chat.type === "group" && userLeftGroups && userLeftGroups[id]) return false;
+      // Filter by tab & search
+      let filtered = visibleEntries.filter(([id, c]) => {
+        if (activeTab === "dm" && c.type !== "dm") return false;
+        if (activeTab === "group" && c.type !== "group") return false;
+        if (activeTab === "fav" && !(userFavorites.chats && userFavorites.chats[id])) return false;
+        if (searchFilterText) {
+          const title = getChatTitle(c).toLowerCase();
+          const sub = getChatSubtitle(c).toLowerCase();
+          return title.includes(searchFilterText) || sub.includes(searchFilterText) || id.toLowerCase().includes(searchFilterText);
+        }
         return true;
       });
-      syncDeleteChatSelectOptions(accessibleChats);
 
-      const filteredChats = accessibleChats.filter(([id, chat]) => {
-        if (activeTab === "dm") return chat.type !== "group";
-        if (activeTab === "group") return chat.type === "group";
-        if (activeTab === "fav") return Boolean(userFavorites.chats && userFavorites.chats[id]);
-        return true;
-      });
+      // Sort newest activity first
+      filtered.sort((a, b) => getLastMessageInfo(b[0]).ts - getLastMessageInfo(a[0]).ts);
 
-      if (filteredChats.length === 0) {
+      if (filtered.length === 0) {
         const empty = document.createElement("p");
         empty.className = "text-xs text-theme-secondary text-center mt-10 px-4";
-        if (activeTab === "dm") empty.textContent = "No individual chats yet. Tap + Direct Chat.";
-        else if (activeTab === "group") empty.textContent = "No groups yet. Tap + New Group.";
-        else empty.textContent = "No favorite chats yet. Star any chat using ☆ Fav in the header.";
+        if (searchFilterText) empty.textContent = "No matching chats found.";
+        else if (activeTab === "dm") empty.textContent = "No individual chats yet. Tap + Direct Chat to message a user.";
+        else if (activeTab === "group") empty.textContent = "No groups yet. Tap + New Group to create one.";
+        else empty.textContent = "No favorite chats yet. Tap ☆ Fav inside any chat.";
         listEl.appendChild(empty);
         return;
       }
 
-      filteredChats.forEach(([id, chat]) => {
-        const chatKey = String(id);
-        const isSelected = activeChatId !== null && String(activeChatId) === chatKey;
-        const memberNames = getLiveMemberNames(chat);
-        const isMember = Boolean(chat.members && chat.members[myUid]);
-        const isLocked = Boolean(chat.passwordHash && !(unlockedChatsByUid && unlockedChatsByUid[chatKey]));
-        const title = getChatTitle(chat, myUid);
-        const subtitle = chat.deletedForEveryone
-          ? "🚫 Deleted chat"
-          : (isLocked
-              ? "🔒 Password required"
-              : (chat.type === "group"
-                  ? (isMember ? `${memberNames.length} members` : `${memberNames.length} members • Tap to Join`)
-                  : "Direct Chat"));
-        const fullSubtitle = getChatSubtitle(chat);
-        const isFavChat = Boolean(userFavorites.chats && userFavorites.chats[chatKey]);
+      filtered.forEach(([chatId, chat]) => {
+        const isSelected = activeChatId === chatId;
+        const isLocked = Boolean(chat.passwordHash && !userUnlockedChats[chatId]);
+        const isFav = Boolean(userFavorites.chats && userFavorites.chats[chatId]);
+        const unread = chatUnreadCounts[chatId] || 0;
+        const title = getChatTitle(chat);
+        const lastInfo = getLastMessageInfo(chatId);
+        const otherDmId = chat.type === "dm" ? getOtherDmUserId(chat) : null;
+        const online = otherDmId ? isUserOnline(otherDmId) : false;
+
+        let subPreview = "";
+        if (chat.deletedForEveryone) subPreview = "🚫 Deleted chat";
+        else if (isLocked) subPreview = "🔒 Password required";
+        else if (lastInfo.text) subPreview = lastInfo.text;
+        else if (chat.type === "group") {
+          const count = Object.keys(chat.members || {}).length;
+          const amMember = Boolean(chat.members && chat.members[myId]);
+          subPreview = amMember ? `${count} members` : `${count} members • Tap to Join`;
+        } else {
+          subPreview = `@${otherDmId}`;
+        }
 
         const row = document.createElement("div");
         row.className = "w-full p-2.5 rounded-2xl transition flex items-center gap-2 " + (
-          isSelected
-            ? "imessage-bubble-sent text-white"
-            : "hover:bg-white/10"
+          isSelected ? "imessage-bubble-sent text-white" : "hover:bg-white/10"
         );
 
         const openBtn = document.createElement("button");
         openBtn.type = "button";
         openBtn.className = "flex-1 text-left flex items-center gap-2.5 min-w-0";
 
+        const avWrap = document.createElement("div");
+        avWrap.className = "relative flex-shrink-0";
         const avatar = document.createElement("div");
-        avatar.className = "w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm flex-shrink-0 " + (
-          isSelected
-            ? "bg-white/20 text-white"
-            : "imessage-glass text-sky-400"
+        avatar.className = "w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm " + (
+          isSelected ? "bg-white/20 text-white" : "imessage-glass text-sky-400"
         );
         avatar.textContent = title.charAt(0).toUpperCase();
+        avWrap.appendChild(avatar);
+
+        if (chat.type === "dm" && online) {
+          const dot = document.createElement("span");
+          dot.className = "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0d121d]";
+          avWrap.appendChild(dot);
+        }
 
         const info = document.createElement("div");
         info.className = "min-w-0 flex-1";
+
+        const topLine = document.createElement("div");
+        topLine.className = "flex items-center justify-between gap-1.5";
         const pTitle = document.createElement("p");
         pTitle.className = "text-sm font-semibold truncate " + (
-          isSelected
-            ? "text-white"
-            : (chat.deletedForEveryone ? "text-theme-secondary italic" : "text-theme-primary")
+          isSelected ? "text-white" : (chat.deletedForEveryone ? "text-theme-secondary italic" : "text-theme-primary")
         );
-        pTitle.textContent = (isFavChat ? "★ " : "") + (chat.passwordHash ? "🔒 " : "") + title;
-        const pSub = document.createElement("p");
-        pSub.className = "text-xs truncate " + (isSelected ? "text-white/80" : "text-theme-secondary");
-        pSub.textContent = subtitle;
+        pTitle.textContent = (isFav ? "★ " : "") + (chat.passwordHash ? "🔒 " : "") + title;
+        const pTime = document.createElement("span");
+        pTime.className = "text-[10px] flex-shrink-0 " + (isSelected ? "text-white/80" : "text-theme-secondary");
+        pTime.textContent = formatShortTime(lastInfo.ts);
+        topLine.appendChild(pTitle);
+        topLine.appendChild(pTime);
 
-        info.appendChild(pTitle);
-        info.appendChild(pSub);
-        openBtn.appendChild(avatar);
+        const bottomLine = document.createElement("div");
+        bottomLine.className = "flex items-center justify-between gap-1.5 mt-0.5";
+        const pSub = document.createElement("p");
+        pSub.className = "text-xs truncate " + (isSelected ? "text-white/85" : "text-theme-secondary");
+        pSub.textContent = subPreview;
+        bottomLine.appendChild(pSub);
+
+        if (unread > 0 && !isSelected) {
+          const pill = document.createElement("span");
+          pill.className = "px-1.5 py-0.5 rounded-full imessage-send-btn text-white text-[10px] font-bold flex-shrink-0";
+          pill.textContent = unread > 99 ? "99+" : unread;
+          bottomLine.appendChild(pill);
+        }
+
+        info.appendChild(topLine);
+        info.appendChild(bottomLine);
+        openBtn.appendChild(avWrap);
         openBtn.appendChild(info);
-        openBtn.onclick = () => openChat(chatKey, title, fullSubtitle);
+        openBtn.onclick = () => openChat(chatId);
 
         const optBtn = document.createElement("button");
         optBtn.type = "button";
-        optBtn.title = "Choose Delete for Me or Delete for Everyone";
+        optBtn.title = "Delete Chat Options";
         optBtn.className = "px-2 py-1 rounded-lg text-xs font-bold transition flex-shrink-0 " + (
           isSelected ? "text-white/90 hover:text-white hover:bg-white/15" : "text-theme-secondary hover:text-rose-400 hover:bg-rose-500/10"
         );
         optBtn.innerHTML = "⋮";
         optBtn.onclick = (e) => {
           e.stopPropagation();
-          openDeleteModalForChat(chatKey);
+          openDeleteModalForChat(chatId);
         };
 
         row.appendChild(openBtn);
@@ -1552,198 +1542,887 @@
       });
     }
 
-    function listenToAllChats() {
-      onValue(ref(db, "chats"), (snapshot) => {
-        latestChatsSnapshotData = snapshot.val() || {};
-        renderChatList();
-        if (activeChatId && chatMetaById.has(activeChatId)) {
-          const meta = chatMetaById.get(activeChatId);
-          document.getElementById("chat-title").textContent = meta.title;
-          document.getElementById("chat-subtitle").textContent = meta.subtitle;
-          updateComposerLockState(meta.deletedForEveryone);
-          updateActiveChatHeaderButtons();
-        }
-      });
-    }
-
-    function updateComposerLockState(isChatDeletedForEveryone) {
-      const msgInput = document.getElementById("message-input");
-      const sendBtn = document.getElementById("btn-send-msg");
-      const attachBtn = document.getElementById("btn-attach");
-      if (isChatDeletedForEveryone) {
-        msgInput.disabled = true;
-        sendBtn.disabled = true;
-        attachBtn.disabled = true;
-        msgInput.placeholder = "This chat was deleted for everyone.";
+    // Create Direct Chat Modal
+    document.getElementById("btn-new-dm").onclick = () => {
+      document.getElementById("dm-userid-input").value = "";
+      document.getElementById("dm-password-input").value = "";
+      const dir = document.getElementById("dm-users-directory");
+      dir.innerHTML = "";
+      const others = Object.values(allAccounts).filter(a => a.userId !== currentAccount.userId);
+      if (others.length === 0) {
+        dir.innerHTML = `<p class="text-xs text-theme-secondary py-2">No other registered accounts yet. Share the link so friends can create an ID!</p>`;
       } else {
-        msgInput.disabled = false;
-        sendBtn.disabled = false;
-        attachBtn.disabled = false;
-        msgInput.placeholder = "iMessage or paste screenshot (Ctrl+V)...";
+        others.forEach(acc => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-full p-2.5 rounded-xl imessage-glass hover:bg-white/10 flex items-center justify-between gap-2 text-left transition";
+          const left = document.createElement("div");
+          left.className = "min-w-0";
+          const nm = document.createElement("p");
+          nm.className = "text-xs font-semibold text-theme-primary truncate";
+          nm.textContent = acc.displayName;
+          const uid = document.createElement("p");
+          uid.className = "text-[11px] text-theme-secondary truncate";
+          uid.textContent = `@${acc.userId} • ${formatLastSeen(acc.userId)}`;
+          left.appendChild(nm);
+          left.appendChild(uid);
+          const dot = document.createElement("span");
+          dot.className = "w-2.5 h-2.5 rounded-full flex-shrink-0 " + (isUserOnline(acc.userId) ? "bg-emerald-400" : "bg-gray-500/50");
+          btn.appendChild(left);
+          btn.appendChild(dot);
+          btn.onclick = () => { document.getElementById("dm-userid-input").value = acc.userId; };
+          dir.appendChild(btn);
+        });
       }
-    }
+      document.getElementById("modal-new-dm").classList.remove("hidden");
+    };
+    document.getElementById("btn-cancel-dm").onclick = () => document.getElementById("modal-new-dm").classList.add("hidden");
 
-    function renderMessages(msgsObj) {
-      const box = document.getElementById("messages-box");
-      box.innerHTML = "";
-      latestActiveMsgsObj = msgsObj || {};
-      latestMessagesList = Object.values(latestActiveMsgsObj);
-      Object.entries(latestActiveMsgsObj).forEach(([msgId, m]) => {
-        const isMe = m.senderUid === currentUser.uid;
-        const isDeleted = Boolean(m.deletedForEveryone);
-        const liveSender = resolveUserName(m.senderUid, m.senderName);
+    document.getElementById("btn-create-dm").onclick = async () => {
+      const targetId = normalizeUserId(document.getElementById("dm-userid-input").value);
+      const rawPass = document.getElementById("dm-password-input").value;
+      if (!targetId) return alert("Select or enter a recipient User ID.");
+      if (targetId === currentAccount.userId) return alert("Enter another user's ID.");
+      if (!allAccounts[targetId]) return alert(`User "@${targetId}" does not exist yet.`);
 
-        const wrap = document.createElement("div");
-        wrap.className = "flex flex-col " + (isMe ? "items-end" : "items-start");
+      const pairKey = "dm_" + [currentAccount.userId, targetId].sort().join("__");
+      const existing = allChats[pairKey];
+      const passwordHash = rawPass ? await hashPassword(rawPass) : null;
 
-        const metaRow = document.createElement("div");
-        metaRow.className = "flex items-center gap-1.5 mb-1 px-1.5";
-
-        const meta = document.createElement("span");
-        meta.className = "text-[10px] text-theme-secondary";
-        const timeStr = new Date(m.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        meta.textContent = (isMe ? `You (${liveSender})` : liveSender) + " • " + timeStr;
-        metaRow.appendChild(meta);
-
-        if (!isDeleted) {
-          const favKey = `${activeChatId}__${msgId}`;
-          const isMsgFav = Boolean(userFavorites.messages && userFavorites.messages[favKey]);
-          const starBtn = document.createElement("button");
-          starBtn.type = "button";
-          starBtn.title = isMsgFav ? "Remove from Favorites" : "Save to Favorites";
-          starBtn.className = "text-xs transition " + (isMsgFav ? "text-amber-400" : "text-theme-secondary hover:text-amber-400");
-          starBtn.innerHTML = isMsgFav ? "★" : "☆";
-          starBtn.onclick = () => toggleFavoriteMessage(activeChatId, msgId, m);
-          metaRow.appendChild(starBtn);
-
-          if (isMe) {
-            const delMsgBtn = document.createElement("button");
-            delMsgBtn.type = "button";
-            delMsgBtn.title = "Delete message for everyone";
-            delMsgBtn.className = "text-[10px] text-theme-secondary hover:text-rose-400 transition px-1";
-            delMsgBtn.textContent = "Delete for Everyone";
-            delMsgBtn.onclick = () => deleteMessageForEveryone(activeChatId, msgId);
-            metaRow.appendChild(delMsgBtn);
-          }
+      if (!existing) {
+        await set(ref(db, `v2_chats/${pairKey}`), {
+          type: "dm",
+          name: `${currentAccount.displayName} & ${allAccounts[targetId].displayName}`,
+          ownerId: currentAccount.userId,
+          passwordHash,
+          members: {
+            [currentAccount.userId]: true,
+            [targetId]: true
+          },
+          createdAt: Date.now()
+        });
+        await writeChatLog(pairKey, "created_dm", passwordHash ? "Started password-protected DM" : "Started DM");
+      } else {
+        await remove(ref(db, `v2_hiddenChats/${currentAccount.userId}/${pairKey}`));
+        await set(ref(db, `v2_chats/${pairKey}/members/${currentAccount.userId}`), true);
+        if (passwordHash && !existing.passwordHash) {
+          await update(ref(db, `v2_chats/${pairKey}`), { passwordHash });
+          await writeChatLog(pairKey, "password_enabled", "Added password lock to DM");
         }
+      }
 
-        const bubble = document.createElement("div");
-        if (isDeleted) {
-          bubble.className = "max-w-[80%] sm:max-w-md rounded-[20px] px-3.5 py-2 text-xs imessage-bubble-deleted " + (isMe ? "rounded-br-md" : "rounded-bl-md");
-          const delTxt = document.createElement("p");
-          delTxt.className = "whitespace-pre-wrap break-words leading-snug";
-          delTxt.textContent = m.text || "🚫 This message was deleted";
-          bubble.appendChild(delTxt);
-        } else {
-          bubble.className = "max-w-[80%] sm:max-w-md rounded-[20px] px-3.5 py-2 text-sm " + (isMe ? "imessage-bubble-sent rounded-br-md" : "imessage-bubble-recv rounded-bl-md");
+      if (passwordHash) {
+        await set(ref(db, `v2_unlocked/${currentAccount.userId}/${pairKey}`), { unlockedAt: Date.now() });
+      }
+      document.getElementById("modal-new-dm").classList.add("hidden");
+      setActiveTab("dm");
+      await openChat(pairKey, true);
+    };
 
-          if (m.image) {
-            const imgEl = document.createElement("img");
-            imgEl.src = m.image;
-            imgEl.className = "rounded-xl max-h-72 w-auto mb-1.5 cursor-zoom-in border border-white/15";
-            imgEl.onclick = () => {
-              document.getElementById("lightbox-img").src = m.image;
-              document.getElementById("lightbox").classList.remove("hidden");
-            };
-            bubble.appendChild(imgEl);
-          }
-          if (m.text) {
-            const txtEl = document.createElement("p");
-            txtEl.className = "whitespace-pre-wrap break-words leading-snug";
-            txtEl.textContent = m.text;
-            bubble.appendChild(txtEl);
-          }
-        }
+    // Create Group Modal
+    document.getElementById("btn-new-group").onclick = () => {
+      document.getElementById("group-name-input").value = "";
+      document.getElementById("group-password-input").value = "";
+      const list = document.getElementById("group-members-checklist");
+      list.innerHTML = "";
+      const others = Object.values(allAccounts).filter(a => a.userId !== currentAccount.userId);
+      if (others.length === 0) {
+        list.innerHTML = `<p class="text-xs text-theme-secondary py-1">Other users can also join once they sign up.</p>`;
+      } else {
+        others.forEach(acc => {
+          const lbl = document.createElement("label");
+          lbl.className = "flex items-center gap-2.5 p-2 rounded-xl imessage-glass cursor-pointer text-xs";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.value = acc.userId;
+          cb.className = "group-member-cb accent-sky-500";
+          const txt = document.createElement("span");
+          txt.className = "text-theme-primary truncate";
+          txt.textContent = `${acc.displayName} (@${acc.userId})`;
+          lbl.appendChild(cb);
+          lbl.appendChild(txt);
+          list.appendChild(lbl);
+        });
+      }
+      document.getElementById("modal-new-group").classList.remove("hidden");
+    };
+    document.getElementById("btn-cancel-group").onclick = () => document.getElementById("modal-new-group").classList.add("hidden");
 
-        wrap.appendChild(metaRow);
-        wrap.appendChild(bubble);
-        box.appendChild(wrap);
+    document.getElementById("btn-create-group").onclick = async () => {
+      const name = document.getElementById("group-name-input").value.trim().slice(0, 40);
+      const rawPass = document.getElementById("group-password-input").value;
+      if (!name) return alert("Enter a group name.");
+
+      const members = { [currentAccount.userId]: true };
+      document.querySelectorAll(".group-member-cb:checked").forEach(cb => {
+        members[cb.value] = true;
       });
-      box.scrollTop = box.scrollHeight;
+
+      const passwordHash = rawPass ? await hashPassword(rawPass) : null;
+      const newRef = push(ref(db, "v2_chats"));
+      await set(newRef, {
+        type: "group",
+        name,
+        ownerId: currentAccount.userId,
+        passwordHash,
+        members,
+        createdAt: Date.now()
+      });
+      if (passwordHash) {
+        await set(ref(db, `v2_unlocked/${currentAccount.userId}/${newRef.key}`), { unlockedAt: Date.now() });
+      }
+      await writeChatLog(newRef.key, "created_group", passwordHash ? "Created password-protected group" : "Created group");
+      document.getElementById("modal-new-group").classList.add("hidden");
+      setActiveTab("group");
+      await openChat(newRef.key, true);
+    };
+
+    // Chat Password Unlock Flow
+    function promptChatUnlock(chatId) {
+      const chat = allChats[chatId];
+      document.getElementById("unlock-chat-id-input").value = chatId;
+      document.getElementById("unlock-chat-pass-input").value = "";
+      document.getElementById("unlock-error").classList.add("hidden");
+      document.getElementById("unlock-chat-desc").textContent = `Enter password for "${getChatTitle(chat)}".`;
+      document.getElementById("modal-chat-password").classList.remove("hidden");
+    }
+    document.getElementById("btn-cancel-unlock").onclick = () => {
+      document.getElementById("modal-chat-password").classList.add("hidden");
+    };
+    document.getElementById("password-unlock-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const cid = document.getElementById("unlock-chat-id-input").value.trim();
+      const pass = document.getElementById("unlock-chat-pass-input").value;
+      const chat = allChats[cid];
+      const err = document.getElementById("unlock-error");
+      if (!chat || !chat.passwordHash) {
+        err.textContent = "Chat not found or not password-protected.";
+        err.classList.remove("hidden");
+        return;
+      }
+      const h = await hashPassword(pass);
+      if (h !== chat.passwordHash) {
+        err.textContent = "Incorrect password.";
+        err.classList.remove("hidden");
+        await writeChatLog(cid, "unlock_failed", "Incorrect chat password attempt");
+        return;
+      }
+      await set(ref(db, `v2_unlocked/${currentAccount.userId}/${cid}`), { unlockedAt: Date.now() });
+      await writeChatLog(cid, "unlocked", "Unlocked chat with password");
+      document.getElementById("modal-chat-password").classList.add("hidden");
+      await openChat(cid, true);
+    };
+
+    // Open & Close Active Chat
+    function closeActiveChatPane(showEmpty = true) {
+      if (activeChatId && currentAccount) {
+        remove(ref(db, `v2_typing/${activeChatId}/${currentAccount.userId}`)).catch(() => {});
+      }
+      activeChatUnsubs.forEach(fn => { try { fn(); } catch (e) {} });
+      activeChatUnsubs = [];
+      activeChatId = null;
+      activeTypingUsers = {};
+      clearReplyAndEdit();
+      document.getElementById("ai-drawer").classList.add("hidden");
+      document.getElementById("chat-menu-dropdown").classList.add("hidden");
+      document.getElementById("active-chat").classList.add("hidden");
+      if (showEmpty) document.getElementById("empty-chat").classList.remove("hidden");
+      renderChatList();
     }
 
-    async function openChat(chatId, title, subtitle, bypassPasswordCheck = false) {
-      const targetId = String(chatId);
-      const chatObj = latestChatsSnapshotData[targetId];
-      const hasPassword = Boolean(chatObj && chatObj.passwordHash);
-      const isUnlocked = Boolean(unlockedChatsByUid && unlockedChatsByUid[targetId]);
+    async function openChat(chatId, bypassLock = false) {
+      const chat = allChats[chatId];
+      if (!chat || !currentAccount) return;
 
-      if (!bypassPasswordCheck && hasPassword && !isUnlocked) {
-        promptChatUnlock(targetId);
+      if (!bypassLock && chat.passwordHash && !userUnlockedChats[chatId]) {
+        promptChatUnlock(chatId);
         return;
       }
 
-      activeChatId = targetId;
-      const sel = document.getElementById("select-delete-chat");
-      if (sel) sel.value = activeChatId;
-
-      const meta = chatMetaById.get(activeChatId);
-      const isDeletedForAll = Boolean(meta && meta.deletedForEveryone);
-
-      if (currentUser && currentDisplayName && !isDeletedForAll) {
-        try {
-          if (userLeftGroups && userLeftGroups[activeChatId]) {
-            await remove(ref(db, `leftGroups/${currentUser.uid}/${activeChatId}`));
-          }
-          await set(ref(db, `chats/${activeChatId}/members/${currentUser.uid}`), currentDisplayName);
-          await writeChatLog(activeChatId, "opened_chat", `Entered "${title}"`);
-        } catch (e) {}
+      if (activeChatId && activeChatId !== chatId) {
+        remove(ref(db, `v2_typing/${activeChatId}/${currentAccount.userId}`)).catch(() => {});
       }
-      renderChatList();
-      updateActiveChatHeaderButtons();
-      updateComposerLockState(isDeletedForAll);
+      activeChatUnsubs.forEach(fn => { try { fn(); } catch (e) {} });
+      activeChatUnsubs = [];
+
+      activeChatId = chatId;
+      inChatSearchQuery = "";
+      document.getElementById("in-chat-search-input").value = "";
+      document.getElementById("in-chat-search-bar").classList.add("hidden");
+      clearReplyAndEdit();
+
+      // Auto-join group if opening for the first time
+      if (chat.type === "group" && !(chat.members && chat.members[currentAccount.userId]) && !chat.deletedForEveryone) {
+        await set(ref(db, `v2_chats/${chatId}/members/${currentAccount.userId}`), true);
+        await remove(ref(db, `v2_chats/${chatId}/leftBy/${currentAccount.userId}`));
+        await writeChatLog(chatId, "joined_group", "Joined group");
+      }
+
+      // Listen to typing indicators for this chat
+      const typingRef = ref(db, `v2_typing/${chatId}`);
+      activeChatUnsubs.push(onValue(typingRef, (snap) => {
+        activeTypingUsers = snap.val() || {};
+        updateTypingBanner();
+      }));
 
       document.getElementById("in-app-bubble").classList.add("hidden");
       document.getElementById("favorites-vault").classList.add("hidden");
+      document.getElementById("empty-chat").classList.add("hidden");
+      document.getElementById("active-chat").classList.remove("hidden");
       document.getElementById("sidebar").classList.add("hidden", "md:flex");
       document.getElementById("chat-pane").classList.remove("hidden");
       document.getElementById("chat-pane").classList.add("flex");
-      document.getElementById("empty-chat").classList.add("hidden");
-      document.getElementById("active-chat").classList.remove("hidden");
 
-      document.getElementById("chat-title").textContent = title;
-      document.getElementById("chat-subtitle").textContent = subtitle;
-
-      if (activeMessagesRef) off(activeMessagesRef);
-      activeMessagesRef = ref(db, "messages/" + activeChatId);
-
-      onValue(activeMessagesRef, (snapshot) => {
-        renderMessages(snapshot.val() || {});
-      });
+      updateActiveChatHeader();
+      renderChatList();
+      renderMessages();
+      markActiveChatMessagesRead();
     }
 
-    document.getElementById("btn-back").onclick = () => {
-      activeChatId = null;
-      aiDrawer.classList.add("hidden");
-      renderChatList();
+    function updateActiveChatHeader() {
+      if (!activeChatId || !allChats[activeChatId]) return;
+      const chat = allChats[activeChatId];
+      const title = getChatTitle(chat);
+      document.getElementById("chat-title").textContent = title;
+      document.getElementById("chat-subtitle").textContent = getChatSubtitle(chat);
+      document.getElementById("chat-header-avatar").textContent = title.charAt(0).toUpperCase();
+      document.getElementById("chat-lock-badge").classList.toggle("hidden", !chat.passwordHash);
+
+      const isFav = Boolean(userFavorites.chats && userFavorites.chats[activeChatId]);
+      document.getElementById("btn-fav-chat").innerHTML = isFav ? "★ Saved" : "☆ Fav";
+      document.getElementById("menu-leave-group").classList.toggle("hidden", chat.type !== "group");
+
+      const locked = Boolean(chat.deletedForEveryone);
+      const input = document.getElementById("message-input");
+      input.disabled = locked;
+      document.getElementById("btn-send-msg").disabled = locked;
+      document.getElementById("btn-attach").disabled = locked;
+      input.placeholder = locked ? "This chat was deleted for everyone." : "iMessage or paste screenshot (Ctrl+V)...";
+      updateTypingBanner();
+    }
+
+    function updateTypingBanner() {
+      const el = document.getElementById("typing-indicator");
+      const sub = document.getElementById("chat-subtitle");
+      if (!currentAccount) return;
+      const now = Date.now();
+      const typers = Object.entries(activeTypingUsers)
+        .filter(([uid, ts]) => uid !== currentAccount.userId && (now - ts) < 6000)
+        .map(([uid]) => resolveDisplayName(uid));
+
+      if (typers.length > 0) {
+        el.textContent = typers.length === 1 ? `${typers[0]} is typing...` : `${typers.join(", ")} are typing...`;
+        el.classList.remove("hidden");
+        sub.classList.add("hidden");
+      } else {
+        el.classList.add("hidden");
+        sub.classList.remove("hidden");
+      }
+    }
+
+    // Chat Menu & Info Modal
+    const chatMenuDrop = document.getElementById("chat-menu-dropdown");
+    document.getElementById("btn-chat-menu").onclick = (e) => {
+      e.stopPropagation();
+      chatMenuDrop.classList.toggle("hidden");
+    };
+    document.addEventListener("click", (e) => {
+      if (!chatMenuDrop.contains(e.target) && e.target.id !== "btn-chat-menu") {
+        chatMenuDrop.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("menu-copy-chat-id").onclick = async () => {
+      chatMenuDrop.classList.add("hidden");
+      if (!activeChatId) return;
+      try { await navigator.clipboard.writeText(activeChatId); alert("Chat ID copied: " + activeChatId); }
+      catch (e) { prompt("Chat ID:", activeChatId); }
+    };
+    document.getElementById("menu-delete-me").onclick = () => {
+      chatMenuDrop.classList.add("hidden");
+      if (activeChatId) deleteChatForMe(activeChatId);
+    };
+    document.getElementById("menu-delete-everyone").onclick = () => {
+      chatMenuDrop.classList.add("hidden");
+      if (activeChatId) deleteChatForEveryone(activeChatId);
+    };
+    document.getElementById("menu-leave-group").onclick = async () => {
+      chatMenuDrop.classList.add("hidden");
+      if (!activeChatId || !currentAccount) return;
+      const chat = allChats[activeChatId];
+      if (!chat || chat.type !== "group") return;
+      if (!confirm(`Leave group "${chat.name}"?`)) return;
+      const cid = activeChatId;
+      await writeChatLog(cid, "left_group", "Left the group");
+      await set(ref(db, `v2_chats/${cid}/leftBy/${currentAccount.userId}`), Date.now());
+      await remove(ref(db, `v2_chats/${cid}/members/${currentAccount.userId}`));
+      await remove(ref(db, `v2_favorites/${currentAccount.userId}/chats/${cid}`));
+      closeActiveChatPane(true);
       document.getElementById("chat-pane").classList.add("hidden");
       document.getElementById("sidebar").classList.remove("hidden");
     };
 
+    // Chat Info Modal
+    document.getElementById("btn-chat-info").onclick = () => {
+      if (!activeChatId || !allChats[activeChatId]) return;
+      const chat = allChats[activeChatId];
+      document.getElementById("info-chat-title").textContent = getChatTitle(chat);
+      document.getElementById("info-chat-id").textContent = `Chat ID: ${activeChatId}${chat.passwordHash ? " • 🔒 Password Protected" : ""}`;
+      document.getElementById("info-add-member-row").classList.toggle("hidden", chat.type !== "group");
+      const mList = document.getElementById("info-members-list");
+      mList.innerHTML = "";
+      Object.keys(chat.members || {}).forEach(uid => {
+        const div = document.createElement("div");
+        div.className = "imessage-glass rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs";
+        const left = document.createElement("div");
+        left.className = "min-w-0";
+        const nm = document.createElement("p");
+        nm.className = "font-semibold text-theme-primary truncate";
+        nm.textContent = resolveDisplayName(uid) + (uid === currentAccount.userId ? " (You)" : "");
+        const sub = document.createElement("p");
+        sub.className = "text-[11px] text-theme-secondary truncate";
+        sub.textContent = `@${uid} • ${formatLastSeen(uid)}`;
+        left.appendChild(nm);
+        left.appendChild(sub);
+        const dot = document.createElement("span");
+        dot.className = "w-2.5 h-2.5 rounded-full flex-shrink-0 " + (isUserOnline(uid) ? "bg-emerald-400" : "bg-gray-500/50");
+        div.appendChild(left);
+        div.appendChild(dot);
+        mList.appendChild(div);
+      });
+      document.getElementById("modal-chat-info").classList.remove("hidden");
+    };
+    document.getElementById("btn-close-chat-info").onclick = () => document.getElementById("modal-chat-info").classList.add("hidden");
+    document.getElementById("btn-info-add-member").onclick = async () => {
+      if (!activeChatId) return;
+      const uid = normalizeUserId(document.getElementById("info-add-userid").value);
+      if (!uid || !allAccounts[uid]) return alert(`User "@${uid}" not found.`);
+      await set(ref(db, `v2_chats/${activeChatId}/members/${uid}`), true);
+      await remove(ref(db, `v2_chats/${activeChatId}/leftBy/${uid}`));
+      await writeChatLog(activeChatId, "added_member", `Added @${uid}`);
+      document.getElementById("info-add-userid").value = "";
+      document.getElementById("btn-chat-info").click();
+    };
+
+    // Delete Chat Options
+    function openDeleteModalForChat(chatId) {
+      targetDeleteChatId = chatId;
+      document.getElementById("delete-modal-chat-label").textContent = "Selected: " + getChatTitle(allChats[chatId]);
+      document.getElementById("modal-chat-delete").classList.remove("hidden");
+    }
+    document.getElementById("btn-cancel-delete-modal").onclick = () => {
+      targetDeleteChatId = null;
+      document.getElementById("modal-chat-delete").classList.add("hidden");
+    };
+    document.getElementById("btn-modal-delete-me").onclick = async () => {
+      const cid = targetDeleteChatId;
+      document.getElementById("modal-chat-delete").classList.add("hidden");
+      if (cid) await deleteChatForMe(cid);
+    };
+    document.getElementById("btn-modal-delete-everyone").onclick = async () => {
+      const cid = targetDeleteChatId;
+      document.getElementById("modal-chat-delete").classList.add("hidden");
+      if (cid) await deleteChatForEveryone(cid);
+    };
+
+    async function deleteChatForMe(chatId) {
+      if (!currentAccount || !chatId) return;
+      const label = getChatTitle(allChats[chatId]);
+      if (!confirm(`Delete "${label}" only for your account?`)) return;
+      if (activeChatId === chatId) {
+        closeActiveChatPane(true);
+        document.getElementById("chat-pane").classList.add("hidden");
+        document.getElementById("sidebar").classList.remove("hidden");
+      }
+      await writeChatLog(chatId, "deleted_chat_for_me", "Hid chat from own list");
+      await set(ref(db, `v2_hiddenChats/${currentAccount.userId}/${chatId}`), Date.now());
+      await remove(ref(db, `v2_favorites/${currentAccount.userId}/chats/${chatId}`));
+    }
+
+    async function deleteChatForEveryone(chatId) {
+      if (!currentAccount || !chatId) return;
+      const label = getChatTitle(allChats[chatId]);
+      if (!confirm(`Delete "${label}" for EVERYONE? Messages will be cleared and a deleted trail will remain.`)) return;
+      await writeChatLog(chatId, "deleted_chat_for_everyone", "Cleared all messages for everyone");
+      await remove(ref(db, `v2_messages/${chatId}`));
+      await update(ref(db, `v2_chats/${chatId}`), {
+        deletedForEveryone: true,
+        deletedById: currentAccount.userId,
+        deletedBy: currentAccount.displayName,
+        deletedAt: Date.now()
+      });
+      await push(ref(db, `v2_messages/${chatId}`), {
+        senderId: currentAccount.userId,
+        senderName: currentAccount.displayName,
+        text: `🚫 ${currentAccount.displayName} deleted this chat for everyone`,
+        image: null,
+        deletedForEveryone: true,
+        timestamp: Date.now()
+      });
+    }
+
+    // Favorites
+    document.getElementById("btn-fav-chat").onclick = async () => {
+      if (!activeChatId || !currentAccount) return;
+      const r = ref(db, `v2_favorites/${currentAccount.userId}/chats/${activeChatId}`);
+      if (userFavorites.chats && userFavorites.chats[activeChatId]) await remove(r);
+      else await set(r, { savedAt: Date.now() });
+    };
+
+    async function toggleFavoriteMessage(chatId, msgId, m) {
+      if (!currentAccount || m.deletedForEveryone) return;
+      const key = `${chatId}__${msgId}`;
+      const r = ref(db, `v2_favorites/${currentAccount.userId}/messages/${key}`);
+      if (userFavorites.messages && userFavorites.messages[key]) {
+        await remove(r);
+      } else {
+        await set(r, {
+          chatId,
+          chatTitle: getChatTitle(allChats[chatId]),
+          msgId,
+          senderId: m.senderId,
+          senderName: resolveDisplayName(m.senderId, m.senderName),
+          text: m.text || "",
+          image: m.image || null,
+          timestamp: m.timestamp || Date.now(),
+          savedAt: Date.now()
+        });
+      }
+    }
+
+    function renderFavoritesVault() {
+      const box = document.getElementById("favorites-items-box");
+      box.innerHTML = "";
+      const items = Object.values(userFavorites.messages || {}).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+      if (items.length === 0) {
+        box.innerHTML = `<p class="text-xs text-theme-secondary text-center mt-12">No saved messages yet. Star any message or screenshot to store it here.</p>`;
+        return;
+      }
+      items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "imessage-glass rounded-2xl p-3.5 space-y-2";
+        const top = document.createElement("div");
+        top.className = "flex items-center justify-between gap-2";
+        const info = document.createElement("div");
+        info.className = "min-w-0";
+        const t = document.createElement("p");
+        t.className = "text-xs font-semibold text-theme-primary truncate";
+        t.textContent = `${resolveDisplayName(item.senderId, item.senderName)} • ${allChats[item.chatId] ? getChatTitle(allChats[item.chatId]) : item.chatTitle}`;
+        const d = document.createElement("p");
+        d.className = "text-[10px] text-theme-secondary";
+        d.textContent = new Date(item.timestamp).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+        info.appendChild(t);
+        info.appendChild(d);
+
+        const acts = document.createElement("div");
+        acts.className = "flex items-center gap-1.5 flex-shrink-0";
+        if (allChats[item.chatId]) {
+          const jBtn = document.createElement("button");
+          jBtn.type = "button";
+          jBtn.className = "px-2.5 py-1 rounded-lg imessage-glass text-[11px] text-sky-400 hover:bg-white/10";
+          jBtn.textContent = "Open";
+          jBtn.onclick = () => openChat(item.chatId);
+          acts.appendChild(jBtn);
+        }
+        const uBtn = document.createElement("button");
+        uBtn.type = "button";
+        uBtn.className = "px-2 py-1 rounded-lg imessage-glass text-[11px] text-amber-400";
+        uBtn.innerHTML = "★";
+        uBtn.onclick = () => toggleFavoriteMessage(item.chatId, item.msgId, item);
+        acts.appendChild(uBtn);
+        top.appendChild(info);
+        top.appendChild(acts);
+        card.appendChild(top);
+
+        if (item.image) {
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.className = "rounded-xl max-h-60 w-auto cursor-zoom-in border border-theme";
+          img.onclick = () => {
+            document.getElementById("lightbox-img").src = item.image;
+            document.getElementById("lightbox").classList.remove("hidden");
+          };
+          card.appendChild(img);
+        }
+        if (item.text) {
+          const p = document.createElement("p");
+          p.className = "text-sm text-theme-primary whitespace-pre-wrap break-words";
+          p.textContent = item.text;
+          card.appendChild(p);
+        }
+        box.appendChild(card);
+      });
+    }
+
+    // Message Rendering & Rich Actions
+    function clearReplyAndEdit() {
+      replyToMsg = null;
+      editingMsg = null;
+      document.getElementById("reply-preview-bar").classList.add("hidden");
+      document.getElementById("edit-preview-bar").classList.add("hidden");
+    }
+    document.getElementById("btn-cancel-reply").onclick = () => {
+      replyToMsg = null;
+      document.getElementById("reply-preview-bar").classList.add("hidden");
+    };
+    document.getElementById("btn-cancel-edit").onclick = () => {
+      editingMsg = null;
+      document.getElementById("edit-preview-bar").classList.add("hidden");
+      document.getElementById("message-input").value = "";
+    };
+
+    async function toggleReaction(chatId, msgId, emoji) {
+      if (!currentAccount) return;
+      const r = ref(db, `v2_messages/${chatId}/${msgId}/reactions/${emoji}/${currentAccount.userId}`);
+      const m = chatMessagesCache[chatId] && chatMessagesCache[chatId][msgId];
+      const already = Boolean(m && m.reactions && m.reactions[emoji] && m.reactions[emoji][currentAccount.userId]);
+      if (already) await remove(r);
+      else await set(r, true);
+    }
+
+    async function deleteMessageForMe(chatId, msgId) {
+      if (!currentAccount) return;
+      await set(ref(db, `v2_messages/${chatId}/${msgId}/deletedFor/${currentAccount.userId}`), true);
+    }
+
+    async function deleteMessageForEveryone(chatId, msgId) {
+      if (!currentAccount || !confirm("Delete this message for everyone?")) return;
+      await remove(ref(db, `v2_favorites/${currentAccount.userId}/messages/${chatId}__${msgId}`));
+      await update(ref(db, `v2_messages/${chatId}/${msgId}`), {
+        text: "🚫 This message was deleted",
+        image: null,
+        reactions: null,
+        deletedForEveryone: true,
+        deletedById: currentAccount.userId,
+        deletedAt: Date.now()
+      });
+      await writeChatLog(chatId, "message_deleted_for_everyone", `Deleted message ${msgId}`);
+    }
+
+    // In-Chat Search
+    document.getElementById("btn-search-msgs").onclick = () => {
+      const bar = document.getElementById("in-chat-search-bar");
+      bar.classList.toggle("hidden");
+      if (!bar.classList.contains("hidden")) document.getElementById("in-chat-search-input").focus();
+      else {
+        inChatSearchQuery = "";
+        document.getElementById("in-chat-search-input").value = "";
+        renderMessages();
+      }
+    };
+    document.getElementById("btn-close-msg-search").onclick = () => {
+      inChatSearchQuery = "";
+      document.getElementById("in-chat-search-input").value = "";
+      document.getElementById("in-chat-search-bar").classList.add("hidden");
+      renderMessages();
+    };
+    document.getElementById("in-chat-search-input").oninput = (e) => {
+      inChatSearchQuery = e.target.value.trim().toLowerCase();
+      renderMessages();
+    };
+
+    function renderMessages() {
+      if (!activeChatId || !currentAccount) return;
+      const box = document.getElementById("messages-box");
+      const shouldStickBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 120;
+      box.innerHTML = "";
+
+      const myId = currentAccount.userId;
+      const msgsObj = chatMessagesCache[activeChatId] || {};
+      const entries = Object.entries(msgsObj)
+        .filter(([_, m]) => m && !(m.deletedFor && m.deletedFor[myId]))
+        .filter(([_, m]) => {
+          if (!inChatSearchQuery) return true;
+          return (m.text || "").toLowerCase().includes(inChatSearchQuery) ||
+                 resolveDisplayName(m.senderId, m.senderName).toLowerCase().includes(inChatSearchQuery);
+        })
+        .sort((a, b) => (a[1].timestamp || 0) - (b[1].timestamp || 0));
+
+      if (entries.length === 0) {
+        box.innerHTML = `<p class="text-xs text-theme-secondary text-center mt-10">${inChatSearchQuery ? "No matching messages." : "No messages yet. Say hello!"}</p>`;
+        return;
+      }
+
+      entries.forEach(([msgId, m]) => {
+        const isMe = m.senderId === myId;
+        const isDeleted = Boolean(m.deletedForEveryone);
+        const liveSender = resolveDisplayName(m.senderId, m.senderName);
+
+        const row = document.createElement("div");
+        row.className = "msg-row flex flex-col " + (isMe ? "items-end" : "items-start");
+
+        // Meta + Action Row
+        const metaRow = document.createElement("div");
+        metaRow.className = "flex items-center gap-1.5 mb-1 px-1.5 flex-wrap " + (isMe ? "justify-end" : "justify-start");
+
+        const meta = document.createElement("span");
+        meta.className = "text-[10px] text-theme-secondary";
+        const timeStr = new Date(m.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        meta.textContent = (isMe ? "You" : liveSender) + " • " + timeStr + (m.editedAt && !isDeleted ? " (edited)" : "");
+        metaRow.appendChild(meta);
+
+        // Delivery / Read ticks for sent messages
+        if (isMe && !isDeleted) {
+          const readers = Object.keys(m.readBy || {}).filter(u => u !== myId);
+          const tick = document.createElement("span");
+          tick.className = "text-[10px] font-bold " + (readers.length > 0 ? "text-sky-400" : "text-theme-secondary");
+          tick.title = readers.length > 0 ? "Read by " + readers.map(u => resolveDisplayName(u)).join(", ") : "Sent";
+          tick.textContent = readers.length > 0 ? "✓✓" : "✓";
+          metaRow.appendChild(tick);
+        }
+
+        // Hover Action Buttons
+        if (!isDeleted) {
+          const actions = document.createElement("div");
+          actions.className = "msg-actions flex items-center gap-1";
+
+          const replyBtn = document.createElement("button");
+          replyBtn.type = "button";
+          replyBtn.title = "Reply";
+          replyBtn.className = "text-[10px] px-1.5 py-0.5 rounded-md imessage-glass text-theme-secondary hover:text-sky-400";
+          replyBtn.textContent = "Reply";
+          replyBtn.onclick = () => {
+            clearReplyAndEdit();
+            replyToMsg = { msgId, senderName: liveSender, text: m.text || (m.image ? "📷 Screenshot" : ""), hasImage: Boolean(m.image) };
+            document.getElementById("reply-preview-sender").textContent = "Replying to " + liveSender;
+            document.getElementById("reply-preview-text").textContent = replyToMsg.text;
+            document.getElementById("reply-preview-bar").classList.remove("hidden");
+            document.getElementById("message-input").focus();
+          };
+          actions.appendChild(replyBtn);
+
+          const favKey = `${activeChatId}__${msgId}`;
+          const isFav = Boolean(userFavorites.messages && userFavorites.messages[favKey]);
+          const starBtn = document.createElement("button");
+          starBtn.type = "button";
+          starBtn.title = isFav ? "Unfavorite" : "Save to Favorites";
+          starBtn.className = "text-[11px] px-1 rounded-md imessage-glass " + (isFav ? "text-amber-400" : "text-theme-secondary hover:text-amber-400");
+          starBtn.innerHTML = isFav ? "★" : "☆";
+          starBtn.onclick = () => toggleFavoriteMessage(activeChatId, msgId, m);
+          actions.appendChild(starBtn);
+
+          if (isMe && m.text) {
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "text-[10px] px-1.5 py-0.5 rounded-md imessage-glass text-theme-secondary hover:text-amber-400";
+            editBtn.textContent = "Edit";
+            editBtn.onclick = () => {
+              clearReplyAndEdit();
+              editingMsg = { msgId, originalText: m.text };
+              document.getElementById("edit-preview-text").textContent = m.text;
+              document.getElementById("edit-preview-bar").classList.remove("hidden");
+              document.getElementById("message-input").value = m.text;
+              document.getElementById("message-input").focus();
+            };
+            actions.appendChild(editBtn);
+          }
+
+          const delMeBtn = document.createElement("button");
+          delMeBtn.type = "button";
+          delMeBtn.title = "Delete only for you";
+          delMeBtn.className = "text-[10px] px-1.5 py-0.5 rounded-md imessage-glass text-theme-secondary hover:text-theme-primary";
+          delMeBtn.textContent = "Hide";
+          delMeBtn.onclick = () => deleteMessageForMe(activeChatId, msgId);
+          actions.appendChild(delMeBtn);
+
+          if (isMe) {
+            const delAllBtn = document.createElement("button");
+            delAllBtn.type = "button";
+            delAllBtn.title = "Delete for everyone";
+            delAllBtn.className = "text-[10px] px-1.5 py-0.5 rounded-md imessage-glass text-rose-400 hover:bg-rose-500/20";
+            delAllBtn.textContent = "Delete All";
+            delAllBtn.onclick = () => deleteMessageForEveryone(activeChatId, msgId);
+            actions.appendChild(delAllBtn);
+          }
+
+          metaRow.appendChild(actions);
+        }
+
+        // Message Bubble
+        const bubble = document.createElement("div");
+        if (isDeleted) {
+          bubble.className = "max-w-[82%] sm:max-w-md rounded-[20px] px-3.5 py-2 text-xs imessage-bubble-deleted " + (isMe ? "rounded-br-md" : "rounded-bl-md");
+          const p = document.createElement("p");
+          p.textContent = m.text || "🚫 This message was deleted";
+          bubble.appendChild(p);
+        } else {
+          bubble.className = "max-w-[82%] sm:max-w-md rounded-[20px] px-3.5 py-2 text-sm " + (isMe ? "imessage-bubble-sent rounded-br-md" : "imessage-bubble-recv rounded-bl-md");
+
+          if (m.replyTo) {
+            const quote = document.createElement("div");
+            quote.className = "mb-1.5 px-2.5 py-1.5 rounded-xl text-[11px] border-l-2 " + (isMe ? "bg-black/20 border-white/60 text-white/90" : "bg-white/10 border-sky-400 text-theme-secondary");
+            const qs = document.createElement("p");
+            qs.className = "font-semibold truncate";
+            qs.textContent = m.replyTo.senderName;
+            const qt = document.createElement("p");
+            qt.className = "truncate opacity-90";
+            qt.textContent = m.replyTo.text;
+            quote.appendChild(qs);
+            quote.appendChild(qt);
+            bubble.appendChild(quote);
+          }
+
+          if (m.image) {
+            const img = document.createElement("img");
+            img.src = m.image;
+            img.className = "rounded-xl max-h-72 w-auto mb-1.5 cursor-zoom-in border border-white/15";
+            img.onclick = () => {
+              document.getElementById("lightbox-img").src = m.image;
+              document.getElementById("lightbox").classList.remove("hidden");
+            };
+            bubble.appendChild(img);
+          }
+          if (m.text) {
+            const p = document.createElement("p");
+            p.className = "whitespace-pre-wrap break-words leading-snug";
+            p.textContent = m.text;
+            bubble.appendChild(p);
+          }
+        }
+
+        row.appendChild(metaRow);
+        row.appendChild(bubble);
+
+        // Reactions Bar (Existing + Quick React Strip)
+        if (!isDeleted) {
+          const reactWrap = document.createElement("div");
+          reactWrap.className = "flex items-center gap-1 mt-1 px-1 flex-wrap";
+
+          const existingReactions = m.reactions || {};
+          Object.entries(existingReactions).forEach(([emoji, usersObj]) => {
+            const count = Object.keys(usersObj || {}).length;
+            if (count === 0) return;
+            const reacted = Boolean(usersObj[myId]);
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className = "px-1.5 py-0.5 rounded-full text-[11px] transition flex items-center gap-1 " + (
+              reacted ? "imessage-bubble-sent text-white" : "imessage-glass text-theme-primary hover:bg-white/15"
+            );
+            pill.textContent = `${emoji} ${count}`;
+            pill.onclick = () => toggleReaction(activeChatId, msgId, emoji);
+            reactWrap.appendChild(pill);
+          });
+
+          const quickStrip = document.createElement("div");
+          quickStrip.className = "msg-actions flex items-center gap-0.5 ml-1";
+          QUICK_REACTIONS.forEach(emoji => {
+            const rb = document.createElement("button");
+            rb.type = "button";
+            rb.className = "text-xs px-1 py-0.5 rounded-full hover:bg-white/15 transition";
+            rb.textContent = emoji;
+            rb.onclick = () => toggleReaction(activeChatId, msgId, emoji);
+            quickStrip.appendChild(rb);
+          });
+          reactWrap.appendChild(quickStrip);
+          row.appendChild(reactWrap);
+        }
+
+        box.appendChild(row);
+      });
+
+      if (shouldStickBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    // Back Buttons
+    document.getElementById("btn-back").onclick = () => {
+      closeActiveChatPane(true);
+      document.getElementById("chat-pane").classList.add("hidden");
+      document.getElementById("sidebar").classList.remove("hidden");
+    };
     document.getElementById("btn-back-fav").onclick = () => {
       document.getElementById("chat-pane").classList.add("hidden");
       document.getElementById("sidebar").classList.remove("hidden");
     };
 
-    const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp"];
+    // AI Drawer
+    const aiDrawer = document.getElementById("ai-drawer");
+    document.getElementById("btn-floating-ai").onclick = () => aiDrawer.classList.toggle("hidden");
+    document.getElementById("btn-close-ai").onclick = () => aiDrawer.classList.add("hidden");
 
+    document.getElementById("btn-ai-summarize").onclick = () => {
+      if (!activeChatId) return;
+      const msgs = Object.values(chatMessagesCache[activeChatId] || {}).filter(m => m && !m.deletedForEveryone);
+      const texts = msgs.filter(m => m.text).slice(-12);
+      const imgs = msgs.filter(m => m.image).length;
+      if (texts.length === 0 && imgs === 0) {
+        document.getElementById("ai-output-box").textContent = "No active messages to summarize yet.";
+        return;
+      }
+      const bullets = texts.map(m => `• ${resolveDisplayName(m.senderId, m.senderName)}: ${m.text}`).join("\n");
+      document.getElementById("ai-output-box").textContent = `Summary (${texts.length} recent messages, ${imgs} screenshot(s)):\n${bullets}`;
+    };
+
+    document.getElementById("btn-ai-draft").onclick = () => {
+      if (!activeChatId) return;
+      const note = document.getElementById("ai-prompt-input").value.trim();
+      const msgs = Object.values(chatMessagesCache[activeChatId] || {}).filter(m => m && m.text && !m.deletedForEveryone);
+      const last = msgs[msgs.length - 1];
+      let out = "";
+      if (note) out = `Got it — ${note}. Let me know if you need anything else!`;
+      else if (last && last.senderId !== currentAccount.userId) out = `Thanks ${resolveDisplayName(last.senderId, last.senderName)}! Checking on that right now.`;
+      else out = "Sounds good — I'll share an update shortly.";
+      document.getElementById("ai-output-box").textContent = out;
+    };
+
+    document.getElementById("btn-ai-polish").onclick = () => {
+      const raw = document.getElementById("ai-prompt-input").value.trim() || document.getElementById("message-input").value.trim();
+      if (!raw) {
+        document.getElementById("ai-output-box").textContent = "Type a rough message in the box above or in the chat input first.";
+        return;
+      }
+      const cleaned = raw.charAt(0).toUpperCase() + raw.slice(1).replace(/\s+/g, " ");
+      document.getElementById("ai-output-box").textContent = /[.!?]$/.test(cleaned) ? cleaned : cleaned + ".";
+    };
+
+    document.getElementById("btn-ai-insert").onclick = () => {
+      const out = document.getElementById("ai-output-box").textContent.trim();
+      if (!out || out.startsWith("Tap ") || out.startsWith("No active") || out.startsWith("Type a rough")) return;
+      document.getElementById("message-input").value = out;
+      aiDrawer.classList.add("hidden");
+      document.getElementById("message-input").focus();
+    };
+
+    // Quick Emoji Picker
+    document.getElementById("btn-emoji-toggle").onclick = () => {
+      document.getElementById("emoji-picker-bar").classList.toggle("hidden");
+    };
+    document.querySelectorAll(".emoji-pick").forEach(btn => {
+      btn.onclick = () => {
+        const inp = document.getElementById("message-input");
+        inp.value += btn.textContent;
+        inp.focus();
+      };
+    });
+
+    // Typing Broadcast
+    document.getElementById("message-input").addEventListener("input", () => {
+      if (!activeChatId || !currentAccount) return;
+      const tRef = ref(db, `v2_typing/${activeChatId}/${currentAccount.userId}`);
+      set(tRef, Date.now()).catch(() => {});
+      onDisconnect(tRef).remove();
+      if (typingTimeout) clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        remove(tRef).catch(() => {});
+      }, 2500);
+    });
+
+    // Strict Image / Screenshot Handling
+    const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp"];
     function processImageFile(file) {
       if (!file || !ALLOWED_TYPES.includes(file.type)) {
-        alert("Only PNG, JPEG, or WEBP images/screenshots are allowed.");
-        return;
+        return alert("Only PNG, JPEG, or WEBP images/screenshots are allowed.");
       }
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          const MAX_W = 850;
+          const MAX_W = 900;
           const scale = img.width > MAX_W ? MAX_W / img.width : 1;
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          pendingImageBase64 = canvas.toDataURL("image/jpeg", 0.72);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingImageBase64 = canvas.toDataURL("image/jpeg", 0.74);
           document.getElementById("preview-thumb").src = pendingImageBase64;
           document.getElementById("image-preview-bar").classList.remove("hidden");
         };
@@ -1754,8 +2433,8 @@
 
     document.addEventListener("paste", (e) => {
       if (!activeChatId) return;
-      const meta = chatMetaById.get(activeChatId);
-      if (meta && meta.deletedForEveryone) return;
+      const chat = allChats[activeChatId];
+      if (chat && chat.deletedForEveryone) return;
       const items = (e.clipboardData && e.clipboardData.items) || [];
       for (const item of items) {
         if (item.kind === "file") {
@@ -1771,13 +2450,12 @@
       if (e.target.files[0]) processImageFile(e.target.files[0]);
       e.target.value = "";
     };
-
     document.addEventListener("dragover", (e) => e.preventDefault());
     document.addEventListener("drop", (e) => {
       e.preventDefault();
       if (!activeChatId) return;
-      const meta = chatMetaById.get(activeChatId);
-      if (meta && meta.deletedForEveryone) return;
+      const chat = allChats[activeChatId];
+      if (chat && chat.deletedForEveryone) return;
       if (e.dataTransfer.files[0]) processImageFile(e.dataTransfer.files[0]);
     });
 
@@ -1787,30 +2465,55 @@
       document.getElementById("preview-thumb").src = "";
     }
     document.getElementById("btn-clear-image").onclick = clearPendingImage;
+    document.getElementById("lightbox").onclick = () => document.getElementById("lightbox").classList.add("hidden");
 
+    // Send or Edit Message
     document.getElementById("message-form").onsubmit = async (e) => {
       e.preventDefault();
-      if (!activeChatId || !currentUser) return;
-      const meta = chatMetaById.get(activeChatId);
-      if (meta && meta.deletedForEveryone) return;
+      if (!activeChatId || !currentAccount) return;
+      const chat = allChats[activeChatId];
+      if (chat && chat.deletedForEveryone) return;
 
       const input = document.getElementById("message-input");
       const text = input.value.trim();
+
+      if (editingMsg) {
+        if (!text) return;
+        const msgId = editingMsg.msgId;
+        clearReplyAndEdit();
+        input.value = "";
+        await update(ref(db, `v2_messages/${activeChatId}/${msgId}`), {
+          text,
+          editedAt: Date.now()
+        });
+        await writeChatLog(activeChatId, "edited_message", `Edited message ${msgId}`);
+        return;
+      }
+
       if (!text && !pendingImageBase64) return;
 
-      const msgData = {
-        senderUid: currentUser.uid,
-        senderName: currentDisplayName,
-        text: text,
+      const payload = {
+        senderId: currentAccount.userId,
+        senderName: currentAccount.displayName,
+        text,
         image: pendingImageBase64 || null,
+        replyTo: replyToMsg ? { senderName: replyToMsg.senderName, text: replyToMsg.text } : null,
+        readBy: { [currentAccount.userId]: Date.now() },
         timestamp: Date.now()
       };
 
       input.value = "";
       clearPendingImage();
-      await push(ref(db, "messages/" + activeChatId), msgData);
-      await writeChatLog(activeChatId, "sent_message", msgData.image ? "Sent screenshot/image" : "Sent text message");
+      clearReplyAndEdit();
+      document.getElementById("emoji-picker-bar").classList.add("hidden");
+      remove(ref(db, `v2_typing/${activeChatId}/${currentAccount.userId}`)).catch(() => {});
+
+      await push(ref(db, `v2_messages/${activeChatId}`), payload);
+      await writeChatLog(activeChatId, "sent_message", payload.image ? "Sent image/screenshot" : "Sent text message");
     };
+
+    // Start App
+    boot();
   </script>
 </body>
 </html>
