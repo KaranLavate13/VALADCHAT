@@ -7,34 +7,33 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --imessage-blue: #007AFF;
-      --imessage-blue-hover: #1486FF;
-      --imessage-incoming: rgba(255, 255, 255, 0.08);
-      /* 92% transparent (0.08 alpha) with crisp light frosted blur */
-      --glass-surface: rgba(18, 22, 30, 0.08);
-      --glass-elevated: rgba(24, 30, 42, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.15);
-      --glass-blur: blur(10px);
-      --text-primary: #f5f7fa;
-      --text-secondary: #9ca3af;
+      --imessage-blue: #0A84FF;
+      --imessage-blue-hover: #2997FF;
+      --imessage-incoming: rgba(51, 65, 85, 0.30);
+      /* 70% transparency (0.30 alpha) with 5% blur */
+      --glass-surface: rgba(15, 23, 42, 0.30);
+      --glass-elevated: rgba(23, 33, 54, 0.30);
+      --glass-border: rgba(148, 163, 184, 0.28);
+      --glass-blur: blur(5%);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
       --bg-gradient:
-        radial-gradient(circle at 12% 14%, rgba(0, 122, 255, 0.28), transparent 44%),
-        radial-gradient(circle at 86% 82%, rgba(56, 189, 248, 0.16), transparent 46%),
-        radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.08), transparent 60%),
-        linear-gradient(160deg, #06080d 0%, #0d121d 55%, #070a11 100%);
+        radial-gradient(circle at 12% 14%, rgba(10, 132, 255, 0.26), transparent 46%),
+        radial-gradient(circle at 86% 82%, rgba(14, 165, 233, 0.16), transparent 48%),
+        linear-gradient(160deg, #070B14 0%, #0E1626 55%, #080D18 100%);
     }
 
     html.light {
-      --imessage-incoming: rgba(15, 23, 42, 0.08);
-      --glass-surface: rgba(255, 255, 255, 0.08);
-      --glass-elevated: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(15, 23, 42, 0.15);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
+      --imessage-incoming: rgba(226, 232, 240, 0.30);
+      --glass-surface: rgba(255, 255, 255, 0.30);
+      --glass-elevated: rgba(248, 250, 252, 0.30);
+      --glass-border: rgba(30, 41, 59, 0.22);
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
       --bg-gradient:
-        radial-gradient(circle at 12% 14%, rgba(0, 122, 255, 0.22), transparent 46%),
-        radial-gradient(circle at 86% 82%, rgba(56, 189, 248, 0.18), transparent 46%),
-        linear-gradient(160deg, #e7eef8 0%, #f5f8fd 55%, #e1eaf6 100%);
+        radial-gradient(circle at 12% 14%, rgba(10, 132, 255, 0.20), transparent 48%),
+        radial-gradient(circle at 86% 82%, rgba(14, 165, 233, 0.14), transparent 48%),
+        linear-gradient(160deg, #DCE6F5 0%, #EDF2FA 55%, #D7E2F2 100%);
     }
 
     body {
@@ -49,7 +48,7 @@
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .imessage-panel {
@@ -57,13 +56,13 @@
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 48px rgba(2, 6, 23, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     .imessage-bubble-sent {
       background: linear-gradient(180deg, var(--imessage-blue-hover) 0%, var(--imessage-blue) 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 16px rgba(0, 122, 255, 0.30);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(10, 132, 255, 0.32);
     }
 
     .imessage-bubble-recv {
@@ -75,7 +74,7 @@
     }
 
     .imessage-bubble-deleted {
-      background: rgba(148, 163, 184, 0.08);
+      background: rgba(100, 116, 139, 0.30);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       border: 1px dashed var(--glass-border);
@@ -85,6 +84,7 @@
 
     .imessage-send-btn {
       background: var(--imessage-blue);
+      color: #FFFFFF;
     }
     .imessage-send-btn:hover {
       background: var(--imessage-blue-hover);
@@ -106,13 +106,13 @@
     }
 
     select option {
-      background: #111827;
-      color: #f5f7fa;
+      background: #0F172A;
+      color: #F8FAFC;
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 9999px; }
   </style>
 </head>
 <body class="h-screen w-screen overflow-hidden flex items-center justify-center relative">
@@ -134,7 +134,7 @@
       <div class="min-w-0 flex-1">
         <div class="flex items-center justify-between gap-2">
           <span id="bubble-sender" class="text-xs font-semibold text-theme-primary truncate">New Message</span>
-          <span class="text-[10px] text-sky-400 font-medium">now</span>
+          <span class="text-[10px] text-sky-400 font-semibold">now</span>
         </div>
         <p id="bubble-chat" class="text-[11px] text-theme-secondary truncate"></p>
         <p id="bubble-preview" class="text-xs text-theme-primary mt-1 line-clamp-2"></p>
@@ -155,34 +155,32 @@
       <p class="text-xs text-theme-secondary mt-1">Liquid Glass Messaging • Private ID & Password Access</p>
     </div>
 
-    <!-- Mode Switcher -->
     <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl imessage-glass mb-5">
       <button id="auth-tab-signup" type="button" class="py-2 rounded-xl text-xs font-semibold transition imessage-bubble-sent text-white">
         Create ID & Pass
       </button>
-      <button id="auth-tab-signin" type="button" class="py-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary">
+      <button id="auth-tab-signin" type="button" class="py-2 rounded-xl text-xs font-semibold transition text-theme-primary hover:bg-white/10">
         Sign In
       </button>
     </div>
 
-    <!-- SIGN UP FORM -->
     <form id="signup-form" class="space-y-3">
       <div>
-        <label class="block text-[11px] text-theme-secondary mb-1 pl-1">User ID (unique, letters/numbers/_)</label>
-        <input id="su-userid" type="text" required minlength="3" maxlength="24" autocomplete="username" placeholder="e.g. karan_13" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+        <label class="block text-[11px] font-medium text-theme-secondary mb-1 pl-1">User ID (unique, letters/numbers/_)</label>
+        <input id="su-userid" type="text" required minlength="3" maxlength="24" autocomplete="username" placeholder="e.g. karan_13" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
       </div>
       <div>
-        <label class="block text-[11px] text-theme-secondary mb-1 pl-1">Display Name</label>
-        <input id="su-name" type="text" required maxlength="32" placeholder="e.g. Karan" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+        <label class="block text-[11px] font-medium text-theme-secondary mb-1 pl-1">Display Name</label>
+        <input id="su-name" type="text" required maxlength="32" placeholder="e.g. Karan" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div>
-          <label class="block text-[11px] text-theme-secondary mb-1 pl-1">Password</label>
-          <input id="su-pass" type="password" required minlength="4" autocomplete="new-password" placeholder="Min 4 chars" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+          <label class="block text-[11px] font-medium text-theme-secondary mb-1 pl-1">Password</label>
+          <input id="su-pass" type="password" required minlength="4" autocomplete="new-password" placeholder="Min 4 chars" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
         </div>
         <div>
-          <label class="block text-[11px] text-theme-secondary mb-1 pl-1">Confirm Password</label>
-          <input id="su-pass-confirm" type="password" required minlength="4" autocomplete="new-password" placeholder="Re-enter pass" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+          <label class="block text-[11px] font-medium text-theme-secondary mb-1 pl-1">Confirm Password</label>
+          <input id="su-pass-confirm" type="password" required minlength="4" autocomplete="new-password" placeholder="Re-enter pass" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
         </div>
       </div>
       <label class="flex items-center gap-2 text-xs text-theme-secondary pt-1 cursor-pointer select-none">
@@ -195,15 +193,14 @@
       </button>
     </form>
 
-    <!-- SIGN IN FORM -->
     <form id="signin-form" class="hidden space-y-3">
       <div>
-        <label class="block text-[11px] text-theme-secondary mb-1 pl-1">User ID</label>
-        <input id="si-userid" type="text" required autocomplete="username" placeholder="Enter your User ID" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+        <label class="block text-[11px] font-medium text-theme-secondary mb-1 pl-1">User ID</label>
+        <input id="si-userid" type="text" required autocomplete="username" placeholder="Enter your User ID" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
       </div>
       <div>
-        <label class="block text-[11px] text-theme-secondary mb-1 pl-1">Password</label>
-        <input id="si-pass" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/70" />
+        <label class="block text-[11px] font-medium text-theme-secondary mb-1 pl-1">Password</label>
+        <input id="si-pass" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full imessage-glass rounded-2xl px-4 py-3 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
       </div>
       <label class="flex items-center gap-2 text-xs text-theme-secondary pt-1 cursor-pointer select-none">
         <input id="si-remember" type="checkbox" checked class="rounded accent-sky-500" />
@@ -215,8 +212,8 @@
       </button>
     </form>
 
-    <p id="auth-status" class="text-xs text-sky-400 mt-4 text-center hidden"></p>
-    <p id="auth-error" class="text-xs text-rose-400 mt-4 text-center hidden break-words"></p>
+    <p id="auth-status" class="text-xs text-sky-400 font-medium mt-4 text-center hidden"></p>
+    <p id="auth-error" class="text-xs text-rose-400 font-medium mt-4 text-center hidden break-words"></p>
   </div>
 
   <!-- MAIN CHAT APPLICATION -->
@@ -229,15 +226,15 @@
         <button id="btn-profile" type="button" title="Edit Profile & Password" class="flex items-center gap-2.5 min-w-0 text-left group">
           <div class="relative flex-shrink-0">
             <div id="user-avatar" class="w-10 h-10 rounded-full imessage-bubble-sent flex items-center justify-center text-white font-semibold text-sm">U</div>
-            <span id="user-online-dot" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0d121d]"></span>
+            <span id="user-online-dot" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-900"></span>
           </div>
           <div class="min-w-0">
             <p id="user-name" class="text-sm font-semibold text-theme-primary truncate group-hover:text-sky-400 transition"></p>
-            <p id="user-id-label" class="text-[11px] text-theme-secondary truncate"></p>
+            <p id="user-id-label" class="text-[11px] font-medium text-theme-secondary truncate"></p>
           </div>
         </button>
         <div class="flex items-center gap-1 flex-shrink-0">
-          <button id="btn-account-logs" type="button" title="Account & Login Logs" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-sky-400 transition text-xs">
+          <button id="btn-account-logs" type="button" title="Account & Login Logs" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-sky-400 transition text-xs font-semibold">
             📜
           </button>
           <button id="btn-theme-toggle" type="button" title="Toggle Dark / Light Mode" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-theme-primary transition text-xs">
@@ -246,7 +243,7 @@
           <button id="btn-sound-toggle" type="button" title="Toggle Notification Sound" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-sky-400 transition text-xs">
             <span id="sound-icon">🔔</span>
           </button>
-          <button id="btn-logout" type="button" title="Sign Out / Switch Account" class="p-2 rounded-xl imessage-glass hover:bg-rose-500/20 text-theme-secondary hover:text-rose-400 transition">
+          <button id="btn-logout" type="button" title="Sign Out / Switch Account" class="p-2 rounded-xl imessage-glass hover:bg-rose-500/20 text-theme-primary hover:text-rose-400 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
             </svg>
@@ -257,12 +254,13 @@
       <!-- Search + Actions -->
       <div class="p-2.5 space-y-2 border-b border-theme">
         <div class="relative">
-          <input id="sidebar-search" type="text" placeholder="Search chats or @userid..." class="w-full imessage-glass rounded-xl pl-8 pr-3 py-2 text-xs text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/60" />
+          <input id="sidebar-search" type="text" placeholder="Search chats, groups or @userid..." class="w-full imessage-glass rounded-xl pl-8 pr-3 py-2 text-xs text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
           <span class="absolute left-2.5 top-2 text-xs text-theme-secondary">🔍</span>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btn-new-dm" type="button" class="imessage-glass hover:bg-white/10 text-xs font-semibold py-2 px-3 rounded-xl text-sky-400 transition">+ Direct Chat</button>
-          <button id="btn-new-group" type="button" class="imessage-glass hover:bg-white/10 text-xs font-semibold py-2 px-3 rounded-xl text-theme-primary transition">+ New Group</button>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btn-new-dm" type="button" class="imessage-glass hover:bg-white/10 text-[11px] font-semibold py-2 px-2 rounded-xl text-sky-400 transition">+ Direct</button>
+          <button id="btn-new-group" type="button" class="imessage-glass hover:bg-white/10 text-[11px] font-semibold py-2 px-2 rounded-xl text-theme-primary transition">+ Group</button>
+          <button id="btn-find-group" type="button" class="imessage-glass hover:bg-white/10 text-[11px] font-semibold py-2 px-2 rounded-xl text-emerald-400 transition">Find Group</button>
         </div>
       </div>
 
@@ -273,11 +271,11 @@
             <span>Individual</span>
             <span id="badge-dm" class="hidden px-1.5 py-0.2 rounded-full bg-white/25 text-[10px]"></span>
           </button>
-          <button id="tab-group" type="button" class="py-1.5 px-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary flex items-center justify-center gap-1">
+          <button id="tab-group" type="button" class="py-1.5 px-2 rounded-xl text-xs font-semibold transition text-theme-primary hover:bg-white/10 flex items-center justify-center gap-1">
             <span>Groups</span>
             <span id="badge-group" class="hidden px-1.5 py-0.2 rounded-full bg-sky-500 text-white text-[10px]"></span>
           </button>
-          <button id="tab-fav" type="button" class="py-1.5 px-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary">
+          <button id="tab-fav" type="button" class="py-1.5 px-2 rounded-xl text-xs font-semibold transition text-theme-primary hover:bg-white/10">
             Favorites
           </button>
         </div>
@@ -291,12 +289,11 @@
 
     <!-- MAIN CHAT / FAVORITES PANE -->
     <main id="chat-pane" class="imessage-panel rounded-[26px] flex-1 hidden md:flex flex-col overflow-hidden relative">
-      <!-- Empty Welcome State -->
       <div id="empty-chat" class="flex-1 flex flex-col items-center justify-center text-center p-6">
         <div class="w-14 h-14 rounded-2xl imessage-glass flex items-center justify-center mb-3 text-sky-400 text-xl font-bold">iM</div>
         <h2 class="text-base font-semibold text-theme-primary">Welcome to VALADCHAT</h2>
         <p class="text-xs text-theme-secondary mt-1.5 max-w-sm leading-relaxed">
-          Start a 1-on-1 Direct Chat by picking a registered <span class="text-sky-400 font-medium">@userid</span>, create a password-protected group, or paste screenshots directly with <kbd class="px-1.5 py-0.5 rounded imessage-glass text-[10px]">Ctrl+V</kbd>.
+          Start a 1-on-1 Direct Chat by picking a registered <span class="text-sky-400 font-semibold">@userid</span>, search or create a password-protected group, or paste screenshots with <kbd class="px-1.5 py-0.5 rounded imessage-glass text-[10px] font-semibold text-theme-primary">Ctrl+V</kbd>.
         </p>
       </div>
 
@@ -304,23 +301,22 @@
       <div id="favorites-vault" class="hidden flex-1 flex flex-col h-full">
         <div class="px-4 py-3 border-b border-theme flex items-center justify-between gap-3 imessage-glass">
           <div class="flex items-center gap-2.5">
-            <button id="btn-back-fav" type="button" class="md:hidden px-2.5 py-1.5 rounded-xl imessage-glass text-sky-400 text-xs font-medium">‹ Back</button>
+            <button id="btn-back-fav" type="button" class="md:hidden px-2.5 py-1.5 rounded-xl imessage-glass text-sky-400 text-xs font-semibold">‹ Back</button>
             <div>
               <h3 class="text-sm font-semibold text-theme-primary">Saved Favorites</h3>
               <p class="text-[11px] text-theme-secondary">Bookmarked messages, screenshots & threads</p>
             </div>
           </div>
-          <span class="text-xs text-amber-400 font-medium">★ Vault</span>
+          <span class="text-xs text-amber-400 font-semibold">★ Vault</span>
         </div>
         <div id="favorites-items-box" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
       </div>
 
       <!-- Active Chat View -->
       <div id="active-chat" class="hidden flex-1 flex flex-col h-full">
-        <!-- Chat Header -->
         <div class="px-4 py-3 border-b border-theme flex items-center justify-between gap-2 imessage-glass">
           <div class="flex items-center gap-2.5 min-w-0">
-            <button id="btn-back" type="button" class="md:hidden px-2.5 py-1.5 rounded-xl imessage-glass text-sky-400 text-xs font-medium">‹ Back</button>
+            <button id="btn-back" type="button" class="md:hidden px-2.5 py-1.5 rounded-xl imessage-glass text-sky-400 text-xs font-semibold">‹ Back</button>
             <div id="chat-header-avatar" class="w-9 h-9 rounded-full imessage-glass text-sky-400 flex items-center justify-center font-semibold text-sm flex-shrink-0">C</div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
@@ -328,47 +324,44 @@
                 <span id="chat-lock-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-semibold imessage-glass text-emerald-400">🔒</span>
               </div>
               <p id="chat-subtitle" class="text-[11px] text-theme-secondary truncate"></p>
-              <p id="typing-indicator" class="hidden text-[11px] text-sky-400 font-medium animate-pulse truncate"></p>
+              <p id="typing-indicator" class="hidden text-[11px] text-sky-400 font-semibold animate-pulse truncate"></p>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5 flex-shrink-0 relative">
-            <button id="btn-search-msgs" type="button" title="Search Messages" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-xs text-theme-secondary hover:text-theme-primary transition">🔍</button>
-            <button id="btn-chat-info" type="button" title="Chat Info & Members" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-xs text-theme-secondary hover:text-theme-primary transition">ℹ️</button>
-            <button id="btn-chat-logs" type="button" title="View Chat Logs" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-medium text-sky-400 transition">Logs</button>
-            <button id="btn-fav-chat" type="button" title="Save / Unsave Chat to Favorites" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-medium text-amber-400 transition">
+            <button id="btn-search-msgs" type="button" title="Search Messages" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-xs text-theme-primary transition">🔍</button>
+            <button id="btn-chat-info" type="button" title="Chat Info & Members" class="p-2 rounded-xl imessage-glass hover:bg-white/10 text-xs text-theme-primary transition">ℹ️</button>
+            <button id="btn-chat-logs" type="button" title="View Chat Logs" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-semibold text-sky-400 transition">Logs</button>
+            <button id="btn-fav-chat" type="button" title="Save / Unsave Chat to Favorites" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-semibold text-amber-400 transition">
               ☆ Fav
             </button>
-            <!-- FLOATING AI BUTTON BESIDE FAV -->
             <button id="btn-floating-ai" type="button" title="AI Assistant" class="px-3 py-1.5 rounded-xl imessage-bubble-sent text-white text-xs font-semibold shadow-md hover:opacity-95 transition flex items-center gap-1">
               <span>✨</span>
               <span>AI</span>
             </button>
             <button id="btn-chat-menu" type="button" title="More Actions (Delete / Leave)" class="px-2.5 py-1.5 rounded-xl imessage-glass hover:bg-white/10 text-xs font-bold text-theme-primary transition">⋮</button>
 
-            <!-- Dropdown Menu for Chat Actions -->
             <div id="chat-menu-dropdown" class="hidden absolute right-0 top-11 z-50 w-52 imessage-panel rounded-2xl p-1.5 space-y-1">
-              <button id="menu-copy-chat-id" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs text-theme-primary hover:bg-white/10 transition">Copy Chat ID</button>
-              <button id="menu-leave-group" type="button" class="hidden w-full text-left px-3 py-2 rounded-xl text-xs text-amber-400 hover:bg-amber-500/15 transition">Leave Group</button>
-              <button id="menu-delete-me" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs text-theme-secondary hover:text-theme-primary hover:bg-white/10 transition">Delete Chat for Me</button>
-              <button id="menu-delete-everyone" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs text-rose-400 hover:bg-rose-500/15 transition">Delete Chat for Everyone</button>
+              <button id="menu-copy-chat-id" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-theme-primary hover:bg-white/10 transition">Copy Chat ID</button>
+              <button id="menu-leave-group" type="button" class="hidden w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-amber-400 hover:bg-amber-500/15 transition">Leave Group</button>
+              <button id="menu-delete-me" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-theme-secondary hover:text-theme-primary hover:bg-white/10 transition">Delete Chat for Me</button>
+              <button id="menu-delete-everyone" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/15 transition">Delete Chat for Everyone</button>
             </div>
 
-            <!-- FLOATING AI DRAWER -->
             <div id="ai-drawer" class="hidden fixed top-20 right-4 sm:right-8 z-50 w-80 sm:w-96 imessage-panel rounded-3xl p-4 space-y-3">
               <div class="flex items-center justify-between border-b border-theme pb-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full imessage-bubble-sent flex items-center justify-center text-xs text-white">✨</span>
                   <span class="text-xs font-semibold text-theme-primary">VALADCHAT AI Helper</span>
                 </div>
-                <button id="btn-close-ai" type="button" class="text-xs text-theme-secondary hover:text-theme-primary px-1.5 py-0.5 rounded-lg imessage-glass">×</button>
+                <button id="btn-close-ai" type="button" class="text-xs font-semibold text-theme-secondary hover:text-theme-primary px-1.5 py-0.5 rounded-lg imessage-glass">×</button>
               </div>
               <div class="grid grid-cols-3 gap-1.5">
-                <button id="btn-ai-summarize" type="button" class="py-1.5 px-2 rounded-xl imessage-glass hover:bg-white/10 text-[11px] font-medium text-sky-400 transition">Summarize</button>
-                <button id="btn-ai-draft" type="button" class="py-1.5 px-2 rounded-xl imessage-glass hover:bg-white/10 text-[11px] font-medium text-theme-primary transition">Draft Reply</button>
-                <button id="btn-ai-polish" type="button" class="py-1.5 px-2 rounded-xl imessage-glass hover:bg-white/10 text-[11px] font-medium text-emerald-400 transition">Polish Note</button>
+                <button id="btn-ai-summarize" type="button" class="py-1.5 px-2 rounded-xl imessage-glass hover:bg-white/10 text-[11px] font-semibold text-sky-400 transition">Summarize</button>
+                <button id="btn-ai-draft" type="button" class="py-1.5 px-2 rounded-xl imessage-glass hover:bg-white/10 text-[11px] font-semibold text-theme-primary transition">Draft Reply</button>
+                <button id="btn-ai-polish" type="button" class="py-1.5 px-2 rounded-xl imessage-glass hover:bg-white/10 text-[11px] font-semibold text-emerald-400 transition">Polish Note</button>
               </div>
-              <textarea id="ai-prompt-input" rows="2" placeholder="Optional instruction or rough draft..." class="w-full imessage-glass rounded-xl p-2.5 text-xs text-theme-primary placeholder-gray-400 focus:outline-none"></textarea>
+              <textarea id="ai-prompt-input" rows="2" placeholder="Optional instruction or rough draft..." class="w-full imessage-glass rounded-xl p-2.5 text-xs text-theme-primary placeholder-slate-400 focus:outline-none"></textarea>
               <div id="ai-output-box" class="imessage-glass rounded-2xl p-3 text-xs text-theme-primary max-h-40 overflow-y-auto whitespace-pre-wrap">Tap Summarize, Draft Reply, or Polish Note to assist with this chat.</div>
               <div class="flex justify-end gap-2">
                 <button id="btn-ai-insert" type="button" class="px-3 py-1.5 rounded-xl imessage-send-btn text-white text-xs font-semibold">Insert into Input</button>
@@ -377,43 +370,37 @@
           </div>
         </div>
 
-        <!-- In-Chat Search Bar -->
         <div id="in-chat-search-bar" class="hidden px-4 py-2 border-b border-theme imessage-glass flex items-center gap-2">
-          <input id="in-chat-search-input" type="text" placeholder="Filter messages in this chat..." class="flex-1 bg-transparent text-xs text-theme-primary placeholder-gray-400 focus:outline-none" />
-          <button id="btn-close-msg-search" type="button" class="text-xs text-theme-secondary hover:text-theme-primary px-2">Done</button>
+          <input id="in-chat-search-input" type="text" placeholder="Filter messages in this chat..." class="flex-1 bg-transparent text-xs text-theme-primary placeholder-slate-400 focus:outline-none" />
+          <button id="btn-close-msg-search" type="button" class="text-xs font-semibold text-sky-400 hover:underline px-2">Done</button>
         </div>
 
-        <!-- Messages Stream -->
         <div id="messages-box" class="flex-1 overflow-y-auto px-4 py-3 space-y-2.5"></div>
 
-        <!-- Reply Quote Bar -->
         <div id="reply-preview-bar" class="hidden px-4 py-2 imessage-glass border-t border-theme flex items-center justify-between gap-2">
           <div class="border-l-2 border-sky-400 pl-2.5 min-w-0">
             <p id="reply-preview-sender" class="text-[11px] font-semibold text-sky-400 truncate"></p>
             <p id="reply-preview-text" class="text-xs text-theme-secondary truncate"></p>
           </div>
-          <button id="btn-cancel-reply" type="button" class="text-xs text-theme-secondary hover:text-theme-primary px-2">×</button>
+          <button id="btn-cancel-reply" type="button" class="text-xs font-semibold text-theme-secondary hover:text-theme-primary px-2">×</button>
         </div>
 
-        <!-- Edit Message Bar -->
         <div id="edit-preview-bar" class="hidden px-4 py-2 imessage-glass border-t border-theme flex items-center justify-between gap-2">
           <div class="border-l-2 border-amber-400 pl-2.5 min-w-0">
             <p class="text-[11px] font-semibold text-amber-400">Editing Message</p>
             <p id="edit-preview-text" class="text-xs text-theme-secondary truncate"></p>
           </div>
-          <button id="btn-cancel-edit" type="button" class="text-xs text-rose-400 hover:text-rose-300 px-2">Cancel</button>
+          <button id="btn-cancel-edit" type="button" class="text-xs font-semibold text-rose-400 hover:text-rose-300 px-2">Cancel</button>
         </div>
 
-        <!-- Screenshot Preview Bar -->
         <div id="image-preview-bar" class="hidden px-4 py-2 imessage-glass border-t border-theme flex items-center justify-between">
           <div class="flex items-center gap-3">
             <img id="preview-thumb" src="" class="h-12 w-auto rounded-xl border border-theme object-cover" />
-            <span class="text-xs text-sky-400 font-medium">Screenshot attached</span>
+            <span class="text-xs text-sky-400 font-semibold">Screenshot attached</span>
           </div>
-          <button id="btn-clear-image" type="button" class="text-xs text-rose-400 hover:text-rose-300 px-2.5 py-1 rounded-lg imessage-glass">Remove</button>
+          <button id="btn-clear-image" type="button" class="text-xs font-semibold text-rose-400 hover:text-rose-300 px-2.5 py-1 rounded-lg imessage-glass">Remove</button>
         </div>
 
-        <!-- Quick Emoji Picker -->
         <div id="emoji-picker-bar" class="hidden px-4 py-2 imessage-glass border-t border-theme flex items-center gap-2 overflow-x-auto text-lg">
           <button type="button" class="emoji-pick hover:scale-125 transition">😊</button>
           <button type="button" class="emoji-pick hover:scale-125 transition">😂</button>
@@ -429,10 +416,9 @@
           <button type="button" class="emoji-pick hover:scale-125 transition">🤝</button>
         </div>
 
-        <!-- Composer Bar -->
         <form id="message-form" class="p-3 border-t border-theme flex items-center gap-2">
           <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp" class="hidden" />
-          <button id="btn-attach" type="button" title="Attach Screenshot / Image Only" class="w-9 h-9 rounded-full imessage-glass hover:bg-white/10 text-theme-secondary hover:text-theme-primary flex items-center justify-center flex-shrink-0 transition">
+          <button id="btn-attach" type="button" title="Attach Screenshot / Image Only" class="w-9 h-9 rounded-full imessage-glass hover:bg-white/10 text-theme-primary flex items-center justify-center flex-shrink-0 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
@@ -445,7 +431,7 @@
             type="text"
             autocomplete="off"
             placeholder="iMessage or paste screenshot (Ctrl+V)..."
-            class="flex-1 imessage-glass rounded-full px-4 py-2 text-sm text-theme-primary placeholder-gray-400 focus:outline-none focus:border-sky-400/60"
+            class="flex-1 imessage-glass rounded-full px-4 py-2 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400"
           />
           <button id="btn-send-msg" type="submit" aria-label="Send" class="w-9 h-9 rounded-full imessage-send-btn text-white font-bold text-sm flex items-center justify-center flex-shrink-0 transition shadow-md">
             ↑
@@ -455,86 +441,101 @@
     </main>
   </div>
 
-  <!-- MODAL: NEW DIRECT CHAT (USER DIRECTORY + OPTIONAL PASSWORD) -->
-  <div id="modal-new-dm" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+  <!-- MODAL: SEARCH & JOIN GROUP -->
+  <div id="modal-find-group" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
+    <div class="imessage-panel rounded-[26px] p-6 max-w-md w-full space-y-4 max-h-[82vh] flex flex-col">
+      <div>
+        <h3 class="text-base font-semibold text-theme-primary">Search & Join Group</h3>
+        <p class="text-xs text-theme-secondary mt-0.5">Search groups by name or ID. Locked groups ask for their password before entry.</p>
+      </div>
+      <input id="find-group-query" type="text" placeholder="Type group name or ID..." class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+      <div id="find-group-results" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+      <div class="flex justify-end pt-1">
+        <button type="button" id="btn-close-find-group" class="px-4 py-2 rounded-xl text-xs font-semibold text-theme-primary imessage-glass hover:bg-white/10">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW DIRECT CHAT -->
+  <div id="modal-new-dm" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
     <div class="imessage-panel rounded-[26px] p-6 max-w-md w-full space-y-4">
       <div>
         <h3 class="text-base font-semibold text-theme-primary">New Direct Chat</h3>
         <p class="text-xs text-theme-secondary mt-0.5">Select a registered user or type their User ID.</p>
       </div>
-      <input id="dm-userid-input" type="text" placeholder="Recipient User ID (e.g. darpan_it)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
-      <input id="dm-password-input" type="password" placeholder="Optional chat lock password (leave blank for open)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
+      <input id="dm-userid-input" type="text" placeholder="Recipient User ID (e.g. darpan_it)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+      <input id="dm-password-input" type="password" placeholder="Optional chat lock password (leave blank for open)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
       <div>
-        <p class="text-[11px] font-medium text-theme-secondary mb-1.5">Registered Users</p>
+        <p class="text-[11px] font-semibold text-theme-secondary mb-1.5">Registered Users</p>
         <div id="dm-users-directory" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" id="btn-cancel-dm" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
+        <button type="button" id="btn-cancel-dm" class="px-4 py-2 rounded-xl text-xs font-semibold text-theme-primary imessage-glass hover:bg-white/10">Cancel</button>
         <button type="button" id="btn-create-dm" class="px-4 py-2 rounded-xl text-xs font-semibold imessage-send-btn text-white">Start Chat</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL: NEW GROUP -->
-  <div id="modal-new-group" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+  <div id="modal-new-group" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
     <div class="imessage-panel rounded-[26px] p-6 max-w-md w-full space-y-3.5">
       <div>
         <h3 class="text-base font-semibold text-theme-primary">Create Group</h3>
         <p class="text-xs text-theme-secondary mt-0.5">Name your group, optionally lock it with a password, and pick members.</p>
       </div>
-      <input id="group-name-input" type="text" placeholder="Group Name" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
-      <input id="group-password-input" type="password" placeholder="Optional group password (leave blank for open)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
+      <input id="group-name-input" type="text" placeholder="Group Name" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+      <input id="group-password-input" type="password" placeholder="Optional group password (leave blank for open)" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
       <div>
-        <p class="text-[11px] font-medium text-theme-secondary mb-1.5">Add Members (optional)</p>
+        <p class="text-[11px] font-semibold text-theme-secondary mb-1.5">Add Members (optional)</p>
         <div id="group-members-checklist" class="max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" id="btn-cancel-group" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
+        <button type="button" id="btn-cancel-group" class="px-4 py-2 rounded-xl text-xs font-semibold text-theme-primary imessage-glass hover:bg-white/10">Cancel</button>
         <button type="button" id="btn-create-group" class="px-4 py-2 rounded-xl text-xs font-semibold imessage-send-btn text-white">Create Group</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL: CHAT PASSWORD UNLOCK -->
-  <div id="modal-chat-password" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+  <div id="modal-chat-password" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
     <form id="password-unlock-form" class="imessage-panel rounded-[26px] p-6 max-w-sm w-full space-y-4">
       <div>
         <h3 class="text-base font-semibold text-theme-primary">🔒 Password-Protected Chat</h3>
         <p id="unlock-chat-desc" class="text-xs text-theme-secondary mt-1">Enter the Chat ID and Password to unlock this conversation.</p>
       </div>
-      <input id="unlock-chat-id-input" type="text" required placeholder="Chat ID" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
-      <input id="unlock-chat-pass-input" type="password" required placeholder="Enter chat password..." class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
-      <p id="unlock-error" class="text-xs text-rose-400 hidden"></p>
+      <input id="unlock-chat-id-input" type="text" required placeholder="Chat ID" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+      <input id="unlock-chat-pass-input" type="password" required placeholder="Enter chat password..." class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+      <p id="unlock-error" class="text-xs text-rose-400 font-semibold hidden"></p>
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" id="btn-cancel-unlock" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
+        <button type="button" id="btn-cancel-unlock" class="px-4 py-2 rounded-xl text-xs font-semibold text-theme-primary imessage-glass hover:bg-white/10">Cancel</button>
         <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold imessage-send-btn text-white">Unlock</button>
       </div>
     </form>
   </div>
 
   <!-- MODAL: CHAT INFO & MEMBERS -->
-  <div id="modal-chat-info" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+  <div id="modal-chat-info" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
     <div class="imessage-panel rounded-[26px] p-6 max-w-md w-full space-y-4 max-h-[82vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-theme pb-2.5">
         <div class="min-w-0">
           <h3 id="info-chat-title" class="text-base font-semibold text-theme-primary truncate">Chat Info</h3>
           <p id="info-chat-id" class="text-[11px] text-theme-secondary truncate"></p>
         </div>
-        <button type="button" id="btn-close-chat-info" class="px-3 py-1 rounded-xl text-xs text-theme-secondary imessage-glass">Close</button>
+        <button type="button" id="btn-close-chat-info" class="px-3 py-1 rounded-xl text-xs font-semibold text-theme-primary imessage-glass hover:bg-white/10">Close</button>
       </div>
       <div id="info-add-member-row" class="hidden flex gap-2">
-        <input id="info-add-userid" type="text" placeholder="Add member by @userid..." class="flex-1 imessage-glass rounded-xl px-3 py-2 text-xs text-theme-primary placeholder-gray-400 focus:outline-none" />
+        <input id="info-add-userid" type="text" placeholder="Add member by @userid..." class="flex-1 imessage-glass rounded-xl px-3 py-2 text-xs text-theme-primary placeholder-slate-400 focus:outline-none" />
         <button id="btn-info-add-member" type="button" class="px-3 py-2 rounded-xl imessage-send-btn text-white text-xs font-semibold">Add</button>
       </div>
       <div class="flex-1 overflow-y-auto space-y-2 pr-1">
-        <p class="text-[11px] font-medium text-theme-secondary">Participants</p>
+        <p class="text-[11px] font-semibold text-theme-secondary">Participants</p>
         <div id="info-members-list" class="space-y-1.5"></div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: LOGS VIEWER (ACCOUNT & CHAT LOGS) -->
-  <div id="modal-logs" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+  <!-- MODAL: LOGS VIEWER -->
+  <div id="modal-logs" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
     <div class="imessage-panel rounded-[26px] p-6 max-w-lg w-full space-y-3 max-h-[82vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-theme pb-2.5 gap-2">
         <div class="min-w-0">
@@ -542,8 +543,8 @@
           <p id="logs-modal-subtitle" class="text-[11px] text-theme-secondary truncate"></p>
         </div>
         <div class="flex items-center gap-1.5 flex-shrink-0">
-          <button type="button" id="btn-copy-logs" class="px-3 py-1 rounded-xl text-xs text-sky-400 imessage-glass hover:bg-white/10">Copy</button>
-          <button type="button" id="btn-close-logs" class="px-3 py-1 rounded-xl text-xs text-theme-secondary imessage-glass hover:text-theme-primary">Close</button>
+          <button type="button" id="btn-copy-logs" class="px-3 py-1 rounded-xl text-xs font-semibold text-sky-400 imessage-glass hover:bg-white/10">Copy</button>
+          <button type="button" id="btn-close-logs" class="px-3 py-1 rounded-xl text-xs font-semibold text-theme-primary imessage-glass hover:bg-white/10">Close</button>
         </div>
       </div>
       <div id="logs-list-box" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
@@ -551,34 +552,34 @@
   </div>
 
   <!-- MODAL: PROFILE & PASSWORD SETTINGS -->
-  <div id="modal-profile" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+  <div id="modal-profile" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
     <form id="profile-form" class="imessage-panel rounded-[26px] p-6 max-w-sm w-full space-y-3.5">
       <h3 class="text-base font-semibold text-theme-primary">Your Profile</h3>
       <div>
-        <label class="block text-[11px] text-theme-secondary mb-1">Permanent User ID</label>
-        <input id="prof-userid" type="text" disabled class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-secondary opacity-75" />
+        <label class="block text-[11px] font-medium text-theme-secondary mb-1">Permanent User ID</label>
+        <input id="prof-userid" type="text" disabled class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-secondary opacity-80" />
       </div>
       <div>
-        <label class="block text-[11px] text-theme-secondary mb-1">Display Name</label>
-        <input id="prof-name" type="text" required maxlength="32" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary focus:outline-none" />
+        <label class="block text-[11px] font-medium text-theme-secondary mb-1">Display Name</label>
+        <input id="prof-name" type="text" required maxlength="32" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary focus:outline-none focus:border-sky-400" />
       </div>
       <div>
-        <label class="block text-[11px] text-theme-secondary mb-1">Status / Bio</label>
-        <input id="prof-bio" type="text" maxlength="60" placeholder="Available on VALADCHAT" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary focus:outline-none" />
+        <label class="block text-[11px] font-medium text-theme-secondary mb-1">Status / Bio</label>
+        <input id="prof-bio" type="text" maxlength="60" placeholder="Available on VALADCHAT" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary focus:outline-none focus:border-sky-400" />
       </div>
       <div>
-        <label class="block text-[11px] text-theme-secondary mb-1">Change Password (optional)</label>
-        <input id="prof-new-pass" type="password" minlength="4" placeholder="Leave blank to keep current" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-gray-400 focus:outline-none" />
+        <label class="block text-[11px] font-medium text-theme-secondary mb-1">Change Password (optional)</label>
+        <input id="prof-new-pass" type="password" minlength="4" placeholder="Leave blank to keep current" class="w-full imessage-glass rounded-xl px-3.5 py-2.5 text-sm text-theme-primary placeholder-slate-400 focus:outline-none focus:border-sky-400" />
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" id="btn-cancel-profile" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
+        <button type="button" id="btn-cancel-profile" class="px-4 py-2 rounded-xl text-xs font-semibold text-theme-primary imessage-glass hover:bg-white/10">Cancel</button>
         <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold imessage-send-btn text-white">Save Changes</button>
       </div>
     </form>
   </div>
 
   <!-- MODAL: CHAT DELETE OPTIONS -->
-  <div id="modal-chat-delete" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(8px);">
+  <div id="modal-chat-delete" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4" style="backdrop-filter: blur(5%);">
     <div class="imessage-panel rounded-[26px] p-6 max-w-sm w-full space-y-4">
       <div>
         <h3 class="text-base font-semibold text-theme-primary">Delete Chat</h3>
@@ -593,13 +594,13 @@
         </button>
       </div>
       <div class="flex justify-end pt-1">
-        <button type="button" id="btn-cancel-delete-modal" class="px-4 py-2 rounded-xl text-xs text-theme-secondary imessage-glass">Cancel</button>
+        <button type="button" id="btn-cancel-delete-modal" class="px-4 py-2 rounded-xl text-xs font-semibold text-theme-primary imessage-glass hover:bg-white/10">Cancel</button>
       </div>
     </div>
   </div>
 
   <!-- IMAGE LIGHTBOX -->
-  <div id="lightbox" class="hidden fixed inset-0 bg-black/85 z-[80] flex items-center justify-center p-4 cursor-zoom-out" style="backdrop-filter: blur(8px);">
+  <div id="lightbox" class="hidden fixed inset-0 bg-black/85 z-[80] flex items-center justify-center p-4 cursor-zoom-out" style="backdrop-filter: blur(5%);">
     <img id="lightbox-img" src="" class="max-h-[90vh] max-w-[95vw] rounded-2xl shadow-2xl border border-white/15" />
   </div>
 
@@ -611,7 +612,6 @@
     const SESSION_KEY = "valadchat_v2_session";
     const QUICK_REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🔥"];
 
-    // Clear legacy v1 auto-login key so users see the new startup screen cleanly
     localStorage.removeItem("valadchat_permanent_name");
     localStorage.removeItem("valadchat_guest_name");
 
@@ -630,15 +630,14 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
-    // App State
-    let currentAccount = null; // { userId, displayName, bio, passwordHash }
+    let currentAccount = null;
     let activeChatId = null;
     let activeTab = "dm";
     let searchFilterText = "";
     let inChatSearchQuery = "";
     let pendingImageBase64 = null;
-    let replyToMsg = null; // { msgId, senderName, text, hasImage }
-    let editingMsg = null; // { msgId, originalText }
+    let replyToMsg = null;
+    let editingMsg = null;
     let targetDeleteChatId = null;
     let soundEnabled = true;
     let bubbleTimer = null;
@@ -651,15 +650,14 @@
     let userHiddenChats = {};
     let userUnlockedChats = {};
     let userFavorites = { chats: {}, messages: {} };
-    let chatMessagesCache = {}; // { chatId: { msgId: msg } }
-    let chatUnreadCounts = {};  // { chatId: number }
-    let activeTypingUsers = {}; // { userId: timestamp }
+    let chatMessagesCache = {};
+    let chatUnreadCounts = {};
+    let activeTypingUsers = {};
 
     let globalUnsubs = [];
     let chatWatcherUnsubs = new Map();
     let activeChatUnsubs = [];
 
-    // Helpers
     const normalizeUserId = (raw) => raw.trim().toLowerCase().replace(/^@/, "");
     const isValidUserId = (id) => /^[a-z0-9_]{3,24}$/.test(id);
 
@@ -723,7 +721,6 @@
       return d.toLocaleDateString([], { month: "short", day: "numeric" });
     }
 
-    // Logging System
     async function writeAccountLog(userId, action, detail = "") {
       if (!userId) return;
       try {
@@ -750,7 +747,6 @@
       } catch (e) {}
     }
 
-    // Theme Handling
     function applyTheme(mode) {
       const html = document.documentElement;
       if (mode === "light") {
@@ -769,7 +765,6 @@
       applyTheme(document.documentElement.classList.contains("light") ? "dark" : "light");
     };
 
-    // Sound & Notifications
     function playNotificationSound() {
       if (!soundEnabled) return;
       try {
@@ -855,7 +850,6 @@
       document.getElementById("sound-icon").innerHTML = soundEnabled ? "🔔" : "🔇";
     };
 
-    // Auth Tabs UI
     function setAuthTab(mode) {
       clearAuthMessages();
       const suTab = document.getElementById("auth-tab-signup");
@@ -864,12 +858,12 @@
       const siForm = document.getElementById("signin-form");
       if (mode === "signup") {
         suTab.className = "py-2 rounded-xl text-xs font-semibold transition imessage-bubble-sent text-white";
-        siTab.className = "py-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary";
+        siTab.className = "py-2 rounded-xl text-xs font-semibold transition text-theme-primary hover:bg-white/10";
         suForm.classList.remove("hidden");
         siForm.classList.add("hidden");
       } else {
         siTab.className = "py-2 rounded-xl text-xs font-semibold transition imessage-bubble-sent text-white";
-        suTab.className = "py-2 rounded-xl text-xs font-semibold transition text-theme-secondary hover:text-theme-primary";
+        suTab.className = "py-2 rounded-xl text-xs font-semibold transition text-theme-primary hover:bg-white/10";
         siForm.classList.remove("hidden");
         suForm.classList.add("hidden");
       }
@@ -877,7 +871,6 @@
     document.getElementById("auth-tab-signup").onclick = () => setAuthTab("signup");
     document.getElementById("auth-tab-signin").onclick = () => setAuthTab("signin");
 
-    // Sign Up Handler
     document.getElementById("signup-form").onsubmit = async (e) => {
       e.preventDefault();
       clearAuthMessages();
@@ -932,7 +925,6 @@
       }
     };
 
-    // Sign In Handler
     document.getElementById("signin-form").onsubmit = async (e) => {
       e.preventDefault();
       clearAuthMessages();
@@ -971,7 +963,6 @@
       }
     };
 
-    // Boot Sequence
     async function boot() {
       const savedRaw = localStorage.getItem(SESSION_KEY);
       if (savedRaw) {
@@ -985,16 +976,13 @@
               return;
             }
           }
-        } catch (e) {
-          console.error("Session restore failed:", e);
-        }
+        } catch (e) {}
         localStorage.removeItem(SESSION_KEY);
       }
       document.getElementById("boot-screen").classList.add("hidden");
       document.getElementById("auth-screen").classList.remove("hidden");
     }
 
-    // Listener Lifecycle Cleanup
     function detachAllListeners() {
       globalUnsubs.forEach(fn => { try { fn(); } catch (e) {} });
       globalUnsubs = [];
@@ -1004,7 +992,6 @@
       activeChatUnsubs = [];
     }
 
-    // Launch Main App
     async function launchApp(account) {
       detachAllListeners();
       currentAccount = account;
@@ -1022,7 +1009,6 @@
       updateSidebarUserUI();
       requestNotificationPermission();
 
-      // Presence
       const presRef = ref(db, `v2_presence/${account.userId}`);
       const connRef = ref(db, ".info/connected");
       globalUnsubs.push(onValue(connRef, (snap) => {
@@ -1032,7 +1018,6 @@
         }
       }));
 
-      // Global Data Listeners
       globalUnsubs.push(onValue(ref(db, "v2_accounts"), (snap) => {
         allAccounts = snap.val() || {};
         if (allAccounts[account.userId]) {
@@ -1074,6 +1059,9 @@
         allChats = snap.val() || {};
         syncChatMessageWatchers();
         renderChatList();
+        if (!document.getElementById("modal-find-group").classList.contains("hidden")) {
+          renderFindGroupResults();
+        }
         if (activeChatId) {
           if (!allChats[activeChatId] || userHiddenChats[activeChatId]) {
             closeActiveChatPane();
@@ -1091,7 +1079,6 @@
       document.getElementById("user-avatar").textContent = currentAccount.displayName.charAt(0).toUpperCase();
     }
 
-    // Log Out
     document.getElementById("btn-logout").onclick = async () => {
       if (!currentAccount) return;
       const uid = currentAccount.userId;
@@ -1153,7 +1140,7 @@
       document.getElementById("modal-profile").classList.add("hidden");
     };
 
-    // Logs Modal (Account or Active Chat)
+    // Logs Modal
     async function openLogsModal(path, title, subtitle) {
       document.getElementById("logs-modal-title").textContent = title;
       document.getElementById("logs-modal-subtitle").textContent = subtitle;
@@ -1220,15 +1207,79 @@
       document.getElementById("modal-logs").classList.add("hidden");
     };
 
-    // Chat Access & Metadata Helpers
+    // Search & Join Group Modal
+    function renderFindGroupResults() {
+      const box = document.getElementById("find-group-results");
+      box.innerHTML = "";
+      const q = document.getElementById("find-group-query").value.trim().toLowerCase();
+
+      const groups = Object.entries(allChats)
+        .filter(([id, c]) => c && c.type === "group" && !userHiddenChats[id])
+        .filter(([id, c]) => {
+          if (!q) return true;
+          const name = (c.name || "").toLowerCase();
+          return name.includes(q) || id.toLowerCase().includes(q);
+        });
+
+      if (groups.length === 0) {
+        box.innerHTML = `<p class="text-xs text-theme-secondary text-center py-6">No matching groups found.</p>`;
+        return;
+      }
+
+      groups.forEach(([gid, g]) => {
+        const isMember = Boolean(currentAccount && g.members && g.members[currentAccount.userId]);
+        const hasPass = Boolean(g.passwordHash);
+        const memberCount = Object.keys(g.members || {}).length;
+
+        const row = document.createElement("div");
+        row.className = "imessage-glass rounded-2xl p-3 flex items-center justify-between gap-3";
+
+        const info = document.createElement("div");
+        info.className = "min-w-0";
+        const nm = document.createElement("p");
+        nm.className = "text-xs font-semibold text-theme-primary truncate";
+        nm.textContent = (hasPass ? "🔒 " : "") + (g.name || "Group");
+        const meta = document.createElement("p");
+        meta.className = "text-[11px] text-theme-secondary truncate";
+        meta.textContent = `${memberCount} member(s) • ${hasPass ? "Password required" : "Open group"}`;
+        info.appendChild(nm);
+        info.appendChild(meta);
+
+        const joinBtn = document.createElement("button");
+        joinBtn.type = "button";
+        joinBtn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold flex-shrink-0 transition " + (
+          isMember ? "imessage-glass text-emerald-400" : "imessage-send-btn text-white"
+        );
+        joinBtn.textContent = isMember ? "Open" : (hasPass ? "Enter Pass" : "Join");
+        joinBtn.onclick = async () => {
+          document.getElementById("modal-find-group").classList.add("hidden");
+          setActiveTab("group");
+          await openChat(gid);
+        };
+
+        row.appendChild(info);
+        row.appendChild(joinBtn);
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById("btn-find-group").onclick = () => {
+      document.getElementById("find-group-query").value = "";
+      renderFindGroupResults();
+      document.getElementById("modal-find-group").classList.remove("hidden");
+      document.getElementById("find-group-query").focus();
+    };
+    document.getElementById("find-group-query").oninput = renderFindGroupResults;
+    document.getElementById("btn-close-find-group").onclick = () => {
+      document.getElementById("modal-find-group").classList.add("hidden");
+    };
+
+    // Chat Access & Metadata
     function isChatVisibleToMe(chatId, chat) {
       if (!chat || !currentAccount) return false;
       if (userHiddenChats[chatId]) return false;
       const myId = currentAccount.userId;
-      if (chat.type === "dm") {
-        return Boolean(chat.members && chat.members[myId]);
-      }
-      // Groups: visible if member, OR if not left & open/discoverable
+      if (chat.type === "dm") return Boolean(chat.members && chat.members[myId]);
       if (chat.leftBy && chat.leftBy[myId]) return false;
       return true;
     }
@@ -1273,7 +1324,6 @@
       return { text: preview, ts: last.timestamp || 0 };
     }
 
-    // Watch messages across all visible chats for unread counts, previews, and notifications
     function syncChatMessageWatchers() {
       if (!currentAccount) return;
       const myId = currentAccount.userId;
@@ -1281,7 +1331,6 @@
         Object.entries(allChats).filter(([id, c]) => isChatVisibleToMe(id, c)).map(([id]) => id)
       );
 
-      // Remove stale watchers
       for (const [chatId, unsub] of chatWatcherUnsubs.entries()) {
         if (!visibleIds.has(chatId)) {
           unsub();
@@ -1291,7 +1340,6 @@
         }
       }
 
-      // Add new watchers
       visibleIds.forEach(chatId => {
         if (chatWatcherUnsubs.has(chatId)) return;
         let initialized = false;
@@ -1301,7 +1349,6 @@
           const msgs = snap.val() || {};
           chatMessagesCache[chatId] = msgs;
 
-          // Compute unread count
           let unread = 0;
           Object.entries(msgs).forEach(([k, m]) => {
             if (!m) return;
@@ -1352,7 +1399,6 @@
       if (!document.hidden && activeChatId) markActiveChatMessagesRead();
     });
 
-    // Sidebar Rendering & Search
     document.getElementById("sidebar-search").oninput = (e) => {
       searchFilterText = e.target.value.trim().toLowerCase();
       renderChatList();
@@ -1367,7 +1413,7 @@
       };
       Object.entries(map).forEach(([k, el]) => {
         el.className = "py-1.5 px-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1 " + (
-          k === tab ? "imessage-bubble-sent text-white" : "text-theme-secondary hover:text-theme-primary"
+          k === tab ? "imessage-bubble-sent text-white" : "text-theme-primary hover:bg-white/10"
         );
       });
 
@@ -1400,7 +1446,6 @@
 
       const visibleEntries = Object.entries(allChats).filter(([id, c]) => isChatVisibleToMe(id, c));
 
-      // Update Tab Unread Badges
       let dmUnread = 0;
       let groupUnread = 0;
       visibleEntries.forEach(([id, c]) => {
@@ -1415,7 +1460,6 @@
       bGrp.textContent = groupUnread;
       bGrp.classList.toggle("hidden", groupUnread === 0);
 
-      // Filter by tab & search
       let filtered = visibleEntries.filter(([id, c]) => {
         if (activeTab === "dm" && c.type !== "dm") return false;
         if (activeTab === "group" && c.type !== "group") return false;
@@ -1428,15 +1472,14 @@
         return true;
       });
 
-      // Sort newest activity first
       filtered.sort((a, b) => getLastMessageInfo(b[0]).ts - getLastMessageInfo(a[0]).ts);
 
       if (filtered.length === 0) {
         const empty = document.createElement("p");
         empty.className = "text-xs text-theme-secondary text-center mt-10 px-4";
         if (searchFilterText) empty.textContent = "No matching chats found.";
-        else if (activeTab === "dm") empty.textContent = "No individual chats yet. Tap + Direct Chat to message a user.";
-        else if (activeTab === "group") empty.textContent = "No groups yet. Tap + New Group to create one.";
+        else if (activeTab === "dm") empty.textContent = "No individual chats yet. Tap + Direct to message a user.";
+        else if (activeTab === "group") empty.textContent = "No groups yet. Tap + Group or Find Group.";
         else empty.textContent = "No favorite chats yet. Tap ☆ Fav inside any chat.";
         listEl.appendChild(empty);
         return;
@@ -1484,7 +1527,7 @@
 
         if (chat.type === "dm" && online) {
           const dot = document.createElement("span");
-          dot.className = "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0d121d]";
+          dot.className = "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-slate-900";
           avWrap.appendChild(dot);
         }
 
@@ -1499,7 +1542,7 @@
         );
         pTitle.textContent = (isFav ? "★ " : "") + (chat.passwordHash ? "🔒 " : "") + title;
         const pTime = document.createElement("span");
-        pTime.className = "text-[10px] flex-shrink-0 " + (isSelected ? "text-white/80" : "text-theme-secondary");
+        pTime.className = "text-[10px] font-medium flex-shrink-0 " + (isSelected ? "text-white/85" : "text-theme-secondary");
         pTime.textContent = formatShortTime(lastInfo.ts);
         topLine.appendChild(pTitle);
         topLine.appendChild(pTime);
@@ -1528,7 +1571,7 @@
         optBtn.type = "button";
         optBtn.title = "Delete Chat Options";
         optBtn.className = "px-2 py-1 rounded-lg text-xs font-bold transition flex-shrink-0 " + (
-          isSelected ? "text-white/90 hover:text-white hover:bg-white/15" : "text-theme-secondary hover:text-rose-400 hover:bg-rose-500/10"
+          isSelected ? "text-white/90 hover:text-white hover:bg-white/15" : "text-theme-primary hover:text-rose-400 hover:bg-rose-500/15"
         );
         optBtn.innerHTML = "⋮";
         optBtn.onclick = (e) => {
@@ -1542,7 +1585,6 @@
       });
     }
 
-    // Create Direct Chat Modal
     document.getElementById("btn-new-dm").onclick = () => {
       document.getElementById("dm-userid-input").value = "";
       document.getElementById("dm-password-input").value = "";
@@ -1567,7 +1609,7 @@
           left.appendChild(nm);
           left.appendChild(uid);
           const dot = document.createElement("span");
-          dot.className = "w-2.5 h-2.5 rounded-full flex-shrink-0 " + (isUserOnline(acc.userId) ? "bg-emerald-400" : "bg-gray-500/50");
+          dot.className = "w-2.5 h-2.5 rounded-full flex-shrink-0 " + (isUserOnline(acc.userId) ? "bg-emerald-400" : "bg-slate-500");
           btn.appendChild(left);
           btn.appendChild(dot);
           btn.onclick = () => { document.getElementById("dm-userid-input").value = acc.userId; };
@@ -1619,7 +1661,6 @@
       await openChat(pairKey, true);
     };
 
-    // Create Group Modal
     document.getElementById("btn-new-group").onclick = () => {
       document.getElementById("group-name-input").value = "";
       document.getElementById("group-password-input").value = "";
@@ -1627,7 +1668,7 @@
       list.innerHTML = "";
       const others = Object.values(allAccounts).filter(a => a.userId !== currentAccount.userId);
       if (others.length === 0) {
-        list.innerHTML = `<p class="text-xs text-theme-secondary py-1">Other users can also join once they sign up.</p>`;
+        list.innerHTML = `<p class="text-xs text-theme-secondary py-1">Other users can also find & join this group once they sign up.</p>`;
       } else {
         others.forEach(acc => {
           const lbl = document.createElement("label");
@@ -1637,7 +1678,7 @@
           cb.value = acc.userId;
           cb.className = "group-member-cb accent-sky-500";
           const txt = document.createElement("span");
-          txt.className = "text-theme-primary truncate";
+          txt.className = "text-theme-primary font-medium truncate";
           txt.textContent = `${acc.displayName} (@${acc.userId})`;
           lbl.appendChild(cb);
           lbl.appendChild(txt);
@@ -1677,7 +1718,6 @@
       await openChat(newRef.key, true);
     };
 
-    // Chat Password Unlock Flow
     function promptChatUnlock(chatId) {
       const chat = allChats[chatId];
       document.getElementById("unlock-chat-id-input").value = chatId;
@@ -1685,6 +1725,7 @@
       document.getElementById("unlock-error").classList.add("hidden");
       document.getElementById("unlock-chat-desc").textContent = `Enter password for "${getChatTitle(chat)}".`;
       document.getElementById("modal-chat-password").classList.remove("hidden");
+      document.getElementById("unlock-chat-pass-input").focus();
     }
     document.getElementById("btn-cancel-unlock").onclick = () => {
       document.getElementById("modal-chat-password").classList.add("hidden");
@@ -1713,7 +1754,6 @@
       await openChat(cid, true);
     };
 
-    // Open & Close Active Chat
     function closeActiveChatPane(showEmpty = true) {
       if (activeChatId && currentAccount) {
         remove(ref(db, `v2_typing/${activeChatId}/${currentAccount.userId}`)).catch(() => {});
@@ -1751,14 +1791,12 @@
       document.getElementById("in-chat-search-bar").classList.add("hidden");
       clearReplyAndEdit();
 
-      // Auto-join group if opening for the first time
       if (chat.type === "group" && !(chat.members && chat.members[currentAccount.userId]) && !chat.deletedForEveryone) {
         await set(ref(db, `v2_chats/${chatId}/members/${currentAccount.userId}`), true);
         await remove(ref(db, `v2_chats/${chatId}/leftBy/${currentAccount.userId}`));
         await writeChatLog(chatId, "joined_group", "Joined group");
       }
 
-      // Listen to typing indicators for this chat
       const typingRef = ref(db, `v2_typing/${chatId}`);
       activeChatUnsubs.push(onValue(typingRef, (snap) => {
         activeTypingUsers = snap.val() || {};
@@ -1820,7 +1858,6 @@
       }
     }
 
-    // Chat Menu & Info Modal
     const chatMenuDrop = document.getElementById("chat-menu-dropdown");
     document.getElementById("btn-chat-menu").onclick = (e) => {
       e.stopPropagation();
@@ -1862,7 +1899,6 @@
       document.getElementById("sidebar").classList.remove("hidden");
     };
 
-    // Chat Info Modal
     document.getElementById("btn-chat-info").onclick = () => {
       if (!activeChatId || !allChats[activeChatId]) return;
       const chat = allChats[activeChatId];
@@ -1885,7 +1921,7 @@
         left.appendChild(nm);
         left.appendChild(sub);
         const dot = document.createElement("span");
-        dot.className = "w-2.5 h-2.5 rounded-full flex-shrink-0 " + (isUserOnline(uid) ? "bg-emerald-400" : "bg-gray-500/50");
+        dot.className = "w-2.5 h-2.5 rounded-full flex-shrink-0 " + (isUserOnline(uid) ? "bg-emerald-400" : "bg-slate-500");
         div.appendChild(left);
         div.appendChild(dot);
         mList.appendChild(div);
@@ -1904,7 +1940,6 @@
       document.getElementById("btn-chat-info").click();
     };
 
-    // Delete Chat Options
     function openDeleteModalForChat(chatId) {
       targetDeleteChatId = chatId;
       document.getElementById("delete-modal-chat-label").textContent = "Selected: " + getChatTitle(allChats[chatId]);
@@ -1961,7 +1996,6 @@
       });
     }
 
-    // Favorites
     document.getElementById("btn-fav-chat").onclick = async () => {
       if (!activeChatId || !currentAccount) return;
       const r = ref(db, `v2_favorites/${currentAccount.userId}/chats/${activeChatId}`);
@@ -2019,7 +2053,7 @@
         if (allChats[item.chatId]) {
           const jBtn = document.createElement("button");
           jBtn.type = "button";
-          jBtn.className = "px-2.5 py-1 rounded-lg imessage-glass text-[11px] text-sky-400 hover:bg-white/10";
+          jBtn.className = "px-2.5 py-1 rounded-lg imessage-glass text-[11px] font-semibold text-sky-400 hover:bg-white/10";
           jBtn.textContent = "Open";
           jBtn.onclick = () => openChat(item.chatId);
           acts.appendChild(jBtn);
@@ -2054,7 +2088,6 @@
       });
     }
 
-    // Message Rendering & Rich Actions
     function clearReplyAndEdit() {
       replyToMsg = null;
       editingMsg = null;
@@ -2099,7 +2132,6 @@
       await writeChatLog(chatId, "message_deleted_for_everyone", `Deleted message ${msgId}`);
     }
 
-    // In-Chat Search
     document.getElementById("btn-search-msgs").onclick = () => {
       const bar = document.getElementById("in-chat-search-bar");
       bar.classList.toggle("hidden");
@@ -2151,17 +2183,15 @@
         const row = document.createElement("div");
         row.className = "msg-row flex flex-col " + (isMe ? "items-end" : "items-start");
 
-        // Meta + Action Row
         const metaRow = document.createElement("div");
         metaRow.className = "flex items-center gap-1.5 mb-1 px-1.5 flex-wrap " + (isMe ? "justify-end" : "justify-start");
 
         const meta = document.createElement("span");
-        meta.className = "text-[10px] text-theme-secondary";
+        meta.className = "text-[10px] font-medium text-theme-secondary";
         const timeStr = new Date(m.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         meta.textContent = (isMe ? "You" : liveSender) + " • " + timeStr + (m.editedAt && !isDeleted ? " (edited)" : "");
         metaRow.appendChild(meta);
 
-        // Delivery / Read ticks for sent messages
         if (isMe && !isDeleted) {
           const readers = Object.keys(m.readBy || {}).filter(u => u !== myId);
           const tick = document.createElement("span");
@@ -2171,7 +2201,6 @@
           metaRow.appendChild(tick);
         }
 
-        // Hover Action Buttons
         if (!isDeleted) {
           const actions = document.createElement("div");
           actions.className = "msg-actions flex items-center gap-1";
@@ -2179,7 +2208,7 @@
           const replyBtn = document.createElement("button");
           replyBtn.type = "button";
           replyBtn.title = "Reply";
-          replyBtn.className = "text-[10px] px-1.5 py-0.5 rounded-md imessage-glass text-theme-secondary hover:text-sky-400";
+          replyBtn.className = "text-[10px] font-medium px-1.5 py-0.5 rounded-md imessage-glass text-theme-primary hover:text-sky-400";
           replyBtn.textContent = "Reply";
           replyBtn.onclick = () => {
             clearReplyAndEdit();
@@ -2196,7 +2225,7 @@
           const starBtn = document.createElement("button");
           starBtn.type = "button";
           starBtn.title = isFav ? "Unfavorite" : "Save to Favorites";
-          starBtn.className = "text-[11px] px-1 rounded-md imessage-glass " + (isFav ? "text-amber-400" : "text-theme-secondary hover:text-amber-400");
+          starBtn.className = "text-[11px] px-1 rounded-md imessage-glass " + (isFav ? "text-amber-400" : "text-theme-primary hover:text-amber-400");
           starBtn.innerHTML = isFav ? "★" : "☆";
           starBtn.onclick = () => toggleFavoriteMessage(activeChatId, msgId, m);
           actions.appendChild(starBtn);
@@ -2204,7 +2233,7 @@
           if (isMe && m.text) {
             const editBtn = document.createElement("button");
             editBtn.type = "button";
-            editBtn.className = "text-[10px] px-1.5 py-0.5 rounded-md imessage-glass text-theme-secondary hover:text-amber-400";
+            editBtn.className = "text-[10px] font-medium px-1.5 py-0.5 rounded-md imessage-glass text-theme-primary hover:text-amber-400";
             editBtn.textContent = "Edit";
             editBtn.onclick = () => {
               clearReplyAndEdit();
@@ -2220,7 +2249,7 @@
           const delMeBtn = document.createElement("button");
           delMeBtn.type = "button";
           delMeBtn.title = "Delete only for you";
-          delMeBtn.className = "text-[10px] px-1.5 py-0.5 rounded-md imessage-glass text-theme-secondary hover:text-theme-primary";
+          delMeBtn.className = "text-[10px] font-medium px-1.5 py-0.5 rounded-md imessage-glass text-theme-secondary hover:text-theme-primary";
           delMeBtn.textContent = "Hide";
           delMeBtn.onclick = () => deleteMessageForMe(activeChatId, msgId);
           actions.appendChild(delMeBtn);
@@ -2229,7 +2258,7 @@
             const delAllBtn = document.createElement("button");
             delAllBtn.type = "button";
             delAllBtn.title = "Delete for everyone";
-            delAllBtn.className = "text-[10px] px-1.5 py-0.5 rounded-md imessage-glass text-rose-400 hover:bg-rose-500/20";
+            delAllBtn.className = "text-[10px] font-semibold px-1.5 py-0.5 rounded-md imessage-glass text-rose-400 hover:bg-rose-500/20";
             delAllBtn.textContent = "Delete All";
             delAllBtn.onclick = () => deleteMessageForEveryone(activeChatId, msgId);
             actions.appendChild(delAllBtn);
@@ -2238,7 +2267,6 @@
           metaRow.appendChild(actions);
         }
 
-        // Message Bubble
         const bubble = document.createElement("div");
         if (isDeleted) {
           bubble.className = "max-w-[82%] sm:max-w-md rounded-[20px] px-3.5 py-2 text-xs imessage-bubble-deleted " + (isMe ? "rounded-br-md" : "rounded-bl-md");
@@ -2250,12 +2278,12 @@
 
           if (m.replyTo) {
             const quote = document.createElement("div");
-            quote.className = "mb-1.5 px-2.5 py-1.5 rounded-xl text-[11px] border-l-2 " + (isMe ? "bg-black/20 border-white/60 text-white/90" : "bg-white/10 border-sky-400 text-theme-secondary");
+            quote.className = "mb-1.5 px-2.5 py-1.5 rounded-xl text-[11px] border-l-2 " + (isMe ? "bg-black/25 border-white text-white" : "bg-white/15 border-sky-400 text-theme-secondary");
             const qs = document.createElement("p");
             qs.className = "font-semibold truncate";
             qs.textContent = m.replyTo.senderName;
             const qt = document.createElement("p");
-            qt.className = "truncate opacity-90";
+            qt.className = "truncate opacity-95";
             qt.textContent = m.replyTo.text;
             quote.appendChild(qs);
             quote.appendChild(qt);
@@ -2283,7 +2311,6 @@
         row.appendChild(metaRow);
         row.appendChild(bubble);
 
-        // Reactions Bar (Existing + Quick React Strip)
         if (!isDeleted) {
           const reactWrap = document.createElement("div");
           reactWrap.className = "flex items-center gap-1 mt-1 px-1 flex-wrap";
@@ -2295,7 +2322,7 @@
             const reacted = Boolean(usersObj[myId]);
             const pill = document.createElement("button");
             pill.type = "button";
-            pill.className = "px-1.5 py-0.5 rounded-full text-[11px] transition flex items-center gap-1 " + (
+            pill.className = "px-1.5 py-0.5 rounded-full text-[11px] font-semibold transition flex items-center gap-1 " + (
               reacted ? "imessage-bubble-sent text-white" : "imessage-glass text-theme-primary hover:bg-white/15"
             );
             pill.textContent = `${emoji} ${count}`;
@@ -2323,7 +2350,6 @@
       if (shouldStickBottom) box.scrollTop = box.scrollHeight;
     }
 
-    // Back Buttons
     document.getElementById("btn-back").onclick = () => {
       closeActiveChatPane(true);
       document.getElementById("chat-pane").classList.add("hidden");
@@ -2334,7 +2360,6 @@
       document.getElementById("sidebar").classList.remove("hidden");
     };
 
-    // AI Drawer
     const aiDrawer = document.getElementById("ai-drawer");
     document.getElementById("btn-floating-ai").onclick = () => aiDrawer.classList.toggle("hidden");
     document.getElementById("btn-close-ai").onclick = () => aiDrawer.classList.add("hidden");
@@ -2382,7 +2407,6 @@
       document.getElementById("message-input").focus();
     };
 
-    // Quick Emoji Picker
     document.getElementById("btn-emoji-toggle").onclick = () => {
       document.getElementById("emoji-picker-bar").classList.toggle("hidden");
     };
@@ -2394,7 +2418,6 @@
       };
     });
 
-    // Typing Broadcast
     document.getElementById("message-input").addEventListener("input", () => {
       if (!activeChatId || !currentAccount) return;
       const tRef = ref(db, `v2_typing/${activeChatId}/${currentAccount.userId}`);
@@ -2406,7 +2429,6 @@
       }, 2500);
     });
 
-    // Strict Image / Screenshot Handling
     const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp"];
     function processImageFile(file) {
       if (!file || !ALLOWED_TYPES.includes(file.type)) {
@@ -2467,7 +2489,6 @@
     document.getElementById("btn-clear-image").onclick = clearPendingImage;
     document.getElementById("lightbox").onclick = () => document.getElementById("lightbox").classList.add("hidden");
 
-    // Send or Edit Message
     document.getElementById("message-form").onsubmit = async (e) => {
       e.preventDefault();
       if (!activeChatId || !currentAccount) return;
@@ -2512,7 +2533,6 @@
       await writeChatLog(activeChatId, "sent_message", payload.image ? "Sent image/screenshot" : "Sent text message");
     };
 
-    // Start App
     boot();
   </script>
 </body>
